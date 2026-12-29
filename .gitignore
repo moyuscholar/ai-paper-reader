@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & Release outputs
+out/
+dist/
+release/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local editor / env secrets
+.env
+.env.*
+.vscode/
+.idea/
