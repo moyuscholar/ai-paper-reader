@@ -1,5 +1,13 @@
 # 文献阅读器 — 轻量科研 PDF 伴读与 AI 精读工具
 
+<p align="center">
+  <a href="https://github.com/moyuscholar/ai-paper-reader/releases"><img src="https://img.shields.io/github/v/release/moyuscholar/ai-paper-reader?label=Release&color=2563eb" alt="Release"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0ea5e9" alt="Windows">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT--NC-16a34a" alt="License MIT-NC"></a>
+  <img src="https://img.shields.io/badge/%E5%88%92%E8%AF%8D%E7%BF%BB%E8%AF%91-%E5%85%8DKey%E5%9B%BD%E5%86%85%E7%9B%B4%E8%BF%9E-f59e0b" alt="Free Translate">
+  <img src="https://img.shields.io/badge/Zotero-%E5%8F%AA%E8%AF%BB%E7%9B%B4%E8%BF%9E-7c3aed" alt="Zotero">
+</p>
+
 > **💡 懒得细看 / 看不懂怎么配？**
 > 直接把这份 `README.md` 文件扔给任意 AI（如 DeepSeek、豆包、Kimi、千问等），告诉它你想配什么（比如“教我怎么申请并填 DeepSeek 的 API Key”或“教我用 Ollama 装 Hy-MT3 本地翻译模型”），让 AI 一步步带着你配就行！
 
@@ -11,7 +19,36 @@
 - **想自由接入高性价比 AI 大模型**（DeepSeek / 智谱 / 通义 / 本地 Ollama 等）做单篇精读、图表/公式解读和多篇横向对比，同时把批注、笔记和问答 100% 留在自己电脑里；
 - **直接下载使用**：前往本仓库右侧 **[Releases](https://github.com/moyuscholar/ai-paper-reader/releases)** 下载最新版 `.zip`，解压双击即可运行，无需安装。
 
-![文献阅读器主界面预览](./docs/screenshots/main-reader.png)
+---
+
+## 界面预览
+
+### 三栏实战精读（Zotero 期刊/IF + 荧光笔便签 + 词库划词翻译 + AI 溯源问答）
+![文献阅读器实战精读界面](./docs/screenshots/main-reader.png)
+
+### 翻译词库与 AI 模型配置（开箱免 Key · 按服务商分组共享 Key）
+<table>
+  <tr>
+    <td><img src="./docs/screenshots/settings-translate.png" alt="翻译与词库设置" /></td>
+    <td><img src="./docs/screenshots/settings-models.png" alt="AI 模型分组配置" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>免 Key 在线翻译 + 531 条材料学词库 + Ollama 专用模型</b></td>
+    <td align="center"><b>按服务商分组管理 · 同厂商共享 1 个 API Key</b></td>
+  </tr>
+</table>
+
+---
+
+## 为什么选择它？
+
+| 特性 | 传统 PDF 阅读器 | 商业付费阅读器 | 本项目（文献阅读器） |
+| :--- | :---: | :---: | :---: |
+| **完全免费 / 无会员墙** | ✅ | ❌（翻译/AI/导出常需 VIP） | ✅ **完全免费开源（MIT-NC）** |
+| **免 Key / 免 VPN 划词翻译** | ❌ | ⚠️ 常限字数或需会员 | ✅ **国内直连 + 内置 531 条专业词库** |
+| **直连 Zotero + 期刊/IF 筛选** | ❌ | ❌（需重复导入封闭库） | ✅ **严格只读直连，零重复导入** |
+| **自由切换最新 AI / 本地 Ollama** | ❌ | ❌（绑定官方收费通道） | ✅ **DeepSeek / 智谱免费识图 / 本地模型任意换** |
+| **数据 100% 留本地 + ZIP 分享** | ✅ | ❌（强依赖云端账号） | ✅ **无后台服务器，单篇批注/笔记/问答一键打包** |
 
 ---
 
