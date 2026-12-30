@@ -305,16 +305,6 @@ async function fetchWithTimeout(
   }
 }
 
-function decodeHtmlEntities(str: string): string {
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-}
-
 function splitTextIntoChunks(text: string, maxLen = 420): string[] {
   const cleaned = text.trim()
   if (!cleaned) return []
@@ -353,57 +343,34 @@ function splitTextIntoChunks(text: string, maxLen = 420): string[] {
   return chunks
 }
 
-async function translateChunkViaYoudaoMobile(
-  chunk: string,
-  signal: AbortSignal
-): Promise<string | null> {
-  const res = await fetchWithTimeout(
-    'https://m.youdao.com/translate',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'User-Agent':
-          'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-      },
-      body: new URLSearchParams({ inputtext: chunk, type: 'AUTO' })
-    },
-    4500,
-    signal
-  )
-  if (!res.ok) return null
-  const html = await res.text()
-  const ulMatch = html.match(/<ul id="translateResult">([\s\S]*?)<\/ul>/i)
-  if (!ulMatch) return null
-  const items = Array.from(ulMatch[1].matchAll(/<li>([\s\S]*?)<\/li>/gi))
-    .map((m) => decodeHtmlEntities(m[1].replace(/<[^>]+>/g, '').trim()))
-    .filter(Boolean)
-  const joined = items.join('\n').trim()
-  return joined || null
-}
-
 async function translateChunkViaMyMemory(
   chunk: string,
   signal: AbortSignal
-): Promise<string | null> {
+): Promise<{ text: string | null; quotaExceeded: boolean }> {
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
     chunk
   )}&langpair=en|zh-CN`
-  const res = await fetchWithTimeout(url, { method: 'GET' }, 5000, signal)
-  if (!res.ok) return null
+  const res = await fetchWithTimeout(url, { method: 'GET' }, 6500, signal)
+  if (res.status === 429) {
+    return { text: null, quotaExceeded: true }
+  }
+  if (!res.ok) return { text: null, quotaExceeded: false }
   const data = (await res.json()) as {
     responseStatus?: number
     responseData?: { translatedText?: string }
   }
   const out = (data.responseData?.translatedText || '').trim()
+  if (/MYMEMORY WARNING/i.test(out) || data.responseStatus === 429) {
+    return { text: null, quotaExceeded: true }
+  }
   if (
     !out ||
-    /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out) ||
+    /QUERY LENGTH LIMIT/i.test(out) ||
     (typeof data.responseStatus === 'number' && data.responseStatus >= 400)
   ) {
-    return null
+    return { text: null, quotaExceeded: false }
   }
-  return out
+  return { text: out, quotaExceeded: false }
 }
 
 async function translateViaFreeWeb(
@@ -424,56 +391,27 @@ async function translateViaFreeWeb(
   const { maskedText, restore } = protectGlossaryForFreeWeb(req.text, glossaryHits)
   const chunks = splitTextIntoChunks(maskedText, 420)
 
-  // 通道 1: 有道移动免 Key 接口（实测国内直连 ~0.7s，按句分块避免长文截断）
-  try {
-    const results = await Promise.all(
-      chunks.map((c) => translateChunkViaYoudaoMobile(c, signal))
+  // 使用官方公开免费 REST API（MyMemory），国内直连、按用户本机 IP 独立计算每日免费额度，合规无爬虫风险
+  const results = await Promise.all(
+    chunks.map((c) => translateChunkViaMyMemory(c, signal))
+  )
+
+  if (results.some((r) => r.quotaExceeded)) {
+    throw new Error(
+      '今日免 Key 在线翻译免费额度（按本机 IP 每日约 5,000 字符）已用完。建议在「设置 → 翻译与词库」部署本地 Ollama 专用翻译模型（零成本无限用），或切换为复用 AI 模型。'
     )
-    if (results.length > 0 && results.every((r) => Boolean(r))) {
-      emit({ requestId: req.requestId, delta: restore(results.join('')) })
-      return
-    }
-  } catch (err) {
-    if (signal.aborted) throw err
   }
 
-  // 通道 2: MyMemory 免 Key 接口（实测国内直连 ~1.9s，按句分块规避 500 字符限制）
-  try {
-    const results = await Promise.all(
-      chunks.map((c) => translateChunkViaMyMemory(c, signal))
-    )
-    if (results.length > 0 && results.every((r) => Boolean(r))) {
-      emit({ requestId: req.requestId, delta: restore(results.join('')) })
-      return
-    }
-  } catch (err) {
-    if (signal.aborted) throw err
-  }
-
-  // 通道 3: Google GTX 兜底（严格 2.2s 超时，仅在开启代理且前两条均异常时接管）
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=${encodeURIComponent(
-      maskedText
-    )}`
-    const res = await fetchWithTimeout(url, { method: 'GET' }, 2200, signal)
-    if (res.ok) {
-      const data = (await res.json()) as unknown[]
-      if (Array.isArray(data) && Array.isArray(data[0])) {
-        const translated = (data[0] as unknown[][])
-          .map((seg) => (Array.isArray(seg) && typeof seg[0] === 'string' ? seg[0] : ''))
-          .join('')
-        if (translated.trim()) {
-          emit({ requestId: req.requestId, delta: restore(translated) })
-          return
-        }
-      }
-    }
-  } catch (err) {
-    if (signal.aborted) throw err
+  if (results.length > 0 && results.every((r) => Boolean(r.text))) {
+    emit({
+      requestId: req.requestId,
+      delta: restore(results.map((r) => r.text as string).join(''))
+    })
+    return
   }
 
   throw new Error(
-    '免 Key 在线翻译暂时不可用，请检查网络连接，或在「设置 → 翻译与词库」切换为本地 Ollama 或 AI 模型翻译。'
+    '免 Key 在线翻译暂时连接失败，请检查网络，或在「设置 → 翻译与词库」部署本地 Ollama 专用翻译模型（推荐）或切换 AI 模型。'
   )
 }
 

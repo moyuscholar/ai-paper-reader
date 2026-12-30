@@ -679,7 +679,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         {
                           id: 'free',
                           title: '免 Key 在线翻译（默认）',
-                          desc: '无需本地模型或 Key，开箱即用'
+                          desc: '官方公开免费接口（按本机 IP 每日限量），高频精读建议部署本地翻译模型'
                         },
                         {
                           id: 'ollama',
