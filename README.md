@@ -11,6 +11,8 @@
 - **想自由接入高性价比 AI 大模型**（DeepSeek / 智谱 / 通义 / 本地 Ollama 等）做单篇精读、图表/公式解读和多篇横向对比，同时把批注、笔记和问答 100% 留在自己电脑里；
 - **直接下载使用**：前往本仓库右侧 **[Releases](https://github.com/moyuscholar/ai-paper-reader/releases)** 下载最新版 `.zip`，解压双击即可运行，无需安装。
 
+![文献阅读器主界面预览](./docs/screenshots/main-reader.png)
+
 ---
 
 ## 一、核心亮点
