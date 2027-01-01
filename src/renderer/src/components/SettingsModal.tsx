@@ -23,8 +23,13 @@ import {
   AiModelProfile,
   AppSettings,
   BackupExportOptions,
+  BuiltinOfflineTierId,
   CloseAction,
   GlossaryMode,
+  GlossaryPackInfo,
+  GlossaryTermItem,
+  OfflineDownloadProgressPayload,
+  OfflineTranslateStatusSnapshot,
   QuickPromptItem,
   TranslateProvider
 } from '@shared/types'
@@ -234,11 +239,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [ollamaModels, setOllamaModels] = useState<string[]>([])
   const [probingOllama, setProbingOllama] = useState(false)
   const [ollamaProbeMsg, setOllamaProbeMsg] = useState<string | null>(null)
-  const [glossaryInfo, setGlossaryInfo] = useState<{
-    filePath: string
-    fileName: string
-    count: number
-  } | null>(null)
+  const [offlineStatus, setOfflineStatus] = useState<OfflineTranslateStatusSnapshot | null>(null)
+  const [offlineProgress, setOfflineProgress] = useState<
+    Record<string, OfflineDownloadProgressPayload>
+  >({})
+  const [offlineNotice, setOfflineNotice] = useState<string | null>(null)
+  const [glossaryPacks, setGlossaryPacks] = useState<GlossaryPackInfo[]>([])
+  const [newPackName, setNewPackName] = useState('')
+  const [creatingPack, setCreatingPack] = useState(false)
+  const [editorPack, setEditorPack] = useState<GlossaryPackInfo | null>(null)
+  const [editorEntries, setEditorEntries] = useState<GlossaryTermItem[]>([])
+  const [editorSearch, setEditorSearch] = useState('')
+  const [editorNewSource, setEditorNewSource] = useState('')
+  const [editorNewTarget, setEditorNewTarget] = useState('')
+  const [editorLimit, setEditorLimit] = useState(120)
+  const [savingEditor, setSavingEditor] = useState(false)
   const [newPenHex, setNewPenHex] = useState('#0284c7')
   const [aiDomainInput, setAiDomainInput] = useState('')
   const [generatingGlossary, setGeneratingGlossary] = useState(false)
@@ -270,7 +285,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     return false
   }
 
-  const currentGlossaryMode: GlossaryMode = draft.glossaryMode || 'builtin'
+  const activeGlossaryIds: string[] = Array.isArray(draft.activeGlossaryIds)
+    ? draft.activeGlossaryIds
+    : draft.glossaryMode === 'off'
+      ? []
+      : draft.glossaryMode === 'custom' && draft.glossaryPath?.trim()
+        ? [`file:${draft.glossaryPath.trim()}`]
+        : []
+
+  const updateActiveGlossaryIds = (nextIds: string[]) => {
+    const uniq = Array.from(new Set(nextIds))
+    const firstFile = uniq.find((id) => id.startsWith('file:'))
+    const nextMode: GlossaryMode =
+      uniq.length === 0 ? 'off' : firstFile ? 'custom' : 'builtin'
+    setDraft((d) => ({
+      ...d,
+      activeGlossaryIds: uniq,
+      glossaryMode: nextMode,
+      ...(firstFile ? { glossaryPath: firstFile.slice(5) } : {})
+    }))
+  }
   const singleQuickPrompts: QuickPromptItem[] = Array.isArray(draft.quickPrompts)
     ? draft.quickPrompts
     : DEFAULT_SETTINGS_PROMPTS
@@ -385,15 +419,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       setDraft(settings)
       setGlossaryNotice(null)
       setOllamaProbeMsg(null)
+      setOfflineNotice(null)
+      window.paperApi
+        .getOfflineTranslateStatus()
+        .then((st) => setOfflineStatus(st))
+        .catch(() => {})
       const activeProf =
         settings.aiProfiles?.find((p) => p.id === settings.activeAiProfileId) ||
         settings.aiProfiles?.[0]
       setSelectedProviderKey(normalizeProviderKey(activeProf?.baseUrl || ''))
       void window.paperApi.getAutoLaunch().then(setAutoLaunch)
       void refreshOllama(settings.ollamaHost, false)
-      void window.paperApi
-        .getGlossaryStatus(settings.glossaryPath, settings.glossaryMode || 'builtin')
-        .then(setGlossaryInfo)
+      void window.paperApi.listGlossaryPacks().then(setGlossaryPacks).catch(() => {})
+      setEditorPack(null)
     }
   }, [open, initialTab, settings])
 
@@ -431,27 +469,102 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     }
   }
 
-  const handlePickGlossary = async () => {
-    const file = await window.paperApi.pickGlossaryFile()
-    if (file) {
-      setDraft((d) => ({ ...d, glossaryMode: 'custom', glossaryPath: file }))
-      const info = await window.paperApi.getGlossaryStatus(file, 'custom')
-      setGlossaryInfo(info)
-      setGlossaryNotice(`已载入自定义词库：${info.fileName}（${info.count} 条）`)
+  const refreshGlossaryPacks = async () => {
+    try {
+      const list = await window.paperApi.listGlossaryPacks()
+      setGlossaryPacks(list)
+    } catch {
+      // ignore
     }
   }
 
-  const handleChangeGlossaryMode = async (mode: GlossaryMode) => {
-    setDraft((d) => ({ ...d, glossaryMode: mode }))
-    setGlossaryNotice(null)
-    const info = await window.paperApi.getGlossaryStatus(draft.glossaryPath, mode)
-    setGlossaryInfo(info)
+  const handleToggleGlossaryPack = (packId: string) => {
+    if (activeGlossaryIds.includes(packId)) {
+      updateActiveGlossaryIds(activeGlossaryIds.filter((id) => id !== packId))
+    } else {
+      updateActiveGlossaryIds([...activeGlossaryIds, packId])
+    }
   }
 
-  const handleExportTemplate = async () => {
-    const saved = await window.paperApi.exportGlossaryTemplate()
+  const handleImportGlossaryCsv = async () => {
+    const created = await window.paperApi.importGlossaryCsv()
+    if (!created) return
+    await refreshGlossaryPacks()
+    updateActiveGlossaryIds([...activeGlossaryIds, created.id])
+    setGlossaryNotice(`已导入并勾选词库「${created.name}」（${created.count} 条），点击保存设置生效`)
+  }
+
+  const handleCreateGlossaryPack = async () => {
+    const name = newPackName.trim() || '我的个人词库'
+    const created = await window.paperApi.createGlossaryPack(name)
+    setNewPackName('')
+    setCreatingPack(false)
+    await refreshGlossaryPacks()
+    updateActiveGlossaryIds([...activeGlossaryIds, created.id])
+    await handleOpenGlossaryEditor(created)
+  }
+
+  const handleDeleteGlossaryPack = async (pack: GlossaryPackInfo) => {
+    if (pack.builtin) return
+    if (!armConfirm(`del-gloss-${pack.id}`)) return
+    const ok = await window.paperApi.deleteGlossaryPack(pack.id)
+    if (ok) {
+      updateActiveGlossaryIds(activeGlossaryIds.filter((id) => id !== pack.id))
+      await refreshGlossaryPacks()
+      setGlossaryNotice(`已删除词库「${pack.name}」`)
+    }
+  }
+
+  const handleExportGlossaryPack = async (pack: GlossaryPackInfo) => {
+    const saved = await window.paperApi.exportGlossaryCsv(pack.id, pack.name)
     if (saved) {
-      setGlossaryNotice(`模板已保存到：${saved}`)
+      setGlossaryNotice(`已导出「${pack.name}」到：${saved}`)
+    }
+  }
+
+  const handleOpenGlossaryEditor = async (pack: GlossaryPackInfo) => {
+    const res = await window.paperApi.readGlossaryEntries(pack.id)
+    setEditorPack(pack)
+    setEditorEntries(res.entries)
+    setEditorSearch('')
+    setEditorNewSource('')
+    setEditorNewTarget('')
+    setEditorLimit(120)
+  }
+
+  const handleAddEditorTerm = () => {
+    const src = editorNewSource.trim()
+    const tgt = editorNewTarget.trim()
+    if (!src || !tgt) return
+    const lower = src.toLowerCase()
+    setEditorEntries((prev) => {
+      const filtered = prev.filter((item) => item.source.toLowerCase() !== lower)
+      return [{ source: src, target: tgt }, ...filtered]
+    })
+    setEditorNewSource('')
+    setEditorNewTarget('')
+  }
+
+  const handleSaveGlossaryEditor = async () => {
+    if (!editorPack || savingEditor) return
+    setSavingEditor(true)
+    try {
+      const res = await window.paperApi.saveGlossaryEntries(editorPack.id, editorEntries)
+      await refreshGlossaryPacks()
+      if (res.forkedFromBuiltin) {
+        const nextIds = activeGlossaryIds.filter((id) => id !== editorPack.id)
+        updateActiveGlossaryIds([...nextIds, res.id])
+        setGlossaryNotice(
+          `已自动另存为「${res.name}」（${res.count} 条）并勾选启用，内置原版保持不变`
+        )
+      } else {
+        setGlossaryNotice(`已保存「${res.name}」（共 ${res.count} 条）`)
+      }
+      setEditorPack(null)
+    } catch (err) {
+      setGlossaryNotice(`保存失败：${err instanceof Error ? err.message : String(err)}`)
+    } finally {
+      setSavingEditor(false)
     }
   }
 
@@ -468,29 +581,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     }
   }
 
-  const handleGenerateGlossaryByAi = async (appendMode = false) => {
+  const handleGenerateGlossaryByAi = async () => {
     const topic = aiDomainInput.trim()
     if (!topic || generatingGlossary) return
     setGeneratingGlossary(true)
-    setGlossaryNotice(
-      appendMode
-        ? `正在为当前词库去重追加「${topic}」方向 250~300 条术语（约 20~40 秒）...`
-        : `正在调用当前问答模型生成「${topic}」方向 300 条词库（约 20~40 秒）...`
-    )
+    setGlossaryNotice(`正在调用当前问答模型生成「${topic}」方向 300 条词库包（约 20~40 秒）...`)
     try {
-      const targetAppend =
-        appendMode && currentGlossaryMode === 'custom' && draft.glossaryPath.trim()
-          ? draft.glossaryPath.trim()
-          : undefined
-      const res = await window.paperApi.generateGlossaryByAi(topic, targetAppend)
-      setDraft((d) => ({ ...d, glossaryMode: 'custom', glossaryPath: res.filePath }))
-      const info = await window.paperApi.getGlossaryStatus(res.filePath, 'custom')
-      setGlossaryInfo(info)
-      setGlossaryNotice(
-        appendMode
-          ? `已去重追加 ${res.added} 条新术语，当前词库共 ${res.count} 条！点击「保存设置」生效`
-          : `已生成并载入「${topic}」词库（共 ${res.count} 条），可继续输入细分方向点「追加扩充」，或点「保存设置」生效`
-      )
+      const res = await window.paperApi.generateGlossaryByAi(topic)
+      const newId = `file:${res.filePath}`
+      await refreshGlossaryPacks()
+      updateActiveGlossaryIds([...activeGlossaryIds, newId])
+      setAiDomainInput('')
+      setGlossaryNotice(`已生成并勾选「${topic}」词库包（共 ${res.count} 条），点击「保存设置」生效`)
     } catch (err) {
       setGlossaryNotice(`生成失败：${err instanceof Error ? err.message : String(err)}`)
     } finally {
@@ -631,6 +733,43 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     flashFeedback(`已删除服务商组「${groupLabel}」（点保存设置生效）`)
   }
 
+  useEffect(() => {
+    if (!open) return
+    const unsub = window.paperApi.onOfflineDownloadProgress((payload) => {
+      setOfflineProgress((prev) => ({ ...prev, [payload.tierId]: payload }))
+      if (payload.stage === 'done' || payload.stage === 'error' || payload.stage === 'cancelled') {
+        if (payload.message) setOfflineNotice(payload.message)
+        window.paperApi
+          .getOfflineTranslateStatus()
+          .then((st) => setOfflineStatus(st))
+          .catch(() => {})
+      }
+    })
+    return () => unsub()
+  }, [open])
+
+  const handleDownloadOfflineTier = async (tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>) => {
+    setOfflineNotice(null)
+    try {
+      const next = await window.paperApi.downloadOfflineTier(tierId)
+      setOfflineStatus(next)
+      setDraft((prev) => ({
+        ...prev,
+        translateProvider: 'builtin',
+        builtinOfflineTier: tierId
+      }))
+    } catch (err) {
+      setOfflineNotice(err instanceof Error ? err.message : '下载失败，请检查网络连接后重试')
+    }
+  }
+
+  const handleDeleteOfflineTier = async (tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>) => {
+    if (!armConfirm(`del-offline-${tierId}`)) return
+    const next = await window.paperApi.deleteOfflineTier(tierId)
+    setOfflineStatus(next)
+    setOfflineNotice('已删除该离线模型并释放磁盘空间')
+  }
+
   if (!open) return null
 
   const navItems: Array<{ id: SettingsTabId; label: string; icon: React.ReactNode }> = [
@@ -677,195 +816,465 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     {(
                       [
                         {
-                          id: 'free',
-                          title: '免 Key 在线翻译（默认）',
-                          desc: '官方公开免费接口（按本机 IP 每日限量），高频精读建议部署本地翻译模型'
+                          id: 'local',
+                          title: '本地离线翻译（默认）',
+                          desc: '内置三档模型一键下，或连接本机 Ollama，断网无限用'
                         },
                         {
-                          id: 'ollama',
-                          title: '本地 Ollama',
-                          desc: '零成本、毫秒响应、支持混元 Hy-MT3'
+                          id: 'free',
+                          title: '免 Key 在线翻译',
+                          desc: '官方免费接口（按本机 IP 每日限量），仅建议公开文献'
                         },
                         {
                           id: 'openai',
                           title: '复用当前 AI 模型',
-                          desc: '携带论文语境，专治生僻术语'
+                          desc: '携带论文语境，专治生僻长难句（消耗 AI 额度）'
                         }
-                      ] as Array<{ id: TranslateProvider; title: string; desc: string }>
-                    ).map((opt) => (
-                      <label
-                        key={opt.id}
-                        className={`radio-card ${draft.translateProvider === opt.id ? 'selected' : ''}`}
-                      >
-                        <input
-                          type="radio"
-                          name="translateProvider"
-                          checked={draft.translateProvider === opt.id}
-                          onChange={() => setDraft({ ...draft, translateProvider: opt.id })}
-                        />
-                        <div>
-                          <div className="rc-title">{opt.title}</div>
-                          <div className="rc-desc">{opt.desc}</div>
-                        </div>
-                      </label>
-                    ))}
+                      ] as Array<{ id: 'local' | 'free' | 'openai'; title: string; desc: string }>
+                    ).map((opt) => {
+                      const isLocalSelected =
+                        draft.translateProvider === 'builtin' || draft.translateProvider === 'ollama'
+                      const isChecked =
+                        opt.id === 'local' ? isLocalSelected : draft.translateProvider === opt.id
+                      return (
+                        <label
+                          key={opt.id}
+                          className={`radio-card ${isChecked ? 'selected' : ''}`}
+                        >
+                          <input
+                            type="radio"
+                            name="translateProvider"
+                            checked={isChecked}
+                            onChange={() => {
+                              if (opt.id === 'local') {
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  translateProvider:
+                                    prev.translateProvider === 'ollama' ? 'ollama' : 'builtin'
+                                }))
+                              } else {
+                                setDraft({ ...draft, translateProvider: opt.id })
+                              }
+                            }}
+                          />
+                          <div>
+                            <div className="rc-title">{opt.title}</div>
+                            <div className="rc-desc">{opt.desc}</div>
+                          </div>
+                        </label>
+                      )
+                    })}
                   </div>
 
-                  {draft.translateProvider === 'ollama' && (
-                    <div className="form-grid-2">
-                      <div className="form-field">
-                        <label title="本机 Ollama 未启动时会自动在后台静默唤醒">Ollama 服务地址</label>
-                        <input
-                          type="text"
-                          value={draft.ollamaHost}
-                          onChange={(e) => setDraft({ ...draft, ollamaHost: e.target.value })}
-                          placeholder="http://127.0.0.1:11434"
-                        />
-                      </div>
-                      <div className="form-field">
-                        <label>
-                          本地翻译模型名
+                  {(draft.translateProvider === 'builtin' ||
+                    draft.translateProvider === 'ollama') && (
+                    <div className="offline-tiers-box">
+                      <div className="offline-tiers-head">
+                        <div className="local-mode-switch">
+                          <button
+                            type="button"
+                            className={`local-mode-pill ${draft.translateProvider === 'builtin' ? 'active' : ''}`}
+                            onClick={() =>
+                              setDraft((prev) => ({ ...prev, translateProvider: 'builtin' }))
+                            }
+                          >
+                            内置三档模型（免装 Ollama）
+                          </button>
+                          <button
+                            type="button"
+                            className={`local-mode-pill ${draft.translateProvider === 'ollama' ? 'active' : ''}`}
+                            onClick={() =>
+                              setDraft((prev) => ({ ...prev, translateProvider: 'ollama' }))
+                            }
+                          >
+                            连接本机 Ollama
+                          </button>
+                        </div>
+                        {draft.translateProvider === 'builtin' && (
                           <button
                             type="button"
                             className="inline-refresh-btn"
-                            onClick={() => refreshOllama(draft.ollamaHost, true)}
-                            disabled={probingOllama}
+                            onClick={() => void window.paperApi.openOfflineModelsDir()}
+                            title="打开本地离线模型存储目录"
                           >
-                            <RefreshCw size={12} className={probingOllama ? 'spin' : ''} />
-                            <span>探测本机模型</span>
+                            <FolderOpen size={12} />
+                            <span>模型目录</span>
                           </button>
-                        </label>
-                        {ollamaModels.length > 0 ? (
-                          <select
-                            value={draft.ollamaTranslateModel}
-                            onChange={(e) =>
-                              setDraft({ ...draft, ollamaTranslateModel: e.target.value })
-                            }
-                          >
-                            {!ollamaModels.includes(draft.ollamaTranslateModel) &&
-                              draft.ollamaTranslateModel && (
-                                <option value={draft.ollamaTranslateModel}>
-                                  {draft.ollamaTranslateModel}
-                                </option>
-                              )}
-                            {ollamaModels.map((m) => (
-                              <option key={m} value={m}>
-                                {m}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <input
-                            type="text"
-                            value={draft.ollamaTranslateModel}
-                            onChange={(e) =>
-                              setDraft({ ...draft, ollamaTranslateModel: e.target.value })
-                            }
-                            placeholder="hy-mt3-1.8b-gpu:latest"
-                          />
-                        )}
-                        {ollamaProbeMsg && (
-                          <div className="glossary-notice-text" style={{ marginTop: 4 }}>
-                            {ollamaProbeMsg}
-                          </div>
                         )}
                       </div>
+
+                      {draft.translateProvider === 'builtin' ? (
+                        <>
+                          <div className="offline-tiers-list">
+                            {(offlineStatus?.tiers || []).map((tier) => {
+                              const prog = offlineProgress[tier.id]
+                              const isDownloading =
+                                tier.downloading ||
+                                prog?.stage === 'downloading' ||
+                                prog?.stage === 'extracting'
+                              const pct = isDownloading
+                                ? prog?.progressPct ?? tier.progressPct
+                                : tier.progressPct
+                              const dlMB = isDownloading
+                                ? prog?.downloadedMB ?? tier.downloadedMB
+                                : tier.downloadedMB
+                              const totalMB = isDownloading
+                                ? prog?.totalMB ?? tier.totalMB
+                                : tier.totalMB
+                              const isSelected =
+                                (draft.builtinOfflineTier || 'hy-mt3-q4') === tier.id
+
+                              return (
+                                <div
+                                  key={tier.id}
+                                  className={`offline-tier-card ${isSelected ? 'selected' : ''}`}
+                                  onClick={() =>
+                                    setDraft((prev) => ({
+                                      ...prev,
+                                      builtinOfflineTier: tier.id
+                                    }))
+                                  }
+                                >
+                                  <div className="offline-tier-top">
+                                    <div className="offline-tier-title-wrap">
+                                      <input
+                                        type="radio"
+                                        name="builtinOfflineTier"
+                                        checked={isSelected}
+                                        onChange={() =>
+                                          setDraft((prev) => ({
+                                            ...prev,
+                                            builtinOfflineTier: tier.id
+                                          }))
+                                        }
+                                      />
+                                      <span className="offline-tier-name">{tier.name}</span>
+                                      <span className="offline-tier-badge">{tier.badge}</span>
+                                      <span className="offline-tier-license">{tier.license}</span>
+                                    </div>
+                                    <div
+                                      className="offline-tier-actions"
+                                      onClick={(e) => e.stopPropagation()}
+                                    >
+                                      {isDownloading ? (
+                                        <button
+                                          type="button"
+                                          className="secondary-btn mini-btn"
+                                          onClick={() =>
+                                            void window.paperApi.cancelOfflineDownload(tier.id)
+                                          }
+                                        >
+                                          取消
+                                        </button>
+                                      ) : tier.downloaded ? (
+                                        <>
+                                          <span className="offline-ready-pill">
+                                            <Check size={11} /> 已就绪
+                                          </span>
+                                          <button
+                                            type="button"
+                                            className={`icon-btn ${confirmKey === `del-offline-${tier.id}` ? 'danger-confirm' : ''}`}
+                                            onClick={() =>
+                                              void handleDeleteOfflineTier(
+                                                tier.id as Exclude<
+                                                  BuiltinOfflineTierId,
+                                                  'custom-gguf'
+                                                >
+                                              )
+                                            }
+                                            title={
+                                              confirmKey === `del-offline-${tier.id}`
+                                                ? '再点一次确认删除释放磁盘空间'
+                                                : '删除此模型释放空间'
+                                            }
+                                          >
+                                            <Trash2 size={13} />
+                                          </button>
+                                        </>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          className="primary-btn mini-btn"
+                                          onClick={() =>
+                                            void handleDownloadOfflineTier(
+                                              tier.id as Exclude<
+                                                BuiltinOfflineTierId,
+                                                'custom-gguf'
+                                              >
+                                            )
+                                          }
+                                        >
+                                          <Download size={12} />
+                                          <span>一键下载</span>
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <div className="offline-tier-meta">
+                                    <span>适用配置：{tier.hardwareHint}</span>
+                                  </div>
+                                  <div className="offline-tier-desc">{tier.desc}</div>
+
+                                  {isDownloading && (
+                                    <div className="offline-progress-wrap">
+                                      <div className="offline-progress-bar">
+                                        <div
+                                          className="offline-progress-fill"
+                                          style={{ width: `${Math.max(2, pct)}%` }}
+                                        />
+                                      </div>
+                                      <div className="offline-progress-text">
+                                        <span>{prog?.message || '正在下载...'}</span>
+                                        <span>
+                                          {pct}% ({dlMB} / {totalMB} MB)
+                                        </span>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              )
+                            })}
+                          </div>
+                          {offlineNotice && <div className="offline-notice">{offlineNotice}</div>}
+                        </>
+                      ) : (
+                        <div className="form-grid-2">
+                          <div className="form-field">
+                            <label title="本机 Ollama 未启动时会自动在后台静默唤醒">
+                              Ollama 服务地址
+                            </label>
+                            <input
+                              type="text"
+                              value={draft.ollamaHost}
+                              onChange={(e) => setDraft({ ...draft, ollamaHost: e.target.value })}
+                              placeholder="http://127.0.0.1:11434"
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>
+                              本地翻译模型名
+                              <button
+                                type="button"
+                                className="inline-refresh-btn"
+                                onClick={() => refreshOllama(draft.ollamaHost, true)}
+                                disabled={probingOllama}
+                              >
+                                <RefreshCw size={12} className={probingOllama ? 'spin' : ''} />
+                                <span>探测本机模型</span>
+                              </button>
+                            </label>
+                            {ollamaModels.length > 0 ? (
+                              <select
+                                value={draft.ollamaTranslateModel}
+                                onChange={(e) =>
+                                  setDraft({ ...draft, ollamaTranslateModel: e.target.value })
+                                }
+                              >
+                                {!ollamaModels.includes(draft.ollamaTranslateModel) &&
+                                  draft.ollamaTranslateModel && (
+                                    <option value={draft.ollamaTranslateModel}>
+                                      {draft.ollamaTranslateModel}
+                                    </option>
+                                  )}
+                                {ollamaModels.map((m) => (
+                                  <option key={m} value={m}>
+                                    {m}
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <input
+                                type="text"
+                                value={draft.ollamaTranslateModel}
+                                onChange={(e) =>
+                                  setDraft({ ...draft, ollamaTranslateModel: e.target.value })
+                                }
+                                placeholder="hy-mt3-1.8b-gpu:latest"
+                              />
+                            )}
+                            {ollamaProbeMsg && (
+                              <div className="glossary-notice-text" style={{ marginTop: 4 }}>
+                                {ollamaProbeMsg}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
 
                 <div className="form-section">
-                  <h4>
-                    专业翻译词库
-                    {currentGlossaryMode === 'off' ? (
-                      <span className="glossary-count-badge muted">已关闭</span>
-                    ) : (
-                      glossaryInfo &&
-                      glossaryInfo.count > 0 && (
-                        <span className="glossary-count-badge">
-                          {glossaryInfo.fileName} · {glossaryInfo.count} 条
-                        </span>
-                      )
-                    )}
-                  </h4>
-
-                  <div className="glossary-mode-pills">
-                    {(
-                      [
-                        { id: 'builtin', label: '内置材料化学词库' },
-                        { id: 'custom', label: '自定义 CSV 词库' },
-                        { id: 'off', label: '关闭词库（通用学科）' }
-                      ] as Array<{ id: GlossaryMode; label: string }>
-                    ).map((m) => (
+                  <div className="glossary-section-head">
+                    <h4>
+                      专业翻译词库
+                      {(() => {
+                        const checkedPacks = glossaryPacks.filter((p) =>
+                          activeGlossaryIds.includes(p.id)
+                        )
+                        const totalTerms = checkedPacks.reduce((s, p) => s + p.count, 0)
+                        return checkedPacks.length === 0 ? (
+                          <span className="glossary-count-badge muted">未启用</span>
+                        ) : (
+                          <span className="glossary-count-badge">
+                            已选 {checkedPacks.length} 个 · {totalTerms} 条
+                          </span>
+                        )
+                      })()}
+                    </h4>
+                    <div className="glossary-head-actions">
                       <button
-                        key={m.id}
                         type="button"
-                        className={`glossary-mode-pill ${currentGlossaryMode === m.id ? 'active' : ''}`}
-                        onClick={() => void handleChangeGlossaryMode(m.id)}
+                        className="secondary-btn mini-btn"
+                        onClick={() => setCreatingPack((v) => !v)}
                       >
-                        {m.label}
+                        <Plus size={12} />
+                        <span>新建词库</span>
                       </button>
-                    ))}
+                      <button
+                        type="button"
+                        className="secondary-btn mini-btn"
+                        onClick={() => void handleImportGlossaryCsv()}
+                      >
+                        <Upload size={12} />
+                        <span>导入 CSV</span>
+                      </button>
+                    </div>
                   </div>
 
-                  {currentGlossaryMode === 'custom' && (
-                    <div className="dir-picker-row" style={{ marginTop: 8 }}>
+                  <p className="field-hint" style={{ marginTop: 0, marginBottom: 8 }}>
+                    支持同时勾选多个学科词库（交叉学科友好）；自定义词库优先级高于内置词库，点「编辑」可直接在线增删改词条。
+                  </p>
+
+                  {creatingPack && (
+                    <div className="glossary-create-row">
                       <input
                         type="text"
-                        value={draft.glossaryPath}
-                        onChange={(e) => setDraft({ ...draft, glossaryPath: e.target.value })}
-                        placeholder="选择 source,target 格式的 .csv 词库文件"
+                        value={newPackName}
+                        onChange={(e) => setNewPackName(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') void handleCreateGlossaryPack()
+                        }}
+                        placeholder="输入新词库名称，如：光催化个人词库、课题组缩写..."
+                        autoFocus
                       />
-                      <button type="button" className="secondary-btn" onClick={handlePickGlossary}>
-                        <FolderSearch size={14} />
-                        <span>选择 CSV...</span>
+                      <button
+                        type="button"
+                        className="primary-btn mini-btn"
+                        onClick={() => void handleCreateGlossaryPack()}
+                      >
+                        创建并编辑
                       </button>
                       <button
                         type="button"
-                        className="secondary-btn"
-                        onClick={handleExportTemplate}
-                        title="导出两列 source,target 标准 CSV 模板"
+                        className="secondary-btn mini-btn"
+                        onClick={() => {
+                          setCreatingPack(false)
+                          setNewPackName('')
+                        }}
                       >
-                        <Download size={13} />
-                        <span>模板</span>
+                        取消
                       </button>
                     </div>
                   )}
 
-                  {/* 其他专业专属：AI 一键生成本专业词库（单次 300 条 + 支持多次追加扩充） */}
+                  <div className="glossary-pack-grid">
+                    {glossaryPacks.map((pack) => {
+                      const checked = activeGlossaryIds.includes(pack.id)
+                      const isConfirmDel = confirmKey === `del-gloss-${pack.id}`
+                      return (
+                        <div
+                          key={pack.id}
+                          className={`glossary-pack-card ${checked ? 'active' : ''}`}
+                          onClick={() => handleToggleGlossaryPack(pack.id)}
+                        >
+                          <div className="gpc-left">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => {}}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                handleToggleGlossaryPack(pack.id)
+                              }}
+                            />
+                            <div className="gpc-info">
+                              <div className="gpc-title-row">
+                                <span className="gpc-name" title={pack.name}>
+                                  {pack.name}
+                                </span>
+                                <span className={`gpc-tag ${pack.builtin ? 'builtin' : 'custom'}`}>
+                                  {pack.builtin ? '内置' : '自定义'}
+                                </span>
+                              </div>
+                              <div className="gpc-meta">{pack.count} 条术语</div>
+                            </div>
+                          </div>
+
+                          <div
+                            className="gpc-actions"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              className="icon-btn gpc-icon-btn"
+                              onClick={() => void handleOpenGlossaryEditor(pack)}
+                              title="查看 / 在线增删改词条"
+                            >
+                              <Pencil size={12} />
+                            </button>
+                            <button
+                              type="button"
+                              className="icon-btn gpc-icon-btn"
+                              onClick={() => void handleExportGlossaryPack(pack)}
+                              title="导出为 CSV 文件"
+                            >
+                              <Download size={12} />
+                            </button>
+                            {!pack.builtin && (
+                              <button
+                                type="button"
+                                className={`icon-btn gpc-icon-btn ${isConfirmDel ? 'danger-confirm' : ''}`}
+                                onClick={() => void handleDeleteGlossaryPack(pack)}
+                                title={isConfirmDel ? '再点一次确认删除' : '删除此自定义词库'}
+                              >
+                                <Trash2 size={12} />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* 其他专业专属：AI 一键生成新词库包 */}
                   <div className="glossary-ai-gen-box">
                     <div className="glossary-ai-gen-label">
-                      其他专业？输入研究方向一键生成 300 条专属词库（支持多次追加扩充）：
+                      没有你的细分方向？输入学科一键生成 300 条新词库包：
                     </div>
                     <div className="glossary-ai-gen-row">
                       <input
                         type="text"
                         value={aiDomainInput}
                         onChange={(e) => setAiDomainInput(e.target.value)}
-                        placeholder="如：肿瘤免疫、多模态大模型、电力系统..."
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && aiDomainInput.trim() && !generatingGlossary) {
+                            void handleGenerateGlossaryByAi()
+                          }
+                        }}
+                        placeholder="如：钙钛矿太阳能、肿瘤免疫、多模态大模型..."
                       />
                       <button
                         type="button"
                         className="secondary-btn"
                         disabled={!aiDomainInput.trim() || generatingGlossary}
-                        onClick={() => void handleGenerateGlossaryByAi(false)}
-                        title="新建并生成约 300 条该方向核心词库"
+                        onClick={() => void handleGenerateGlossaryByAi()}
+                        title="新建并生成约 300 条该方向核心词库包"
                       >
                         <Sparkles size={13} />
-                        <span>{generatingGlossary ? '生成中...' : 'AI 生成'}</span>
+                        <span>{generatingGlossary ? '生成中...' : 'AI 生成词库'}</span>
                       </button>
-                      {currentGlossaryMode === 'custom' && draft.glossaryPath.trim() && (
-                        <button
-                          type="button"
-                          className="secondary-btn"
-                          disabled={!aiDomainInput.trim() || generatingGlossary}
-                          onClick={() => void handleGenerateGlossaryByAi(true)}
-                          title="在当前自定义 CSV 基础上继续去重追加 250~300 条细分方向术语"
-                        >
-                          <Plus size={13} />
-                          <span>追加扩充</span>
-                        </button>
-                      )}
                       <button
                         type="button"
                         className="secondary-btn"
@@ -1127,7 +1536,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         ? '确认恢复默认？'
                         : promptScope === 'single'
                           ? '恢复默认 (6条)'
-                          : '恢复默认 (4条)'}
+                          : '恢复默认 (5条)'}
                     </span>
                   </button>
                 </h4>
@@ -1429,7 +1838,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <div className="general-row">
                     <div className="general-row-meta">
                       <div className="general-row-title">开机自动启动</div>
-                      <div className="general-row-desc">登录 Windows 后自动启动文献阅读器</div>
+                      <div className="general-row-desc">登录 Windows 后自动启动纸鹤研读</div>
                     </div>
                     <label className="switch-toggle">
                       <input
@@ -1797,6 +2206,164 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               >
                 确认导出
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {editorPack && (
+        <div className="glossary-editor-backdrop" onClick={() => setEditorPack(null)}>
+          <div className="glossary-editor-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="glossary-editor-header">
+              <div className="ge-title-wrap">
+                <strong>{editorPack.name}</strong>
+                <span className="glossary-count-badge">{editorEntries.length} 条</span>
+                {editorPack.builtin && (
+                  <span className="gpc-tag builtin">内置</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setEditorPack(null)}
+                title="关闭"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <div className="glossary-editor-addbar">
+              <input
+                type="text"
+                value={editorNewSource}
+                onChange={(e) => setEditorNewSource(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAddEditorTerm()
+                }}
+                placeholder="新增英文术语或缩写，如：sacrificial agent"
+              />
+              <span className="ge-arrow">→</span>
+              <input
+                type="text"
+                value={editorNewTarget}
+                onChange={(e) => setEditorNewTarget(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAddEditorTerm()
+                }}
+                placeholder="中文标准译法，如：牺牲试剂"
+              />
+              <button
+                type="button"
+                className="primary-btn mini-btn"
+                disabled={!editorNewSource.trim() || !editorNewTarget.trim()}
+                onClick={handleAddEditorTerm}
+              >
+                <Plus size={12} />
+                <span>添加</span>
+              </button>
+            </div>
+
+            <div className="glossary-editor-searchbar">
+              <input
+                type="text"
+                value={editorSearch}
+                onChange={(e) => {
+                  setEditorSearch(e.target.value)
+                  setEditorLimit(120)
+                }}
+                placeholder="搜索英文或中文词条..."
+              />
+            </div>
+
+            {(() => {
+              const q = editorSearch.trim().toLowerCase()
+              const matched = editorEntries
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) =>
+                  q
+                    ? item.source.toLowerCase().includes(q) || item.target.toLowerCase().includes(q)
+                    : true
+                )
+              const visible = matched.slice(0, editorLimit)
+              return (
+                <div className="glossary-editor-list">
+                  {visible.length === 0 ? (
+                    <div className="glossary-editor-empty">
+                      {q ? '没有匹配的词条' : '当前词库还没有词条，可在上方快速添加'}
+                    </div>
+                  ) : (
+                    visible.map(({ item, idx }) => (
+                      <div key={`${idx}-${item.source}`} className="glossary-editor-row">
+                        <input
+                          type="text"
+                          value={item.source}
+                          onChange={(e) => {
+                            const val = e.target.value
+                            setEditorEntries((prev) =>
+                              prev.map((it, i) => (i === idx ? { ...it, source: val } : it))
+                            )
+                          }}
+                        />
+                        <span className="ge-arrow">→</span>
+                        <input
+                          type="text"
+                          value={item.target}
+                          onChange={(e) => {
+                            const val = e.target.value
+                            setEditorEntries((prev) =>
+                              prev.map((it, i) => (i === idx ? { ...it, target: val } : it))
+                            )
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="icon-btn gpc-icon-btn"
+                          onClick={() =>
+                            setEditorEntries((prev) => prev.filter((_, i) => i !== idx))
+                          }
+                          title="删除此词条"
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    ))
+                  )}
+                  {matched.length > editorLimit && (
+                    <button
+                      type="button"
+                      className="secondary-btn glossary-load-more"
+                      onClick={() => setEditorLimit((n) => n + 150)}
+                    >
+                      加载更多（剩余 {matched.length - editorLimit} 条）
+                    </button>
+                  )}
+                </div>
+              )
+            })()}
+
+            <div className="glossary-editor-footer">
+              <span className="ge-footer-hint">
+                {editorPack.builtin
+                  ? '提示：修改内置词库将自动另存为「个人版」并勾选，不改动内置原版。'
+                  : '保存后立即写入词库 CSV，并在点「保存设置」后生效。'}
+              </span>
+              <div className="ge-footer-btns">
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => setEditorPack(null)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="primary-btn"
+                  disabled={savingEditor}
+                  onClick={() => void handleSaveGlossaryEditor()}
+                >
+                  {savingEditor ? '保存中...' : '保存词条'}
+                </button>
+              </div>
             </div>
           </div>
         </div>

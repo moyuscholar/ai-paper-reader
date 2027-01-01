@@ -1,8 +1,47 @@
 import React, { useEffect, useState } from 'react'
-import { X, Save, FileDown, FileText, Highlighter, Sparkles, Share2 } from 'lucide-react'
+import { X, Save, FileDown, FileText, Highlighter, Sparkles } from 'lucide-react'
 import { SaveBundleOptions } from '@shared/types'
 
-type ExportModalMode = 'save' | 'saveAs' | 'share'
+type ExportModalMode = 'save' | 'saveAs'
+const SAVE_PREFS_KEY = 'paper_reader_save_export_prefs_v1'
+
+interface SavedExportPrefs {
+  includeAnnotatedPdf: boolean
+  overwriteOriginalPdf: boolean
+  pdfIncludeStrokes: boolean
+  pdfIncludeNotes: boolean
+  pdfIncludeHighlights: boolean
+  includeNotesMd: boolean
+  includeQaMd: boolean
+}
+
+function loadSavedExportPrefs(): SavedExportPrefs | null {
+  try {
+    const raw = localStorage.getItem(SAVE_PREFS_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<SavedExportPrefs>
+    if (typeof parsed.includeAnnotatedPdf !== 'boolean') return null
+    return {
+      includeAnnotatedPdf: parsed.includeAnnotatedPdf,
+      overwriteOriginalPdf: Boolean(parsed.overwriteOriginalPdf),
+      pdfIncludeStrokes: parsed.pdfIncludeStrokes !== false,
+      pdfIncludeNotes: parsed.pdfIncludeNotes !== false,
+      pdfIncludeHighlights: parsed.pdfIncludeHighlights !== false,
+      includeNotesMd: Boolean(parsed.includeNotesMd),
+      includeQaMd: Boolean(parsed.includeQaMd)
+    }
+  } catch {
+    return null
+  }
+}
+
+function persistExportPrefs(prefs: SavedExportPrefs): void {
+  try {
+    localStorage.setItem(SAVE_PREFS_KEY, JSON.stringify(prefs))
+  } catch {
+    // ignore
+  }
+}
 
 interface SaveExportModalProps {
   open: boolean
@@ -43,6 +82,17 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
   useEffect(() => {
     if (!open) return
     setSelectedMode(mode)
+    const saved = loadSavedExportPrefs()
+    if (saved) {
+      setIncludeAnnotatedPdf(saved.includeAnnotatedPdf)
+      setOverwriteOriginalPdf(saved.overwriteOriginalPdf)
+      setPdfIncludeStrokes(saved.pdfIncludeStrokes)
+      setPdfIncludeNotes(saved.pdfIncludeNotes)
+      setPdfIncludeHighlights(saved.pdfIncludeHighlights)
+      setIncludeNotesMd(saved.includeNotesMd)
+      setIncludeQaMd(saved.includeQaMd)
+      return
+    }
     setOverwriteOriginalPdf(false)
     setPdfIncludeStrokes(true)
     setPdfIncludeNotes(true)
@@ -51,7 +101,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
     const hasNotesText = highlightCount > 0 || noteCount > 0 || docNoteChars > 0
     const hasQa = qaRounds > 0
 
-    // 智能默认勾选：有内容的部分自动勾上；若当前全空则默认勾选批注版 PDF
+    // 首次无记忆时智能默认勾选：有内容的部分自动勾上；若当前全空则默认勾选批注版 PDF
     setIncludeAnnotatedPdf(hasVisualAnnot || (!hasNotesText && !hasQa))
     setIncludeNotesMd(hasNotesText)
     setIncludeQaMd(hasQa)
@@ -66,11 +116,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
       <div className="modal-card save-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>
-            {selectedMode === 'save'
-              ? '保存到原条目目录'
-              : selectedMode === 'share'
-                ? '打包单篇精读分享包 (.zip)'
-                : '另存为到指定位置'}
+            {selectedMode === 'save' ? '保存到 Zotero 原条目目录' : '另存为到指定位置'}
           </h3>
           <button className="icon-btn" onClick={onClose}>
             <X size={17} />
@@ -85,7 +131,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
               onClick={() => setSelectedMode('save')}
             >
               <Save size={13} />
-              <span>保存到原目录</span>
+              <span>保存到 Zotero 原条目</span>
             </button>
             <button
               type="button"
@@ -95,18 +141,13 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
               <FileDown size={13} />
               <span>另存为</span>
             </button>
-            <button
-              type="button"
-              className={`save-mode-tab ${selectedMode === 'share' ? 'active' : ''}`}
-              onClick={() => setSelectedMode('share')}
-            >
-              <Share2 size={13} />
-              <span>分享 (打包 ZIP)</span>
-            </button>
           </div>
 
           <div className="save-target-hint">
-            当前文献：<strong>{paperTitle || '未命名文献'}</strong>（绝不改动 Zotero 数据库）
+            当前文献：<strong>{paperTitle || '未命名文献'}</strong>
+            {selectedMode === 'save'
+              ? '（直接写入 Zotero 原条目目录或原 PDF 同级目录，绝不改动 Zotero 数据库；本次勾选将自动记住）'
+              : '（将弹出文件夹选择框，另存为到你指定的任意目录，不影响原文件；本次勾选将自动记住）'}
           </div>
 
           <div className="save-parts-list">
@@ -228,8 +269,8 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
             type="button"
             className="primary-save-btn"
             disabled={!anySelected || saving}
-            onClick={() =>
-              onConfirm(selectedMode, {
+            onClick={() => {
+              const opts: SaveBundleOptions = {
                 includeAnnotatedPdf,
                 overwriteOriginalPdf: selectedMode === 'save' ? overwriteOriginalPdf : false,
                 pdfIncludeStrokes,
@@ -237,20 +278,26 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
                 pdfIncludeHighlights,
                 includeNotesMd,
                 includeQaMd
+              }
+              persistExportPrefs({
+                includeAnnotatedPdf,
+                overwriteOriginalPdf,
+                pdfIncludeStrokes,
+                pdfIncludeNotes,
+                pdfIncludeHighlights,
+                includeNotesMd,
+                includeQaMd
               })
-            }
+              onConfirm(selectedMode, opts)
+            }}
           >
             {saving
-              ? selectedMode === 'share'
-                ? '正在打包 ZIP...'
-                : '正在保存...'
+              ? '正在保存...'
               : selectedMode === 'save'
                 ? overwriteOriginalPdf && includeAnnotatedPdf
-                  ? '确认覆盖并保存'
-                  : '保存到同目录'
-                : selectedMode === 'share'
-                  ? '打包分享 ZIP 并定位文件'
-                  : '选择位置并保存'}
+                  ? '确认覆盖并保存到原条目'
+                  : '保存到 Zotero 原条目目录'
+                : '选择位置并保存'}
           </button>
         </div>
       </div>

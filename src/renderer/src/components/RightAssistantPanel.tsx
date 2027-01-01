@@ -18,7 +18,6 @@ import {
   Quote,
   FileText,
   SlidersHorizontal,
-  PanelRightClose,
   BookmarkPlus,
   Download,
   Pin,
@@ -44,8 +43,8 @@ interface RightAssistantPanelProps {
   settings: AppSettings
   onUpdateSettings: (partial: Partial<AppSettings>) => void
   onOpenSettingsModal: () => void
+  onOpenTranslateSettings?: () => void
   onOpenPromptsSettings?: () => void
-  onCollapse?: () => void
   // 划词翻译状态
   sourceText: string
   sourceLocation: string
@@ -159,8 +158,8 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
       settings,
       onUpdateSettings,
       onOpenSettingsModal,
+      onOpenTranslateSettings,
       onOpenPromptsSettings,
-      onCollapse,
       sourceText,
       sourceLocation,
       translatedText,
@@ -378,11 +377,17 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
     }
 
     const providerBadge = useMemo(() => {
+      if (settings.translateProvider === 'builtin') {
+        const tier = settings.builtinOfflineTier || 'hy-mt3-q4'
+        if (tier === 'opus-mt-lite') return '内置离线 · OPUS-MT'
+        if (tier === 'hy-mt3-q8') return '内置离线 · Hy-MT3 Q8'
+        return '内置离线 · Hy-MT3 Q4'
+      }
       if (settings.translateProvider === 'ollama') {
         return `本地: ${settings.ollamaTranslateModel.replace(/:latest$/, '') || 'Ollama'}`
       }
       if (settings.translateProvider === 'free') {
-        return '免 Key 在线极速'
+        return '免 Key 在线体验'
       }
       return `API: ${settings.aiModel || '未配置'}`
     }, [settings])
@@ -478,7 +483,7 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
           <div className="pane-header">
             <div className="pane-title-group">
               <Languages size={15} className="accent-icon" />
-              <span className="pane-title">划词实时翻译</span>
+              <span className="pane-title">划词翻译</span>
               {sourceLocation && <span className="loc-tag">{sourceLocation}</span>}
             </div>
 
@@ -491,7 +496,8 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
                 }
                 title="切换划词翻译引擎"
               >
-                <option value="free">免 Key 极速翻译</option>
+                <option value="free">免 Key 在线体验</option>
+                <option value="builtin">内置离线翻译</option>
                 <option value="ollama">
                   本地 Ollama ({settings.ollamaTranslateModel.split(':')[0]})
                 </option>
@@ -515,17 +521,6 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
                 />
                 <span>拼断行</span>
               </label>
-
-              {onCollapse && (
-                <button
-                  type="button"
-                  className="icon-btn mini-collapse-btn"
-                  onClick={onCollapse}
-                  title="隐藏右侧伴读栏 (Ctrl + \)"
-                >
-                  <PanelRightClose size={14} />
-                </button>
-              )}
             </div>
           </div>
 
@@ -540,7 +535,11 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
             </button>
 
             <div className="subbar-right">
-              <span className="engine-hint" onClick={onOpenSettingsModal} title="点击修改模型设置">
+              <span
+                className="engine-hint"
+                onClick={onOpenTranslateSettings || onOpenSettingsModal}
+                title="点击打开「翻译与词库」设置"
+              >
                 {providerBadge}
               </span>
 
@@ -756,15 +755,6 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
                   )
                 })
               )}
-              <button
-                type="button"
-                className="ctx-add-si-btn"
-                onClick={onAttachSiFiles}
-                title="手动挂载补充材料 (SI) PDF，与原文一起联合检索问答"
-              >
-                <Plus size={12} />
-                <span>挂载 SI</span>
-              </button>
             </div>
           )}
 
@@ -977,28 +967,10 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
             </div>
           )}
 
-          {/* 侧边提问工具条 + 合并后的可自定义快捷提示词 + 输入框 */}
+          {/* 合并后的可自定义快捷提示词 + 输入框 */}
           <div className="qa-composer-wrapper">
             <div className="qa-composer-toolbar">
-              <button
-                type="button"
-                className={`quote-grab-btn ${sourceText.trim() ? 'ready' : ''}`}
-                disabled={!sourceText.trim()}
-                onClick={() => {
-                  onAddSelectionAsQuote()
-                  askTextareaRef.current?.focus()
-                }}
-                title="将当前在 PDF 划选的句子加入引用并在此提问（快捷键 Ctrl + Q）"
-              >
-                <Quote size={11} />
-                <span>
-                  {sourceText.trim()
-                    ? `+ 引用划选 (${sourceLocation || '选区'})`
-                    : '划选后点此引用 (Ctrl+Q)'}
-                </span>
-              </button>
-
-              <div className="composer-right-tools">
+              <div className="composer-right-tools" style={{ marginLeft: 'auto' }}>
                 {questionInput.trim().length > 0 && (
                   <button
                     type="button"

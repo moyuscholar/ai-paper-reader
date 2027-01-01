@@ -1,0 +1,930 @@
+source,target
+analog-to-digital converter,模数转换器
+antenna,天线
+attenuation,衰减
+bandpass filter,带通滤波器
+bandwidth,带宽
+baseband,基带
+beamforming,波束成形
+bit error rate,误码率
+carrier frequency,载波频率
+channel capacity,信道容量
+channel estimation,信道估计
+circuit,电路
+clock skew,时钟偏斜
+CMOS,互补金属氧化物半导体
+coding gain,编码增益
+coherent detection,相干检测
+constellation,星座图
+crosstalk,串扰
+cut-off frequency,截止频率
+demodulation,解调
+digital signal processing,数字信号处理
+diode,二极管
+diversity,分集
+Doppler shift,多普勒频移
+dynamic range,动态范围
+electromagnetic compatibility,电磁兼容性
+electromagnetic interference,电磁干扰
+equalization,均衡
+fading channel,衰落信道
+field-effect transistor,场效应晶体管
+flip-flop,触发器
+frequency division multiplexing,频分复用
+frequency modulation,调频
+gain,增益
+gate oxide,栅极氧化层
+harmonic distortion,谐波失真
+impedance matching,阻抗匹配
+integrated circuit,集成电路
+inter-symbol interference,码间干扰
+jitter,抖动
+latency,时延
+leakage current,漏电流
+low-noise amplifier,低噪声放大器
+low-pass filter,低通滤波器
+massive MIMO,大规模多输入多输出
+microstrip,微带线
+microwave,微波
+millimeter wave,毫米波
+mixer,混频器
+modulation,调制
+MOSFET,金属-氧化物-半导体场效应晶体管
+multipath,多径
+multiplexing,复用
+noise figure,噪声系数
+non-orthogonal multiple access,非正交多址接入
+Nyquist rate,奈奎斯特速率
+optical communication,光通信
+orthogonal frequency-division multiplexing,正交频分复用
+oscillator,振荡器
+path loss,路径损耗
+phase-locked loop,锁相环
+phase noise,相位噪声
+photodiode,光电二极管
+power amplifier,功率放大器
+power consumption,功耗
+printed circuit board,印制电路板
+quantization noise,量化噪声
+radio frequency,射频
+receiver,接收机
+rectifier,整流器
+sampling rate,采样率
+semiconductor,半导体
+signal integrity,信号完整性
+signal-to-noise ratio,信噪比
+spectral efficiency,频谱效率
+spectrum sensing,频谱感知
+system-on-chip,片上系统
+terahertz,太赫兹
+threshold voltage,阈值电压
+transceiver,收发器
+transistor,晶体管
+transmission line,传输线
+transmitter,发射机
+waveguide,波导
+wireless sensor network,无线传感器网络
+ADC,模数转换器
+DAC,数模转换器
+DSP,数字信号处理
+FPGA,现场可编程门阵列
+ASIC,专用集成电路
+PCB,印制电路板
+RF,射频
+SNR,信噪比
+BER,误码率
+OFDM,正交频分复用
+MIMO,多输入多输出
+PLL,锁相环
+SoC,片上系统
+EMC,电磁兼容性
+EMI,电磁干扰
+bandgap,禁带宽度
+wide bandgap,宽禁带
+gallium nitride,氮化镓
+silicon carbide,碳化硅
+indium phosphide,磷化铟
+gallium arsenide,砷化镓
+heterojunction,异质结
+pn junction,PN 结
+Schottky barrier,肖特基势垒
+ohmic contact,欧姆接触
+carrier mobility,载流子迁移率
+electron mobility,电子迁移率
+doping concentration,掺杂浓度
+depletion region,耗尽区
+channel length modulation,沟道长度调制
+short-channel effect,短沟道效应
+drain-induced barrier lowering,漏致势垒降低
+subthreshold swing,亚阈值摆幅
+breakdown voltage,击穿电压
+avalanche breakdown,雪崩击穿
+tunneling current,隧穿电流
+hot-carrier injection,热载流子注入
+FinFET,鳍式场效应晶体管
+gate-all-around,全环绕栅极
+high-electron-mobility transistor,高电子迁移率晶体管
+bipolar junction transistor,双极结型晶体管
+insulated-gate bipolar transistor,绝缘栅双极型晶体管
+silicon-on-insulator,绝缘体上硅
+parasitic capacitance,寄生电容
+on-resistance,导通电阻
+transconductance,跨导
+output impedance,输出阻抗
+Fermi level,费米能级
+work function,功函数
+recombination rate,复合率
+quantum well,量子阱
+quantum dot,量子点
+two-dimensional electron gas,二维电子气
+high-k dielectric,高介电常数介质
+epitaxial growth,外延生长
+chemical vapor deposition,化学气相沉积
+atomic layer deposition,原子层沉积
+ion implantation,离子注入
+annealing,退火
+wafer bonding,晶圆键合
+very-large-scale integration,超大规模集成电路
+standard cell,标准单元
+register-transfer level,寄存器传输级
+logic synthesis,逻辑综合
+place and route,布局布线
+static timing analysis,静态时序分析
+clock tree synthesis,时钟树综合
+power delivery network,电源分配网络
+power gating,电源门控
+clock gating,时钟门控
+dynamic voltage and frequency scaling,动态电压频率调节
+setup time,建立时间
+hold time,保持时间
+propagation delay,传播延迟
+critical path,关键路径
+metastability,亚稳态
+latch,锁存器
+multiplexer,多路复用器
+look-up table,查找表
+static random-access memory,静态随机存取存储器
+dynamic random-access memory,动态随机存取存储器
+non-volatile memory,非易失性存储器
+resistive random-access memory,阻变存储器
+magnetoresistive random-access memory,磁阻随机存取存储器
+phase-change memory,相变存储器
+processing-in-memory,存内计算
+compute-in-memory,存算一体
+neuromorphic computing,神经形态计算
+network-on-chip,片上网络
+chiplet,芯粒
+through-silicon via,硅通孔
+design rule checking,设计规则检查
+layout versus schematic,版图与原理图一致性检查
+electromigration,电迁移
+IR drop,电压降
+single-event upset,单粒子翻转
+radiation hardening,抗辐射加固
+built-in self-test,内建自测试
+design for testability,可测性设计
+gate count,门数
+technology node,工艺节点
+fin pitch,鳍间距
+interconnect delay,互连延迟
+3D integration,三维集成
+operational amplifier,运算放大器
+differential amplifier,差分放大器
+instrumentation amplifier,仪表放大器
+transimpedance amplifier,跨阻放大器
+variable gain amplifier,可变增益放大器
+cascode,共源共栅
+current mirror,电流镜
+bandgap reference,带隙基准源
+voltage regulator,稳压器
+low-dropout regulator,低压差线性稳压器
+switched-capacitor circuit,开关电容电路
+DC-DC converter,直流-直流转换器
+buck converter,降压变换器
+boost converter,升压变换器
+voltage-controlled oscillator,压控振荡器
+ring oscillator,环形振荡器
+crystal oscillator,晶体振荡器
+charge pump,电荷泵
+frequency synthesizer,频率合成器
+fractional-N PLL,小数分频锁相环
+digital-to-analog converter,数模转换器
+successive approximation register,逐次逼近型寄存器
+sigma-delta modulator,西格玛-德尔塔调制器
+flash ADC,闪存型模数转换器
+common-mode rejection ratio,共模抑制比
+power supply rejection ratio,电源抑制比
+total harmonic distortion,总谐波失真
+spurious-free dynamic range,无杂散动态范围
+signal-to-noise-and-distortion ratio,信纳比
+effective number of bits,有效位数
+third-order intercept point,三阶交调点
+1-dB compression point,1 dB 压缩点
+intermodulation distortion,互调失真
+gain-bandwidth product,增益带宽积
+slew rate,压摆率
+input-referred noise,输入折算噪声
+flicker noise,闪烁噪声
+thermal noise,热噪声
+shot noise,散粒噪声
+high-pass filter,高通滤波器
+bandstop filter,带阻滤波器
+notch filter,陷波滤波器
+balun,巴伦
+directional coupler,定向耦合器
+power divider,功分器
+discrete Fourier transform,离散傅里叶变换
+fast Fourier transform,快速傅里叶变换
+short-time Fourier transform,短时傅里叶变换
+wavelet transform,小波变换
+Hilbert transform,希尔伯特变换
+Z-transform,Z 变换
+finite impulse response,有限脉冲响应
+infinite impulse response,无限脉冲响应
+adaptive filter,自适应滤波器
+Kalman filter,卡尔曼滤波器
+extended Kalman filter,扩展卡尔曼滤波器
+unscented Kalman filter,无迹卡尔曼滤波器
+particle filter,粒子滤波器
+Wiener filter,维纳滤波器
+matched filter,匹配滤波器
+least mean squares,最小均方
+recursive least squares,递归最小平方
+compressed sensing,压缩感知
+sparse recovery,稀疏恢复
+basis pursuit,基追踪
+orthogonal matching pursuit,正交匹配追踪
+direction of arrival,波达方向
+array manifold,阵列流形
+steering vector,导向矢量
+spatial smoothing,空间平滑
+eigenvalue decomposition,特征值分解
+blind source separation,盲源分离
+independent component analysis,独立成分分析
+time-frequency analysis,时频分析
+power spectral density,功率谱密度
+autocorrelation,自相关
+cross-correlation,互相关
+aliasing,混叠
+anti-aliasing filter,抗混叠滤波器
+oversampling,过采样
+decimation,抽取
+interpolation,插值
+windowing,加窗
+spectral leakage,频谱泄漏
+phase unwrapping,相位解缠
+adaptive beamforming,自适应波束成形
+minimum variance distortionless response,最小方差无失真响应
+Cramér-Rao lower bound,克拉美-罗下界
+maximum likelihood detection,最大似然检测
+zero-forcing,迫零
+quadrature amplitude modulation,正交幅度调制
+phase-shift keying,相移键控
+frequency-shift keying,频移键控
+orthogonal time frequency space,正交时频空
+filter bank multicarrier,滤波器组多载波
+cyclic prefix,循环前缀
+peak-to-average power ratio,峰均功率比
+out-of-band emission,带外辐射
+adjacent channel interference,邻道干扰
+co-channel interference,同频干扰
+inter-carrier interference,载波间干扰
+inter-user interference,用户间干扰
+space-time block code,空时分组码
+spatial multiplexing,空间复用
+spatial modulation,空间调制
+precoding,预编码
+hybrid beamforming,混合波束成形
+reconfigurable intelligent surface,可重构智能表面
+intelligent reflecting surface,智能反射面
+cell-free massive MIMO,无蜂窝大规模 MIMO
+full-duplex,全双工
+self-interference cancellation,自干扰消除
+ultra-reliable low-latency communications,超可靠低时延通信
+enhanced mobile broadband,增强型移动宽带
+massive machine-type communications,海量机器类通信
+non-terrestrial network,非地面网络
+low Earth orbit,低地球轨道
+geostationary orbit,地球静止轨道
+inter-satellite link,星间链路
+cognitive radio,认知无线电
+dynamic spectrum access,动态频谱接入
+cooperative communication,协作通信
+relay network,中继网络
+physical layer security,物理层安全
+secrecy capacity,保密容量
+channel state information,信道状态信息
+bit-interleaved coded modulation,比特交织编码调制
+low-density parity-check code,低密度奇偶校验码
+polar code,极化码
+turbo code,Turbo 码
+convolutional code,卷积码
+Viterbi decoding,维特比译码
+belief propagation,置信传播
+successive interference cancellation,串行干扰消除
+energy efficiency,能量效率
+outage probability,中断概率
+ergodic capacity,遍历容量
+sum-rate,和速率
+Rayleigh fading,瑞利衰落
+Rician fading,莱斯衰落
+Nakagami fading,Nakagami 衰落
+shadow fading,阴影衰落
+delay spread,时延扩展
+coherence bandwidth,相干带宽
+coherence time,相干时间
+additive white Gaussian noise,加性高斯白噪声
+Shannon limit,香农极限
+rate-distortion theory,率失真理论
+source coding,信源编码
+channel coding,信道编码
+optical fiber,光纤
+single-mode fiber,单模光纤
+multimode fiber,多模光纤
+wavelength-division multiplexing,波分复用
+dense wavelength-division multiplexing,密集波分复用
+coherent optical communication,相干光通信
+intensity modulation direct detection,强度调制直接检测
+erbium-doped fiber amplifier,掺铒光纤放大器
+Raman amplifier,拉曼放大器
+semiconductor optical amplifier,半导体光放大器
+laser diode,激光二极管
+distributed feedback laser,分布反馈激光器
+vertical-cavity surface-emitting laser,垂直腔面发射激光器
+Mach-Zehnder modulator,马赫-曾德尔调制器
+electro-absorption modulator,电吸收调制器
+avalanche photodiode,雪崩光电二极管
+Mach-Zehnder interferometer,马赫-曾德尔干涉仪
+fiber Bragg grating,光纤布拉格光栅
+chromatic dispersion,色度色散
+polarization-mode dispersion,偏振模色散
+nonlinear Schrödinger equation,非线性薛定谔方程
+four-wave mixing,四波混频
+self-phase modulation,自相位调制
+cross-phase modulation,交叉相位调制
+stimulated Brillouin scattering,受激布里渊散射
+stimulated Raman scattering,受激拉曼散射
+optical signal-to-noise ratio,光信噪比
+free-space optical communication,自由空间光通信
+visible light communication,可见光通信
+photonic integrated circuit,光子集成电路
+silicon photonics,硅光子学
+microring resonator,微环谐振器
+optical cross-connect,光交叉连接
+reconfigurable optical add-drop multiplexer,可重构光分插复用器
+passive optical network,无源光网络
+quantum key distribution,量子密钥分发
+refractive index,折射率
+numerical aperture,数值孔径
+insertion loss,插入损耗
+return loss,回波损耗
+phased array,相控阵
+patch antenna,贴片天线
+dipole antenna,偶极子天线
+horn antenna,喇叭天线
+parabolic reflector,抛物面反射面天线
+leaky-wave antenna,漏波天线
+metamaterial,超材料
+metasurface,超表面
+frequency selective surface,频率选择表面
+radiation pattern,方向图
+half-power beamwidth,半功率波束宽度
+sidelobe level,副瓣电平
+antenna gain,天线增益
+directivity,方向性系数
+polarization,极化
+circular polarization,圆极化
+cross-polarization,交叉极化
+voltage standing wave ratio,电压驻波比
+reflection coefficient,反射系数
+scattering parameters,散射参数
+Smith chart,史密斯圆图
+coplanar waveguide,共面波导
+substrate integrated waveguide,基片集成波导
+cavity resonator,谐振腔
+quality factor,品质因数
+circulator,环行器
+isolator,隔离器
+phase shifter,移相器
+synthetic aperture radar,合成孔径雷达
+inverse synthetic aperture radar,逆合成孔径雷达
+frequency-modulated continuous-wave,调频连续波
+pulse-Doppler radar,脉冲多普勒雷达
+range resolution,距离分辨率
+azimuth resolution,方位分辨率
+radar cross section,雷达散射截面
+clutter suppression,杂波抑制
+constant false alarm rate,恒虚警率
+ambiguity function,模糊函数
+pulse compression,脉冲压缩
+integrated sensing and communication,通感一体化
+range-Doppler map,距离-多普勒图
+micro-Doppler signature,微多普勒特征
+time-difference-of-arrival,到达时间差
+received signal strength indicator,接收信号强度指示
+angle of arrival,到达角
+VLSI,超大规模集成电路
+RTL,寄存器传输级
+STA,静态时序分析
+LNA,低噪声放大器
+PA,功率放大器
+VCO,压控振荡器
+LDO,低压差线性稳压器
+Op-Amp,运算放大器
+SAR ADC,逐次逼近型模数转换器
+FFT,快速傅里叶变换
+DFT,离散傅里叶变换
+AWGN,加性高斯白噪声
+ISI,码间干扰
+PAPR,峰均功率比
+CSI,信道状态信息
+QAM,正交幅度调制
+QPSK,正交相移键控
+NOMA,非正交多址接入
+RIS,可重构智能表面
+IRS,智能反射面
+LDPC,低密度奇偶校验码
+DoA,波达方向
+CRLB,克拉美-罗下界
+ISAC,通感一体化
+FMCW,调频连续波
+SAR,合成孔径雷达
+RCS,雷达散射截面
+CFAR,恒虚警率
+VSWR,电压驻波比
+WDM,波分复用
+DWDM,密集波分复用
+EDFA,掺铒光纤放大器
+VCSEL,垂直腔面发射激光器
+PIC,光子集成电路
+FSO,自由空间光通信
+OSNR,光信噪比
+LEO,低地球轨道
+URLLC,超可靠低时延通信
+eMBB,增强型移动宽带
+mMTC,海量机器类通信
+HEMT,高电子迁移率晶体管
+GaN,氮化镓
+SiC,碳化硅
+S-parameters,散射参数
+THD,总谐波失真
+SFDR,无杂散动态范围
+ENOB,有效位数
+CMRR,共模抑制比
+PSRR,电源抑制比
+Fermi-Dirac distribution,费米-狄拉克分布
+Boltzmann transport equation,玻尔兹曼输运方程
+drift-diffusion model,漂移-扩散模型
+Shockley-Read-Hall recombination,肖克利-里德-霍尔复合
+Auger recombination,俄歇复合
+radiative recombination,辐射复合
+band-to-band tunneling,带间隧穿
+Fowler-Nordheim tunneling,福勒-诺德海姆隧穿
+thermionic emission,热电子发射
+impact ionization,碰撞电离
+velocity saturation,速度饱和
+ballistic transport,弹道输运
+quasi-ballistic transport,准弹道输运
+quantum confinement,量子限域效应
+density of states,态密度
+effective mass,有效质量
+energy band diagram,能带图
+conduction band,导带
+valence band,价带
+quasi-Fermi level,准费米能级
+intrinsic carrier concentration,本征载流子浓度
+Debye length,德拜长度
+surface potential,表面势
+flat-band voltage,平带电压
+inversion layer,反型层
+accumulation layer,积累层
+body effect,体效应
+gate-induced drain leakage,栅致漏极泄漏（GIDL）
+negative bias temperature instability,负偏压温度不稳定性（NBTI）
+positive bias temperature instability,正偏压温度不稳定性（PBTI）
+time-dependent dielectric breakdown,经时介质击穿（TDDB）
+random telegraph noise,随机电报噪声（RTN）
+latch-up,闩锁效应
+electrostatic discharge,静电放电（ESD）
+nanosheet FET,纳米片场效应晶体管
+complementary FET,互补场效应晶体管（CFET）
+tunnel FET,隧穿场效应晶体管（TFET）
+negative capacitance FET,负电容场效应晶体管（NCFET）
+ferroelectric FET,铁电场效应晶体管（FeFET）
+junctionless transistor,无结晶体管
+lateral DMOS,横向双扩散金属氧化物半导体（LDMOS）
+superjunction MOSFET,超结 MOSFET
+Schottky barrier diode,肖特基势垒二极管
+PIN diode,PIN 二极管
+varactor diode,变容二极管
+Gunn diode,耿氏二极管
+IMPATT diode,雪崩渡越时间二极管
+thyristor,晶闸管
+pseudomorphic HEMT,赝配高电子迁移率晶体管（pHEMT）
+beta-gallium oxide,β 相氧化镓
+molybdenum disulfide,二硫化钼
+graphene FET,石墨烯场效应晶体管
+carbon nanotube FET,碳纳米管场效应晶体管
+heterojunction bipolar transistor,异质结双极晶体管（HBT）
+quantum cascade laser,量子级联激光器
+carrier lifetime,载流子寿命
+photolithography,光刻技术
+extreme ultraviolet lithography,极紫外光刻（EUV）
+immersion lithography,浸没式光刻
+optical proximity correction,光学邻近效应修正（OPC）
+phase-shift mask,相移掩模
+reactive ion etching,反应离子刻蚀（RIE）
+deep reactive ion etching,深反应离子刻蚀（DRIE）
+chemical mechanical planarization,化学机械平坦化（CMP）
+physical vapor deposition,物理气相沉积（PVD）
+molecular beam epitaxy,分子束外延（MBE）
+metal-organic chemical vapor deposition,金属有机化学气相沉积（MOCVD）
+rapid thermal annealing,快速热退火（RTA）
+shallow trench isolation,浅沟槽隔离（STI）
+self-aligned silicide,自对准硅化物（Salicide）
+dual damascene,双大马士革工艺
+backside power delivery network,背面供电网络（BSPDN）
+redistribution layer,重布线层（RDL）
+flip-chip bonding,倒装芯片键合
+wire bonding,引线键合
+hybrid bonding,混合键合
+fan-out wafer-level packaging,扇出型晶圆级封装（FOWLP）
+silicon interposer,硅中介层
+thermal interface material,热界面材料
+thermal resistance,热阻
+junction temperature,结温
+thermal runaway,热失控
+wafer dicing,晶圆切割
+combinational logic,组合逻辑
+sequential logic,时序逻辑
+finite state machine,有限状态机
+retiming,重定时
+clock domain crossing,跨时钟域（CDC）
+asynchronous FIFO,异步先入先出队列
+multi-cycle path,多周期路径
+false path,伪路径
+on-chip variation,片上工艺偏差（OCV）
+static power,静态功耗
+dynamic power,动态功耗
+short-circuit power,短路功耗
+subthreshold leakage,亚阈值漏电
+multi-threshold CMOS,多阈值 CMOS
+adaptive voltage scaling,自适应电压调节（AVS）
+near-threshold computing,近阈值计算
+sub-threshold circuit,亚阈值电路
+transmission gate,传输门
+sense amplifier,灵敏放大器
+bitline,位线
+wordline,字线
+static noise margin,静态噪声容限
+row hammer,行锤攻击效应
+error-correcting code,纠错码（ECC）
+3D NAND flash,三维闪存
+charge trap flash,电荷俘获闪存
+floating gate,浮栅
+ferroelectric RAM,铁电随机存取存储器（FeRAM）
+spin-transfer torque MRAM,自旋转移矩磁阻存储器（STT-MRAM）
+spin-orbit torque MRAM,自旋轨道矩磁阻存储器（SOT-MRAM）
+memristor,忆阻器
+crossbar array,交叉开关阵列
+systolic array,脉动阵列
+wormhole routing,虫洞路由
+virtual channel,虚拟通道
+parasitic extraction,寄生参数提取
+formal equivalence checking,形式等价性检查
+automatic test pattern generation,自动测试向量生成（ATPG）
+scan chain,扫描链
+floorplanning,布图规划
+hardware description language,硬件描述语言（HDL）
+high-level synthesis,高层次综合（HLS）
+common-source amplifier,共源极放大器
+common-gate amplifier,共栅极放大器
+common-drain amplifier,共漏极放大器
+source follower,源极跟随器
+emitter follower,射极跟随器
+differential pair,差分对
+tail current source,尾电流源
+active load,有源负载
+folded cascode,折叠式共源共栅
+telescopic cascode,套筒式共源共栅
+Miller compensation,密勒补偿
+pole splitting,极点分裂
+right-half-plane zero,右半平面零点
+phase margin,相位裕度
+gain margin,增益裕度
+unity-gain bandwidth,单位增益带宽
+closed-loop gain,闭环增益
+open-loop gain,开环增益
+input offset voltage,输入失调电压
+chopper stabilization,斩波稳定技术
+auto-zeroing,自动调零
+correlated double sampling,相关双采样（CDS）
+rail-to-rail,轨到轨
+class-AB amplifier,甲乙类放大器
+class-D amplifier,D 类放大器
+class-E power amplifier,E 类功率放大器
+class-F power amplifier,F 类功率放大器
+Doherty power amplifier,Doherty 功率放大器
+envelope tracking,包络跟踪
+digital predistortion,数字预失真（DPD）
+Gilbert cell,吉尔伯特单元
+image-reject mixer,镜像抑制混频器
+LC tank,LC 谐振槽
+Colpitts oscillator,考毕兹振荡器
+relaxation oscillator,弛豫振荡器
+bang-bang phase detector,Bang-Bang 鉴相器
+time-to-digital converter,时间数字转换器（TDC）
+digitally controlled oscillator,数控振荡器（DCO）
+all-digital phase-locked loop,全数字锁相环（ADPLL）
+delay-locked loop,延迟锁定环（DLL）
+clock and data recovery,时钟与数据恢复（CDR）
+SerDes,串行器/解串器
+PAM4 signaling,四电平脉冲幅度调制信号（PAM4）
+non-return-to-zero,不归零码（NRZ）
+feed-forward equalization,前馈均衡（FFE）
+decision feedback equalization,判决反馈均衡（DFE）
+continuous-time linear equalizer,连续时间线性均衡器（CTLE）
+eye diagram,眼图
+deterministic jitter,确定性抖动
+random jitter,随机抖动
+pipelined ADC,流水线型模数转换器
+time-interleaved ADC,时间交织模数转换器
+noise shaping,噪声整形
+dynamic element matching,动态元件匹配（DEM）
+kickback noise,回踢噪声
+sample-and-hold circuit,采样保持电路
+current-steering DAC,电流舵数模转换器
+switched-mode power supply,开关电源（SMPS）
+buck-boost converter,升降压变换器
+flyback converter,反激式变换器
+LLC resonant converter,LLC 谐振变换器
+zero-voltage switching,零电压开关（ZVS）
+zero-current switching,零电流开关（ZCS）
+pulse-width modulation,脉冲宽度调制（PWM）
+maximum power point tracking,最大功率点跟踪（MPPT）
+energy harvesting,能量采集
+Maxwell's equations,麦克斯韦方程组
+Helmholtz equation,亥姆霍兹方程
+Poynting vector,坡印亭矢量
+skin depth,趋肤深度
+skin effect,趋肤效应
+characteristic impedance,特征阻抗
+propagation constant,传播常数
+phase velocity,相速度
+group velocity,群速度
+dispersion relation,色散关系
+transverse electromagnetic mode,横电磁模（TEM）
+transverse electric mode,横电模（TE）
+transverse magnetic mode,横磁模（TM）
+rectangular waveguide,矩形波导
+Wilkinson power divider,威尔金森功分器
+hybrid coupler,混合耦合器
+branch-line coupler,分支线耦合器
+quarter-wave transformer,四分之一波长变换器
+stub matching,短截线匹配
+bias tee,偏置器
+dielectric resonator,介质谐振器
+surface acoustic wave,声表面波（SAW）
+bulk acoustic wave,体声波（BAW）
+duplexer,双工器
+diplexer,双频合路器
+surface plasmon polariton,表面等离激元（SPP）
+near-field,近场
+far-field,远场
+Friis transmission equation,弗里斯传输方程
+effective isotropic radiated power,等效全向辐射功率（EIRP）
+radiation efficiency,辐射效率
+aperture efficiency,口径效率
+axial ratio,轴比
+front-to-back ratio,前后比
+mutual coupling,互耦效应
+scan blindness,扫描盲区
+grating lobe,栅瓣
+Butler matrix,巴特勒矩阵
+Rotman lens,罗特曼透镜
+reflectarray,反射阵天线
+transmitarray,透射阵天线
+slot antenna,缝隙天线
+Vivaldi antenna,Vivaldi 天线
+log-periodic antenna,对数周期天线
+Yagi-Uda antenna,八木宇田天线
+helical antenna,螺旋天线
+electromagnetic bandgap,电磁带隙结构（EBG）
+artificial magnetic conductor,人工磁导体（AMC）
+specific absorption rate,比吸收率
+anechoic chamber,微波暗室
+vector network analyzer,矢量网络分析仪（VNA）
+spectrum analyzer,频谱分析仪
+time-domain reflectometry,时域反射测量（TDR）
+de-embedding,去嵌入
+dielectric constant,介电常数
+Nyquist-Shannon sampling theorem,奈奎斯特-香农采样定理
+bandpass sampling,带通采样
+non-uniform sampling,非均匀采样
+discrete-time Fourier transform,离散时间傅里叶变换（DTFT）
+discrete cosine transform,离散余弦变换（DCT）
+Gabor transform,加博尔变换
+Wigner-Ville distribution,维格纳-维尔分布
+empirical mode decomposition,经验模态分解（EMD）
+variational mode decomposition,变分模态分解（VMD）
+singular spectrum analysis,奇异谱分析（SSA）
+minimum phase,最小相位
+linear phase,线性相位
+all-pass filter,全通滤波器
+comb filter,梳状滤波器
+polyphase filter,多相滤波器
+quadrature mirror filter,正交镜像滤波器（QMF）
+filter bank,滤波器组
+Savitzky-Golay filter,Savitzky-Golay 滤波器
+median filter,中值滤波器
+total variation denoising,全变差去噪
+sparse representation,稀疏表示
+low-rank matrix completion,低秩矩阵补全
+tensor decomposition,张量分解
+CP decomposition,CP 分解
+Tucker decomposition,Tucker 分解
+MUSIC algorithm,多重信号分类算法（MUSIC）
+ESPRIT algorithm,旋转不变技术信号参数估计算法（ESPRIT）
+generalized sidelobe canceller,广义旁瓣对消器（GSC）
+linearly constrained minimum variance,线性约束最小方差（LCMV）
+Kronecker product,克罗内克积
+Khatri-Rao product,Khatri-Rao 积
+coprime array,互质阵列
+nested array,嵌套阵列
+sparse array,稀疏阵列
+sparse Bayesian learning,稀疏贝叶斯学习（SBL）
+approximate message passing,近似消息传递（AMP）
+expectation propagation,期望传播
+Kalman smoother,卡尔曼平滑器
+unscented transform,无迹变换
+spectral estimation,谱估计
+Shannon-Hartley theorem,香农-哈特利定理
+water-filling algorithm,注水算法
+dirty paper coding,脏纸编码
+interference alignment,干扰对齐
+multiple-access channel,多址接入信道
+broadcast channel,广播信道
+wiretap channel,窃听信道
+decode-and-forward,译码转发
+amplify-and-forward,放大转发
+compress-and-forward,压缩转发
+grant-free random access,免授权随机接入
+slotted ALOHA,时隙 ALOHA 协议
+carrier-sense multiple access,载波侦听多址接入（CSMA）
+rate-splitting multiple access,速率分拆多址接入（RSMA）
+sparse code multiple access,稀疏码多址接入（SCMA）
+spatial division multiple access,空分多址（SDMA）
+index modulation,索引调制
+affine frequency division multiplexing,仿射频分复用（AFDM）
+delay-Doppler domain,时延-多普勒域
+Zak transform,扎克变换
+orthogonal chirp division multiplexing,正交线性调频复用（OCDM）
+single-carrier frequency-division multiple access,单载波频分多址（SC-FDMA）
+extremely large-scale MIMO,超大规模 MIMO（XL-MIMO）
+holographic MIMO,全息 MIMO
+fluid antenna,流体天线
+movable antenna,可移动天线
+stacked intelligent metasurface,堆叠智能超表面（SIM）
+simultaneously transmitting and reflecting RIS,同时透射与反射智能表面（STAR-RIS）
+backscatter communication,反向散射通信
+ambient backscatter,环境反向散射
+simultaneous wireless information and power transfer,无线信息与能量同传（SWIPT）
+semantic communication,语义通信
+age of information,信息年龄（AoI）
+ultra-wideband,超宽带（UWB）
+LoRa,远距离无线电调制（LoRa）
+chirp spread spectrum,线性调频扩频
+narrowband IoT,窄带物联网（NB-IoT）
+underwater acoustic communication,水声通信
+molecular communication,分子通信
+satellite-terrestrial integrated network,星地融合网络
+handover management,切换管理
+beam management,波束管理
+beam training,波束训练
+beam squint,波束斜视
+beam split,波束分裂
+channel reciprocity,信道互易性
+pilot contamination,导频污染
+Zadoff-Chu sequence,Zadoff-Chu 序列
+channel impulse response,信道冲激响应
+channel frequency response,信道频率响应
+power delay profile,功率时延谱
+tapped delay line,抽头延迟线模型
+log-normal shadowing,对数正态阴影衰落
+knife-edge diffraction,刃形绕射
+Reed-Solomon code,里德-所罗门码
+BCH code,BCH 纠错码
+cyclic redundancy check,循环冗余校验（CRC）
+Hamming code,汉明码
+fountain code,喷泉码
+Raptor code,Raptor 码
+spatially coupled LDPC,空间耦合 LDPC 码
+successive cancellation list decoding,连续消除列表译码（SCL）
+Reed-Muller code,里德-穆勒码
+trellis-coded modulation,网格编码调制（TCM）
+probabilistic constellation shaping,概率星座整形
+geometric constellation shaping,几何星座整形
+log-likelihood ratio,对数似然比（LLR）
+EXIT chart,外信息转移图
+sphere decoding,球形译码
+minimum mean square error,最小均方误差（MMSE）
+multi-user detection,多用户检测
+forward error correction,前向纠错（FEC）
+automatic repeat request,自动重传请求（ARQ）
+hybrid ARQ,混合自动重传请求（HARQ）
+Snell's law,斯涅尔折射定律
+total internal reflection,全内反射
+waveguide dispersion,波导色散
+material dispersion,材料色散
+modal dispersion,模间色散
+group velocity dispersion,群速度色散（GVD）
+dispersion-shifted fiber,色散位移光纤
+dispersion-compensating fiber,色散补偿光纤
+hollow-core fiber,空芯光纤
+photonic crystal fiber,光子晶体光纤
+few-mode fiber,少模光纤
+multicore fiber,多芯光纤
+space-division multiplexing,空分复用（SDM）
+mode-division multiplexing,模分复用（MDM）
+orbital angular momentum,轨道角动量（OAM）
+optical time-domain reflectometer,光时域反射仪（OTDR）
+optical spectrum analyzer,光谱分析仪（OSA）
+Fabry-Perot laser,法布里-珀罗激光器
+distributed Bragg reflector laser,分布布拉格反射激光器（DBR）
+tunable laser,可调谐激光器
+external cavity laser,外腔激光器
+mode-locked laser,锁模激光器
+optical frequency comb,光学频率梳
+Kerr frequency comb,克尔光频梳
+electro-optic modulator,电光调制器
+thin-film lithium niobate,薄膜铌酸锂（TFLN）
+acousto-optic modulator,声光调制器
+optical phase-locked loop,光学锁相环
+carrier phase recovery,载波相位恢复
+constant modulus algorithm,恒模算法（CMA）
+digital backpropagation,数字反向传播（DBP）
+amplified spontaneous emission,放大自发辐射（ASE）
+arrayed waveguide grating,阵列波导光栅（AWG）
+wavelength selective switch,波长选择开关（WSS）
+optical burst switching,光突发交换
+rib waveguide,脊形波导
+strip waveguide,条形波导
+grating coupler,光栅耦合器
+multimode interference coupler,多模干涉耦合器（MMI）
+thermo-optic phase shifter,热光移相器
+photodetector,光电探测器
+single-photon avalanche diode,单光子雪崩二极管（SPAD）
+superconducting nanowire single-photon detector,超导纳米线单光子探测器（SNSPD）
+light-emitting diode,发光二极管（LED）
+organic light-emitting diode,有机发光二极管（OLED）
+perovskite solar cell,钙钛矿太阳能电池
+external quantum efficiency,外量子效率（EQE）
+responsivity,响应度
+dark current,暗电流
+noise-equivalent power,噪声等效功率（NEP）
+LiDAR,激光雷达
+optical phased array,光学相控阵（OPA）
+monostatic radar,单站雷达
+bistatic radar,双站雷达
+multistatic radar,多站雷达
+MIMO radar,多输入多输出雷达
+cognitive radar,认知雷达
+passive radar,无源雷达
+millimeter-wave radar,毫米波雷达
+automotive radar,车载雷达
+ground-penetrating radar,探地雷达（GPR）
+synthetic aperture sonar,合成孔径声呐
+Doppler ambiguity,多普勒模糊
+range ambiguity,距离模糊
+range cell migration correction,距离徙动校正（RCMC）
+polar format algorithm,极坐标格式算法
+backprojection algorithm,后向投影算法
+range-Doppler algorithm,距离-多普勒算法
+chirp scaling algorithm,调频变标算法
+space-time adaptive processing,空时自适应处理（STAP）
+moving target indication,动目标显示（MTI）
+ground moving target indication,地面动目标指示（GMTI）
+cell-averaging CFAR,单元平均恒虚警率检测
+track-before-detect,检测前跟踪（TBD）
+multiple hypothesis tracking,多假设跟踪（MHT）
+joint probabilistic data association,联合概率数据关联（JPDA）
+dual-function radar-communication,雷达通信双功能一体化（DFRC）
+time-of-arrival,到达时间（TOA）
+fingerprinting localization,指纹定位
+inertial measurement unit,惯性测量单元（IMU）
+microelectromechanical systems,微机电系统（MEMS）
+MEMS,微机电系统
+MEMS accelerometer,MEMS 加速度计
+MEMS gyroscope,MEMS 陀螺仪
+MEMS resonator,MEMS 谐振器
+capacitive sensing,电容式传感
+piezoresistive sensing,压阻式传感
+piezoelectric transducer,压电换能器
+ultrasonic transducer,超声换能器
+capacitive micromachined ultrasonic transducer,电容式微机械超声换能器（CMUT）
+surface micromachining,表面微加工
+bulk micromachining,体微加工
+squeeze-film damping,压膜阻尼
+thermoelastic damping,热弹阻尼
+microfluidics,微流控技术
+lab-on-a-chip,片上实验室

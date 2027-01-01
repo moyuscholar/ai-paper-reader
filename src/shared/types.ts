@@ -44,8 +44,56 @@ export interface ZoteroLibrarySnapshot {
   items: ZoteroPaperItem[]
 }
 
-export type TranslateProvider = 'ollama' | 'free' | 'openai'
+export type TranslateProvider = 'ollama' | 'free' | 'openai' | 'builtin'
 export type GlossaryMode = 'builtin' | 'custom' | 'off'
+export type BuiltinOfflineTierId = 'opus-mt-lite' | 'hy-mt3-q4' | 'hy-mt3-q8' | 'custom-gguf'
+
+export interface GlossaryPackInfo {
+  id: string
+  name: string
+  filePath: string
+  count: number
+  builtin: boolean
+}
+
+export interface GlossaryTermItem {
+  source: string
+  target: string
+}
+
+export interface OfflineTierStatus {
+  id: BuiltinOfflineTierId
+  name: string
+  badge: string
+  sizeLabel: string
+  license: string
+  hardwareHint: string
+  desc: string
+  engine: 'onnx' | 'llama'
+  downloaded: boolean
+  downloading: boolean
+  progressPct: number
+  downloadedMB: number
+  totalMB: number
+  filePath: string
+}
+
+export interface OfflineTranslateStatusSnapshot {
+  llamaEngineReady: boolean
+  modelsDir: string
+  tiers: OfflineTierStatus[]
+  customGgufPath: string
+  customGgufExists: boolean
+}
+
+export interface OfflineDownloadProgressPayload {
+  tierId: BuiltinOfflineTierId | 'llama-engine'
+  stage: 'downloading' | 'extracting' | 'done' | 'error' | 'cancelled'
+  progressPct: number
+  downloadedMB: number
+  totalMB: number
+  message?: string
+}
 
 export interface AiModelProfile {
   id: string
@@ -84,8 +132,11 @@ export interface AppSettings {
   zoteroDataDir: string
   glossaryPath: string
   glossaryMode?: GlossaryMode
+  activeGlossaryIds?: string[]
   closeAction?: CloseAction
   translateProvider: TranslateProvider
+  builtinOfflineTier?: BuiltinOfflineTierId
+  builtinCustomGgufPath?: string
   ollamaHost: string
   ollamaTranslateModel: string
   autoTranslateOnSelect: boolean

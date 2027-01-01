@@ -141,7 +141,7 @@ export async function exportAnnotatedPdf(
         Subtype: PDFName.of('Text'),
         Rect: [x, yTop - 20, x + 20, yTop],
         Contents: PDFHexString.fromText(content),
-        T: PDFHexString.fromText('文献阅读器笔记'),
+        T: PDFHexString.fromText('纸鹤研读笔记'),
         Name: PDFName.of('Comment'),
         C: [0.98, 0.8, 0.08],
         F: 4

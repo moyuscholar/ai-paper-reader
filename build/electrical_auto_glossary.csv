@@ -1,0 +1,951 @@
+source,target
+active power,有功功率
+actuator,执行器
+adaptive control,自适应控制
+alternating current,交流电
+asymptotic stability,渐近稳定性
+autonomous system,自治系统
+backstepping,反步法
+brushless DC motor,无刷直流电机
+bus voltage,母线电压
+capacitance,电容
+circuit breaker,断路器
+closed-loop control,闭环控制
+controllability,可控性
+converter,变换器
+current ripple,电流纹波
+damping ratio,阻尼比
+deadband,死区
+direct current,直流电
+distributed generation,分布式发电
+disturbance rejection,抗干扰能力
+droop control,下垂控制
+duty cycle,占空比
+dynamic response,动态响应
+economic dispatch,经济调度
+electric vehicle,电动汽车
+electromagnetic torque,电磁转矩
+energy storage system,储能系统
+fault diagnosis,故障诊断
+fault-tolerant control,容错控制
+feedback control,反馈控制
+feedforward control,前馈控制
+field-oriented control,磁场定向控制
+frequency regulation,调频
+fuzzy control,模糊控制
+grid-connected,并网的
+harmonic suppression,谐波抑制
+high-voltage direct current,高压直流输电
+impedance,阻抗
+inductance,电感
+induction motor,感应电机
+insulation,绝缘
+inverter,逆变器
+Kalman filter,卡尔曼滤波器
+linear quadratic regulator,线性二次型调节器
+load forecasting,负荷预测
+Lyapunov stability,李雅普诺夫稳定性
+microgrid,微电网
+model predictive control,模型预测控制
+multi-agent system,多智能体系统
+neural network control,神经网络控制
+nonlinear control,非线性控制
+observability,可观测性
+observer,观测器
+open-loop control,开环控制
+optimal control,最优控制
+overshoot,超调量
+path planning,路径规划
+permanent magnet synchronous motor,永磁同步电机
+phase margin,相位裕度
+photovoltaic,光伏
+PID controller,PID 控制器
+power electronics,电力电子
+power factor,功率因数
+power flow,潮流计算
+power grid,电网
+power quality,电能质量
+pulse width modulation,脉宽调制
+reactive power,无功功率
+rectifier,整流器
+relay protection,继电保护
+renewable energy,可再生能源
+robust control,鲁棒控制
+settling time,调节时间
+short circuit,短路
+sliding mode control,滑模控制
+smart grid,智能电网
+state estimation,状态估计
+state feedback,状态反馈
+state-space,状态空间
+steady-state error,稳态误差
+stator,定子
+rotor,转子
+substation,变电站
+switching frequency,开关频率
+synchronous generator,同步发电机
+system identification,系统辨识
+time delay,时滞
+tracking error,跟踪误差
+transfer function,传递函数
+transformer,变压器
+transient stability,暂态稳定性
+voltage regulation,调压
+HVDC,高压直流输电
+PWM,脉宽调制
+MPC,模型预测控制
+LQR,线性二次型调节器
+PMSM,永磁同步电机
+IGBT,绝缘栅双极型晶体管
+SiC,碳化硅器件
+PID,比例-积分-微分控制
+SOC,荷电状态
+SOH,健康状态
+AC-DC hybrid microgrid,交直流混合微电网
+active distribution network,主动配电网
+apparent power,视在功率
+automatic generation control,自动发电控制
+automatic voltage regulator,自动电压调节器
+black start,黑启动
+busbar,母线
+capacitor bank,电容器组
+contingency analysis,静态安全分析
+demand response,需求响应
+demand-side management,需求侧管理
+distributed energy resources,分布式能源
+distribution network,配电网
+economic load dispatch,经济负荷调度
+electricity market,电力市场
+energy management system,能量管理系统
+flexible AC transmission system,柔性交流输电系统
+frequency deviation,频率偏差
+grid-following inverter,跟网型逆变器
+grid-forming inverter,构网型逆变器
+harmonic distortion,谐波畸变
+inertia response,惯量响应
+islanding detection,孤岛检测
+line loss,线损
+load shedding,切负荷
+magnetic flux,磁通量
+nodal price,节点电价
+optimal power flow,最优潮流
+peak shaving,削峰填谷
+phase angle,相角
+phasor measurement unit,相量测量单元
+power angle,功角
+power grid resilience,电网韧性
+power loss,功率损耗
+power system stabilizer,电力系统稳定器
+primary frequency regulation,一次调频
+reactive power compensation,无功补偿
+secondary frequency regulation,二次调频
+short-circuit ratio,短路比
+small-signal stability,小信号稳定性
+smart meter,智能电表
+state estimator,状态估计器
+static synchronous compensator,静止同步补偿器
+static var compensator,静止无功补偿器
+supervisory control and data acquisition,数据采集与监控系统
+symmetrical components,对称分量法
+synchronous condenser,调相机
+tap changer,分接开关
+three-phase unbalance,三相不平衡
+tie-line,联络线
+transmission line,输电线路
+unit commitment,机组组合
+virtual power plant,虚拟电厂
+virtual synchronous generator,虚拟同步发电机
+voltage collapse,电压崩溃
+voltage sag,电压暂降
+voltage stability,电压稳定性
+voltage swell,电压暂升
+wide-area measurement system,广域测量系统
+zero-sequence current,零序电流
+active front-end,有源前端
+armature reaction,电枢反应
+back electromotive force,反电动势
+bidirectional DC-DC converter,双向直流-直流变换器
+boost converter,升压变换器
+buck converter,降压变换器
+buck-boost converter,升降压变换器
+carrier frequency,载波频率
+cogging torque,齿槽转矩
+common-mode voltage,共模电压
+commutation,换相
+conduction loss,导通损耗
+copper loss,铜损
+current harmonics,电流谐波
+DC-link capacitor,直流母线电容
+dead time,死区时间
+dead-time compensation,死区补偿
+direct torque control,直接转矩控制
+doubly-fed induction generator,双馈感应发电机
+eddy current loss,涡流损耗
+electromagnetic interference,电磁干扰
+flux weakening,弱磁控制
+flyback converter,反激式变换器
+forward converter,正激式变换器
+full-bridge converter,全桥变换器
+gallium nitride,氮化镓
+gate driver,栅极驱动器
+half-bridge converter,半桥变换器
+harmonic current,谐波电流
+hysteresis current control,滞环电流控制
+inductance matrix,电感矩阵
+interior permanent magnet synchronous motor,内置式永磁同步电机
+iron loss,铁损
+LC filter,LC滤波器
+LCL filter,LCL滤波器
+leakage inductance,漏感
+linear motor,直线电机
+magnetic saturation,磁饱和
+magnetizing inductance,励磁电感
+matrix converter,矩阵变换器
+maximum power point tracking,最大功率点跟踪
+modular multilevel converter,模块化多电平换流器
+modulation index,调制比
+neutral-point clamped inverter,中点钳位型逆变器
+phase-locked loop,锁相环
+phase-shifted full-bridge,移相全桥
+power density,功率密度
+power MOSFET,功率金属氧化物半导体场效应晶体管
+reluctance motor,磁阻电机
+resonant converter,谐振变换器
+reverse recovery,反向恢复
+rotor flux,转子磁链
+salient-pole synchronous machine,凸极同步电机
+sensorless control,无传感器控制
+soft switching,软开关
+space vector pulse width modulation,空间矢量脉宽调制
+squirrel-cage induction motor,鼠笼式感应电机
+stator winding,定子绕组
+stepper motor,步进电机
+surface-mounted permanent magnet synchronous motor,表贴式永磁同步电机
+switched reluctance motor,开关磁阻电机
+switching loss,开关损耗
+synchronous rectification,同步整流
+torque ripple,转矩脉动
+total harmonic distortion,总谐波畸变率
+traction motor,牵引电机
+vector control,矢量控制
+voltage source converter,电压源型换流器
+zero-current switching,零电流开关
+zero-voltage switching,零电压开关
+air gap,空气间隙
+arc discharge,电弧放电
+breakdown voltage,击穿电压
+corona discharge,电晕放电
+creeping discharge,沿面放电
+dielectric breakdown,电介质击穿
+dielectric loss,介质损耗
+dissolved gas analysis,油中溶解气体分析
+electric field distribution,电场分布
+electrical treeing,电树枝化
+flashover,闪络
+impulse voltage,冲击电压
+insulation coordination,绝缘配合
+lightning arrester,避雷器
+partial discharge,局部放电
+SF6 switchgear,六氟化硫开关设备
+space charge,空间电荷
+surface flashover,沿面闪络
+surge arrester,浪涌保护器
+transformer oil,变压器油
+vacuum circuit breaker,真空断路器
+withstand voltage,耐受电压
+battery management system,电池管理系统
+charge-discharge cycle,充放电循环
+depth of discharge,放电深度
+electrochemical impedance spectroscopy,电化学阻抗谱
+electrolyzer,电解槽
+energy density,能量密度
+fuel cell,燃料电池
+lithium-ion battery,锂离子电池
+open-circuit voltage,开路电压
+photovoltaic array,光伏阵列
+proton exchange membrane fuel cell,质子交换膜燃料电池
+pumped hydro storage,抽水蓄能
+remaining useful life,剩余使用寿命
+renewable curtailment,可再生能源弃电
+round-trip efficiency,往返效率
+self-discharge,自放电
+solar irradiance,太阳辐照度
+solid-state battery,固态电池
+state of power,功率状态
+supercapacitor,超级电容器
+thermal runaway,热失控
+wind power forecasting,风电功率预测
+wind turbine,风力发电机组
+active disturbance rejection control,自抗扰控制
+asymptotic convergence,渐近收敛
+backstepping control,反步控制
+bang-bang control,邦邦控制
+barrier Lyapunov function,障碍李雅普诺夫函数
+bilinear system,双线性系统
+Bode plot,伯德图
+cascade control,串级控制
+chattering,抖振
+closed-loop pole,闭环极点
+command filter,指令滤波器
+consensus control,一致性控制
+continuous-time system,连续时间系统
+control barrier function,控制障碍函数
+control Lyapunov function,控制李雅普诺夫函数
+convex optimization,凸优化
+cyber-physical system,信息物理系统
+deadbeat control,无差拍控制
+decentralized control,分散控制
+describing function,描述函数
+differential flatness,微分平坦性
+discrete-time system,离散时间系统
+distributed optimization,分布式优化
+disturbance attenuation,扰动抑制
+disturbance observer,扰动观测器
+dynamic programming,动态规划
+eigenvalue assignment,特征值配置
+equilibrium point,平衡点
+event-triggered control,事件触发控制
+extended Kalman filter,扩展卡尔曼滤波器
+extended state observer,扩张状态观测器
+finite-time control,有限时间控制
+fixed-time stability,固定时间稳定性
+formation control,编队控制
+fractional-order control,分数阶控制
+frequency response,频率响应
+gain margin,幅值裕度
+gain scheduling,增益调度
+H-infinity control,H无穷控制
+high-gain observer,高增益观测器
+hybrid system,混杂系统
+input saturation,输入饱和
+input-to-state stability,输入-状态稳定性
+integral windup,积分饱和
+internal model principle,内模原理
+iterative learning control,迭代学习控制
+Kalman-Bucy filter,卡尔曼-布西滤波器
+leader-follower consensus,领航-跟随一致性
+limit cycle,极限环
+linear matrix inequality,线性矩阵不等式
+linear quadratic Gaussian,线性二次高斯控制
+linear time-invariant,线性时不变
+linear time-varying,线性时变
+linearization,线性化
+Lipschitz condition,利普希茨条件
+Luenberger observer,龙伯格观测器
+Lyapunov function,李雅普诺夫函数
+minimax optimization,极小极大优化
+minimum phase system,最小相位系统
+multi-input multi-output,多输入多输出
+networked control system,网络化控制系统
+non-minimum phase,非最小相位
+nonlinear observer,非线性观测器
+Nyquist criterion,奈奎斯特判据
+output feedback,输出反馈
+parameter estimation,参数估计
+particle filter,粒子滤波器
+passivity-based control,无源性控制
+phase portrait,相图
+pole placement,极点配置
+Pontryagin's maximum principle,庞特里亚金极大值原理
+prescribed performance control,预设性能控制
+quadratic programming,二次规划
+receding horizon control,滚动时域控制
+recursive least squares,递推最小二乘法
+reference trajectory,参考轨迹
+reinforcement learning control,强化学习控制
+Riccati equation,黎卡提方程
+root locus,根轨迹
+Routh-Hurwitz criterion,劳斯-赫尔维茨判据
+sampled-data system,采样数据系统
+separation principle,分离原理
+singular perturbation,奇异摄动
+sliding surface,滑模面
+state transition matrix,状态转移矩阵
+step response,阶跃响应
+stochastic control,随机控制
+switched system,切换系统
+terminal sliding mode,终端滑模
+time-varying delay,时变时滞
+tracking control,跟踪控制
+trajectory tracking,轨迹跟踪
+uncertainty quantification,不确定性量化
+unscented Kalman filter,无迹卡尔曼滤波器
+zero dynamics,零动态
+Ackermann steering,阿克曼转向
+autonomous mobile robot,自主移动机器人
+autonomous underwater vehicle,自主水下航行器
+collision avoidance,避碰
+compliant actuator,柔顺执行器
+cooperative control,协同控制
+differential drive,差速驱动
+digital twin,数字孪生
+end-effector,末端执行器
+force control,力控制
+forward kinematics,正运动学
+Hall effect sensor,霍尔效应传感器
+haptic feedback,力觉反馈
+holonomic constraint,完整约束
+humanoid robot,人形机器人
+impedance control,阻抗控制
+inertial measurement unit,惯性测量单元
+inverse dynamics,逆动力学
+inverse kinematics,逆运动学
+Jacobian matrix,雅可比矩阵
+joint torque,关节力矩
+manipulator,机械臂
+mobile manipulator,移动操作臂
+motion planning,运动规划
+nonholonomic constraint,非完整约束
+obstacle avoidance,避障
+odometry,里程计
+parallel manipulator,并联机械臂
+piezoelectric actuator,压电执行器
+pose estimation,位姿估计
+programmable logic controller,可编程逻辑控制器
+quadruped robot,四足机器人
+redundant manipulator,冗余机械臂
+resolver,旋转变压器
+rotary encoder,旋转编码器
+sensor fusion,传感器融合
+servo drive,伺服驱动器
+simultaneous localization and mapping,同步定位与建图
+soft robotics,软体机器人
+visual servoing,视觉伺服
+anomaly detection,异常检测
+condition monitoring,状态监测
+fault detection and isolation,故障检测与隔离
+fault tree analysis,故障树分析
+predictive maintenance,预测性维护
+residual generation,残差生成
+root cause analysis,根因分析
+signal-to-noise ratio,信噪比
+AC,交流
+DC,直流
+ADC,模数转换器
+DAC,数模转换器
+ADRC,自抗扰控制
+AGC,自动发电控制
+AVR,自动电压调节器
+BMS,电池管理系统
+CPS,信息物理系统
+DFIG,双馈感应发电机
+DTC,直接转矩控制
+EKF,扩展卡尔曼滤波器
+EMI,电磁干扰
+EMS,能量管理系统
+ESO,扩张状态观测器
+EV,电动汽车
+FACTS,柔性交流输电系统
+FDI,故障检测与隔离
+FOC,磁场定向控制
+GaN,氮化镓
+ILC,迭代学习控制
+IMU,惯性测量单元
+LMI,线性矩阵不等式
+LQG,线性二次高斯控制
+LTI,线性时不变
+LTV,线性时变
+MIMO,多输入多输出
+MMC,模块化多电平换流器
+MPPT,最大功率点跟踪
+OPF,最优潮流
+PEMFC,质子交换膜燃料电池
+PLC,可编程逻辑控制器
+PLL,锁相环
+PMU,相量测量单元
+PSS,电力系统稳定器
+PV,光伏
+RLS,递推最小二乘法
+RUL,剩余使用寿命
+SCADA,数据采集与监控系统
+SISO,单输入单输出
+SLAM,同步定位与建图
+SMC,滑模控制
+STATCOM,静止同步补偿器
+SVC,静止无功补偿器
+SVPWM,空间矢量脉宽调制
+THD,总谐波畸变率
+UAV,无人机
+UKF,无迹卡尔曼滤波器
+VSC,电压源型换流器
+VSG,虚拟同步发电机
+ZCS,零电流开关
+ZVS,零电压开关
+active power filter,有源电力滤波器
+AC power flow,交流潮流
+AC-DC converter,交直流变换器
+admittance matrix,导纳矩阵
+ancillary service,辅助服务
+area control error,区域控制偏差
+automatic reclosing,自动重合闸
+back-to-back HVDC,背靠背高压直流输电
+blackout,大停电
+branch flow model,支路潮流模型
+bus admittance matrix,节点导纳矩阵
+bus impedance matrix,节点阻抗矩阵
+cascading failure,连锁故障
+combined heat and power,热电联产
+congestion management,阻塞管理
+controllable load,可控负荷
+converter transformer,换流变压器
+current differential protection,电流差动保护
+DC microgrid,直流微电网
+DC power flow,直流潮流
+decentralized energy management,分散式能量管理
+distance protection,距离保护
+distributed slack bus,分布式平衡节点
+distribution static synchronous compensator,配电网静止同步补偿器
+distribution system operator,配电系统运营商
+dynamic economic dispatch,动态经济调度
+dynamic line rating,动态增容
+dynamic state estimation,动态状态估计
+dynamic voltage restorer,动态电压恢复器
+electromagnetic transient,电磁暂态
+electromechanical transient,机电暂态
+energy hub,能源集线器
+equivalent circuit,等效电路
+excitation system,励磁系统
+fault current limiter,故障限流器
+fault location,故障定位
+feeder automation,馈线自动化
+flexible load,柔性负荷
+frequency nadir,频率最低点
+grid impedance,电网阻抗
+grid integration,并网运行
+grounding resistance,接地电阻
+harmonic power flow,谐波潮流
+hierarchical control,分层控制
+high-impedance fault,高阻接地故障
+hosting capacity,消纳能力
+hybrid AC-DC grid,交直流混联电网
+integrated energy system,综合能源系统
+inter-area oscillation,区间振荡
+line commutated converter,电网换相换流器
+load frequency control,负荷频率控制
+load margin,负荷裕度
+locational marginal price,节点边际电价
+loss-of-synchronism,失步
+low-frequency oscillation,低频振荡
+low-voltage ride-through,低电压穿越
+microgrid cluster,微电网群
+multi-energy system,多能互补系统
+multi-terminal DC grid,多端直流电网
+N-1 security criterion,N-1安全准则
+network reconfiguration,网络重构
+neutral grounding,中性点接地
+on-load tap changer,有载调压分接开关
+overcurrent protection,过流保护
+peer-to-peer energy trading,点对点电能交易
+phase-shifting transformer,移相变压器
+phasor data concentrator,相量数据集中器
+power hardware-in-the-loop,功率硬件在环
+power oscillation damping,功率振荡阻尼
+power system restoration,电力系统恢复
+power-to-gas,电转气
+prosumer,产消者
+reactive power dispatch,无功优化调度
+rate of change of frequency,频率变化率
+ring main unit,环网柜
+second-order cone programming,二阶锥规划
+security-constrained economic dispatch,安全约束经济调度
+security-constrained unit commitment,安全约束机组组合
+series compensation,串联补偿
+short-circuit capacity,短路容量
+shunt compensation,并联补偿
+shunt reactor,并联电抗器
+single-line-to-ground fault,单相接地故障
+slack bus,平衡节点
+stochastic unit commitment,随机机组组合
+subsynchronous oscillation,次同步振荡
+subsynchronous resonance,次同步谐振
+unified power flow controller,统一潮流控制器
+unified power quality conditioner,统一电能质量调节器
+voltage unbalance factor,电压不平衡度
+wide-area damping control,广域阻尼控制
+RoCoF,频率变化率
+UPFC,统一潮流控制器
+DSTATCOM,配电网静止同步补偿器
+DVR,动态电压恢复器
+OLTC,有载调压分接开关
+V2G,车辆到电网
+vehicle-to-grid,车辆到电网
+LCC-HVDC,电网换相型高压直流输电
+VSC-HVDC,电压源换流器型高压直流输电
+active power decoupling,有源功率解耦
+air-gap flux density,气隙磁通密度
+armature winding,电枢绕组
+axial-flux permanent magnet machine,轴向磁通永磁电机
+bipolar junction transistor,双极型晶体管
+brushless doubly-fed machine,无刷双馈电机
+capacitance-voltage characteristic,电容-电压特性
+carrier-based PWM,载波脉宽调制
+cascaded H-bridge inverter,级联H桥逆变器
+choke inductor,扼流电感
+circulating current,环流
+clamp diode,钳位二极管
+current-source inverter,电流源型逆变器
+cycloconverter,交-交变频器
+d-q axis transformation,d-q轴变换
+DC-bus voltage balancing,直流母线均压
+deadbeat predictive current control,无差拍预测电流控制
+delta connection,三角形接法
+demagnetization fault,退磁故障
+double-pulse test,双脉冲测试
+dual active bridge,双有源全桥变换器
+eddy current braking,涡流制动
+electric drive,电力传动
+electromagnetic compatibility,电磁兼容性
+electromagnetic field,电磁场
+equivalent series resistance,等效串联电阻
+finite-control-set MPC,有限控制集模型预测控制
+floating capacitor,悬浮电容
+flux linkage,磁链
+flying capacitor inverter,飞跨电容型逆变器
+fractional-slot concentrated winding,分数槽集中绕组
+gate-source voltage,栅源电压
+Halbach array,海尔贝克阵列
+harmonic injection,谐波注入
+high-frequency transformer,高频变压器
+hysteresis loss,磁滞损耗
+inrush current,励磁涌流
+insulated gate bipolar transistor,绝缘栅双极型晶体管
+inter-turn short circuit,匝间短路
+interleaved converter,交错并联变换器
+inverter-fed motor,变频器供电电机
+LLC resonant converter,LLC谐振变换器
+load angle,负载角
+magnetomotive force,磁动势
+maximum torque per ampere,最大转矩电流比
+maximum torque per voltage,最大转矩电压比
+model predictive current control,模型预测电流控制
+model predictive torque control,模型预测转矩控制
+multi-phase motor,多相电机
+multilevel inverter,多电平逆变器
+mutual inductance,互感
+notch filter,陷波滤波器
+parasitic capacitance,寄生电容
+parasitic inductance,寄生电感
+permanent magnet assisted synchronous reluctance motor,永磁辅助同步磁阻电机
+phase-shift modulation,移相调制
+planar transformer,平面变压器
+power semiconductor device,功率半导体器件
+pulse density modulation,脉冲密度调制
+push-pull converter,推挽变换器
+resonant tank,谐振腔
+reverse conduction,反向导通
+rotor bar,转子导条
+rotor eccentricity,转子偏心
+rotor position estimation,转子位置估计
+selective harmonic elimination,特定谐波消除
+self-inductance,自感
+semiconductor switch,半导体开关
+sensorless speed estimation,无传感器转速估计
+shoot-through state,直通状态
+silicon carbide MOSFET,碳化硅金属氧化物半导体场效应晶体管
+sinusoidal pulse width modulation,正弦脉宽调制
+skewing,斜槽
+slot harmonic,齿槽谐波
+snubber circuit,缓冲电路
+soft-magnetic composite,软磁复合材料
+solid-state transformer,固态变压器
+space vector modulation,空间矢量调制
+star connection,星形接法
+stator current,定子电流
+stator resistance,定子电阻
+stray inductance,杂散电感
+stray load loss,杂散负载损耗
+submodule capacitor,子模块电容
+switched-capacitor converter,开关电容变换器
+synchronous reluctance motor,同步磁阻电机
+thermal impedance,热阻抗
+third-harmonic injection,三次谐波注入
+torque density,转矩密度
+turn-off loss,关断损耗
+turn-on loss,开通损耗
+two-level inverter,两电平逆变器
+unipolar modulation,单极性调制
+voltage balancing,均压控制
+winding factor,绕组因数
+wireless power transfer,无线电能传输
+wound-rotor synchronous machine,绕线转子同步电机
+zero-sequence voltage,零序电压
+DAB,双有源全桥变换器
+MTPA,最大转矩电流比
+SPWM,正弦脉宽调制
+WPT,无线电能传输
+Z-source inverter,Z源逆变器
+alternating current breakdown,交流击穿
+avalanche breakdown,雪崩击穿
+battery aging,电池老化
+battery cell balancing,电池单体均衡
+battery pack,电池组
+battery thermal management,电池热管理
+bipolar charge transport,双极性电荷输运
+capacitive voltage divider,电容分压器
+capacity fade,容量衰减
+cell equalization,单体均衡
+charge transfer resistance,电荷转移电阻
+composite insulator,复合绝缘子
+creepage distance,爬电距离
+cross-linked polyethylene,交联聚乙烯
+DC breakdown,直流击穿
+dielectric constant,介电常数
+dielectric elastomer,介电弹性体
+dielectric strength,介电强度
+direct current fast charging,直流快充
+doubly-fed wind turbine,双馈风力发电机
+dry-band arcing,干带电弧
+electric double-layer capacitor,双电层电容器
+electrochemical model,电化学模型
+electrode degradation,电极退化
+electrolyte decomposition,电解液分解
+epoxy resin insulation,环氧树脂绝缘
+equivalent circuit model,等效电路模型
+external quantum efficiency,外量子效率
+fill factor,填充因子
+flow battery,液流电池
+flywheel energy storage,飞轮储能
+gas-insulated switchgear,气体绝缘开关设备
+green hydrogen,绿氢
+hybrid energy storage system,混合储能系统
+hydrogen fuel cell,氢燃料电池
+hydrophobic surface,疏水表面
+impulse breakdown,冲击击穿
+inception voltage,起始电压
+insulation aging,绝缘老化
+insulation resistance,绝缘电阻
+interfacial polarization,界面极化
+internal resistance,内阻
+lightning impulse,雷电冲击
+lithium plating,析锂
+maximum power point,最大功率点
+partial shading,局部阴影
+Paschen's law,帕邢定律
+permanent magnet direct-drive wind turbine,永磁直驱风力发电机
+permittivity,电容率
+perovskite solar cell,钙钛矿太阳能电池
+phase-resolved partial discharge,相位分辨局部放电
+polarization-depolarization current,极化-去极化电流
+pollution flashover,污闪
+polymer insulator,高分子绝缘子
+power-to-heat,电制热
+pulsed electric field,脉冲电场
+Rogowski coil,罗氏线圈
+solid electrolyte interphase,固体电解质界面膜
+space charge accumulation,空间电荷积聚
+state of energy,能量状态
+streamer discharge,流注放电
+surface charge accumulation,表面电荷积聚
+switching impulse,操作冲击
+thermal runaway propagation,热失控蔓延
+tracking resistance,耐漏电起痕性
+transformer bushing,变压器套管
+treeing inception,电树枝起始
+ultra-high voltage,特高压
+vanadium redox flow battery,全钒液流电池
+voltage-current characteristic,伏安特性
+water treeing,水树枝化
+wind shear,风切变
+XLPE,交联聚乙烯
+GIS,气体绝缘开关设备
+SEI,固体电解质界面膜
+UHV,特高压
+actuator fault,执行器故障
+actuator saturation,执行器饱和
+algebraic Riccati equation,代数黎卡提方程
+approximate dynamic programming,近似动态规划
+backstepping design,反步设计
+Bellman's principle of optimality,贝尔曼最优性原理
+bipartite consensus,二分一致性
+boundedness,有界性
+canonical form,标准型
+certainty equivalence principle,确定性等价原理
+closed-loop stability,闭环稳定性
+companion matrix,友矩阵
+complex network,复杂网络
+composite control,复合控制
+constrained optimization,约束优化
+containment control,包含控制
+controllability Gramian,可控性格拉姆矩阵
+cooperative output regulation,协同输出调节
+cost function,代价函数
+cyber-attack,网络攻击
+data-driven control,数据驱动控制
+dead-zone nonlinearity,死区非线性
+denial-of-service attack,拒绝服务攻击
+descriptor system,广义系统
+discrete-time sliding mode,离散时间滑模
+disturbance decoupling,扰动解耦
+dual-rate sampled-data system,双速率采样数据系统
+dynamic event-triggered mechanism,动态事件触发机制
+dynamic output feedback,动态输出反馈
+dynamic surface control,动态面控制
+economic model predictive control,经济模型预测控制
+error dynamics,误差动力学
+explicit model predictive control,显式模型预测控制
+exponential stability,指数稳定性
+false data injection attack,虚假数据注入攻击
+feedback linearization,反馈线性化
+finite-horizon optimal control,有限时域最优控制
+finite-time convergence,有限时间收敛
+fixed-time control,固定时间控制
+formation tracking,编队跟踪
+frequency-domain analysis,频域分析
+fuzzy logic system,模糊逻辑系统
+generalized predictive control,广义预测控制
+global asymptotic stability,全局渐近稳定性
+H2 control,H2控制
+Hamiltonian function,哈密顿函数
+high-order sliding mode,高阶滑模
+homogeneous system,齐次系统
+Hurwitz matrix,赫尔维茨矩阵
+hysteresis nonlinearity,迟滞非线性
+impulse control,脉冲控制
+incremental stability,增量稳定性
+infinite-horizon optimal control,无限时域最优控制
+input delay,输入时滞
+input-output linearization,输入-输出线性化
+integral sliding mode control,积分滑模控制
+internal stability,内部稳定性
+invariant set,不变集
+Kalman decomposition,卡尔曼分解
+Koopman operator,库普曼算子
+LaSalle's invariance principle,拉萨尔不变性原理
+linear parameter-varying,线性变参数
+linear quadratic tracking,线性二次型跟踪
+Lyapunov-Krasovskii functional,李雅普诺夫-克拉索夫斯基泛函
+Lyapunov-Razumikhin theorem,李雅普诺夫-拉祖米欣定理
+Markov jump system,马尔可夫跳变系统
+model reference adaptive control,模型参考自适应控制
+moving horizon estimation,移动时域估计
+multi-objective optimization,多目标优化
+neuro-fuzzy control,神经模糊控制
+nonlinear model predictive control,非线性模型预测控制
+observability Gramian,可观测性格拉姆矩阵
+observer-based control,基于观测器的控制
+output regulation,输出调节
+packet dropout,数据包丢失
+parameter convergence,参数收敛
+persistent excitation,持续激励
+perturbation theory,摄动理论
+Popov criterion,波波夫判据
+positive system,正系统
+predefined-time stability,预定时间稳定性
+quantized control,量化控制
+reachability,可达性
+reaching law,趋近律
+robust adaptive control,鲁棒自适应控制
+robust model predictive control,鲁棒模型预测控制
+self-triggered control,自触发控制
+semidefinite programming,半正定规划
+small-gain theorem,小增益定理
+stochastic differential equation,随机微分方程
+structured singular value,结构奇异值
+super-twisting algorithm,超螺旋算法
+supervisory control,监督控制
+Takagi-Sugeno fuzzy model,高木-关野模糊模型
+time-varying system,时变系统
+tube-based MPC,基于管道的模型预测控制
+uniformly ultimately bounded,一致最终有界
+Zeno behavior,芝诺行为
+zero-order hold,零阶保持器
+LPV,线性变参数
+MRAC,模型参考自适应控制
+NMPC,非线性模型预测控制
+SDP,半正定规划
+active SLAM,主动同步定位与建图
+adaptive cruise control,自适应巡航控制
+aerial manipulator,空中机械臂
+affine formation control,仿射编队控制
+agile flight,敏捷飞行
+autonomous driving,自动驾驶
+autonomous navigation,自主导航
+behavior tree,行为树
+bundle adjustment,光束法平差
+cable-driven parallel robot,绳驱动并联机器人
+Cartesian space,笛卡尔空间
+collision-free trajectory,无碰撞轨迹
+configuration space,位形空间
+continuum robot,连续体机器人
+cooperative localization,协同定位
+cooperative perception,协同感知
+dead reckoning,航位推算
+delta robot,德尔塔机器人
+depth camera,深度相机
+distributed control system,集散控制系统
+dynamic window approach,动态窗口法
+ego-motion estimation,自运动估计
+electronic stability control,电子稳定控制
+exoskeleton robot,外骨骼机器人
+factor graph optimization,因子图优化
+fault accommodation,故障调节
+fault isolation,故障隔离
+fault prognosis,故障预测
+feature matching,特征匹配
+fieldbus,现场总线
+force-position hybrid control,力-位混合控制
+grasp planning,抓取规划
+ground truth,真值
+hardware-in-the-loop simulation,硬件在环仿真
+human-robot collaboration,人机协作
+human-robot interaction,人机交互
+industrial Ethernet,工业以太网
+industrial Internet of Things,工业物联网
+inertial navigation system,惯性导航系统
+iterative closest point,迭代最近点
+joint space,关节空间
+kinematic chain,运动学链
+lane keeping assist,车道保持辅助
+LiDAR odometry,激光雷达里程计
+local path planning,局部路径规划
+loop closure detection,回环检测
+manipulation planning,操作规划
+Markov decision process,马尔可夫决策过程
+minimum-snap trajectory,最小Snap轨迹
+model-based fault diagnosis,基于模型的故障诊断
+multi-robot system,多机器人系统
+occupancy grid map,占据栅格地图
+optical flow,光流
+path tracking,路径跟踪
+perception-action loop,感知-行动闭环
+point cloud registration,点云配准
+potential field method,人工势场法
+predictive control allocation,预测控制分配
+prognostics and health management,预测与健康管理
+quadrotor UAV,四旋翼无人机
+rapidly-exploring random tree,快速扩展随机树
+real-time kinematic positioning,实时动态差分定位
+remaining useful life prediction,剩余使用寿命预测
+robotic grasping,机器人抓取
+sensor calibration,传感器标定
+sensor fault,传感器故障
+serial manipulator,串联机械臂
+signal processing,信号处理
+soft actuator,软体执行器
+state-of-health estimation,健康状态估计
+stereo vision,双目视觉
+surgical robot,手术机器人
+swarm intelligence,群体智能
+swarm robotics,集群机器人
+tactile sensor,触觉传感器
+teleoperation,遥操作
+trajectory optimization,轨迹优化
+unmanned aerial vehicle,无人机
+unmanned ground vehicle,无人地面车辆
+unmanned surface vehicle,无人水面艇
+vehicle dynamics,车辆动力学
+visual-inertial odometry,视觉-惯性里程计
+visual odometry,视觉里程计
+wheeled mobile robot,轮式移动机器人
+workspace analysis,工作空间分析
+yaw stability control,横摆稳定性控制
+DCS,集散控制系统
+HIL,硬件在环
+ICP,迭代最近点
+INS,惯性导航系统
+IIoT,工业物联网
+PHM,预测与健康管理
+RRT,快速扩展随机树
+UGV,无人地面车辆
+USV,无人水面艇
+VIO,视觉-惯性里程计

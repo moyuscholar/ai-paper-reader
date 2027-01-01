@@ -3,9 +3,14 @@ import {
   AppSettings,
   AskPaperRequest,
   BackupExportOptions,
+  BuiltinOfflineTierId,
   ChatMessage,
   ExternalOpenPayload,
   GlossaryMode,
+  GlossaryPackInfo,
+  GlossaryTermItem,
+  OfflineDownloadProgressPayload,
+  OfflineTranslateStatusSnapshot,
   PdfDocAnnotations,
   PdfHighlightItem,
   SaveBundlePayload,
@@ -60,6 +65,30 @@ const api = {
     mode?: GlossaryMode
   ): Promise<{ filePath: string; fileName: string; count: number }> =>
     ipcRenderer.invoke('glossary:status', customPath, mode),
+  listGlossaryPacks: (): Promise<GlossaryPackInfo[]> =>
+    ipcRenderer.invoke('glossary:listPacks'),
+  readGlossaryEntries: (
+    packId: string
+  ): Promise<{ entries: GlossaryTermItem[]; builtin: boolean; filePath: string }> =>
+    ipcRenderer.invoke('glossary:readEntries', packId),
+  saveGlossaryEntries: (
+    packId: string,
+    entries: GlossaryTermItem[]
+  ): Promise<{
+    id: string
+    filePath: string
+    name: string
+    count: number
+    forkedFromBuiltin: boolean
+  }> => ipcRenderer.invoke('glossary:saveEntries', packId, entries),
+  createGlossaryPack: (packName: string): Promise<GlossaryPackInfo> =>
+    ipcRenderer.invoke('glossary:createPack', packName),
+  importGlossaryCsv: (): Promise<GlossaryPackInfo | null> =>
+    ipcRenderer.invoke('glossary:importCsv'),
+  exportGlossaryCsv: (packId: string, defaultName?: string): Promise<string | null> =>
+    ipcRenderer.invoke('glossary:exportCsv', packId, defaultName),
+  deleteGlossaryPack: (packId: string): Promise<boolean> =>
+    ipcRenderer.invoke('glossary:deletePack', packId),
   pickGlossaryFile: (): Promise<string | null> => ipcRenderer.invoke('glossary:pickFile'),
   exportGlossaryTemplate: (): Promise<string | null> =>
     ipcRenderer.invoke('glossary:exportTemplate'),
@@ -104,6 +133,32 @@ const api = {
     ipcRenderer.invoke('pdf:saveBundle', mode, payload),
   listOllamaModels: (host?: string): Promise<string[]> =>
     ipcRenderer.invoke('ollama:listModels', host),
+  getOfflineTranslateStatus: (): Promise<OfflineTranslateStatusSnapshot> =>
+    ipcRenderer.invoke('offlineTranslate:getStatus'),
+  downloadOfflineTier: (
+    tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>
+  ): Promise<OfflineTranslateStatusSnapshot> =>
+    ipcRenderer.invoke('offlineTranslate:download', tierId),
+  cancelOfflineDownload: (tierId: BuiltinOfflineTierId): Promise<boolean> =>
+    ipcRenderer.invoke('offlineTranslate:cancel', tierId),
+  deleteOfflineTier: (
+    tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>
+  ): Promise<OfflineTranslateStatusSnapshot> =>
+    ipcRenderer.invoke('offlineTranslate:delete', tierId),
+  pickCustomGguf: (): Promise<string | null> =>
+    ipcRenderer.invoke('offlineTranslate:pickCustomGguf'),
+  openOfflineModelsDir: (): Promise<string> =>
+    ipcRenderer.invoke('offlineTranslate:openModelsDir'),
+  onOfflineDownloadProgress: (
+    cb: (payload: OfflineDownloadProgressPayload) => void
+  ): (() => void) => {
+    const handler = (
+      _event: Electron.IpcRendererEvent,
+      payload: OfflineDownloadProgressPayload
+    ) => cb(payload)
+    ipcRenderer.on('offlineTranslate:progress', handler)
+    return () => ipcRenderer.removeListener('offlineTranslate:progress', handler)
+  },
   translate: (req: TranslateRequest): Promise<{ started: boolean }> =>
     ipcRenderer.invoke('ai:translate', req),
   askPaper: (req: AskPaperRequest): Promise<{ started: boolean }> =>

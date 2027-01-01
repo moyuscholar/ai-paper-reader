@@ -1,0 +1,37 @@
+PaperCrane (纸鹤研读) — Third-Party Licenses & Attribution
+==========================================================
+
+PaperCrane itself is licensed under the MIT-NC License (see LICENSE).
+This software uses or optionally downloads the following open-source components and models, each governed by its own license:
+
+1. Runtime & Core Libraries
+---------------------------
+- Electron (MIT License) — https://github.com/electron/electron
+- React & React DOM (MIT License) — https://github.com/facebook/react
+- PDF.js / pdfjs-dist (Apache-2.0 License) — https://github.com/mozilla/pdf.js
+- pdf-lib (MIT License) — https://github.com/Hopding/pdf-lib
+- sql.js (MIT License) — https://github.com/sql-js/sql.js
+- KaTeX (MIT License) — https://github.com/KaTeX/KaTeX
+- react-markdown / remark-gfm / remark-math / rehype-katex (MIT License)
+- lucide-react (ISC License) — https://github.com/lucide-icons/lucide
+- @huggingface/transformers (Apache-2.0 License) — https://github.com/huggingface/transformers.js
+
+2. Optional On-Demand Offline Translation Engines & Models
+----------------------------------------------------------
+These components are NOT bundled in the installer and are only downloaded by the user on demand:
+
+- llama.cpp / llama-server (MIT License)
+  https://github.com/ggml-org/llama.cpp
+- Tencent Hy-MT3-1.8B GGUF (Apache-2.0 License)
+  https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B
+- Helsinki-NLP / Xenova opus-mt-en-zh ONNX (CC-BY-4.0 License)
+  https://huggingface.co/Xenova/opus-mt-en-zh
+  Attribution: Original OPUS-MT model by Helsinki-NLP (Language Technology Research Group at the University of Helsinki), ONNX conversion by Xenova.
+
+3. Optional Online Public APIs
+------------------------------
+- MyMemory Translated Public REST API (https://api.mymemory.translated.net)
+  Used only when the user selects free online translation (or as fallback before downloading an offline model).
+  Free anonymous usage is subject to MyMemory's per-IP daily quota (~5,000 chars/day) and public translation memory terms. Unpublished or confidential manuscripts should use local offline models.
+- OpenAlex API (CC0 1.0 Public Domain) — https://openalex.org
+  Used optionally for journal metadata lookup.

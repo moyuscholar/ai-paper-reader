@@ -1,0 +1,917 @@
+source,target
+adaptive immunity,适应性免疫
+adverse event,不良事件
+agonist,激动剂
+angiogenesis,血管生成
+antagonist,拮抗剂
+antibody,抗体
+antigen,抗原
+assay,检测实验
+autoimmune,自身免疫
+bioavailability,生物利用度
+biocompatibility,生物相容性
+biomarker,生物标志物
+biopsy,活检
+blood-brain barrier,血脑屏障
+carcinogenesis,致癌作用
+chemokine,趋化因子
+chemotherapy,化疗
+clinical trial,临床试验
+cohort study,队列研究
+comorbidity,合并症
+cytokine,细胞因子
+cytotoxicity,细胞毒性
+diagnosis,诊断
+dose-dependent,剂量依赖性
+double-blind,双盲
+drug delivery,药物递送
+drug resistance,耐药性
+efficacy,疗效
+endothelial cell,内皮细胞
+epidemiology,流行病学
+epithelium,上皮组织
+fibroblast,成纤维细胞
+half-life,半衰期
+hematopoietic,造血的
+hydrogel,水凝胶
+hypoxia,缺氧
+immune checkpoint,免疫检查点
+immune microenvironment,免疫微环境
+immunohistochemistry,免疫组织化学
+immunotherapy,免疫治疗
+incidence,发病率
+inflammation,炎症
+inhibitor,抑制剂
+innate immunity,固有免疫
+leukocyte,白细胞
+lipid nanoparticle,脂质纳米颗粒
+liposome,脂质体
+lymphocyte,淋巴细胞
+macrophage,巨噬细胞
+metastasis,转移
+monoclonal antibody,单克隆抗体
+mortality,死亡率
+necrosis,坏死
+neoplasm,肿瘤
+neuron,神经元
+neurotransmitter,神经递质
+oncogene,癌基因
+overall survival,总生存期
+oxidative stress,氧化应激
+pathogenesis,发病机制
+pathology,病理学
+pharmacodynamics,药效学
+pharmacokinetics,药代动力学
+placebo,安慰剂
+prevalence,患病率
+prognosis,预后
+progression-free survival,无进展生存期
+radiotherapy,放疗
+randomized controlled trial,随机对照试验
+reactive oxygen species,活性氧
+remission,缓解
+synapse,突触
+T cell,T 细胞
+targeted therapy,靶向治疗
+toxicity,毒性
+tumor microenvironment,肿瘤微环境
+tumor suppressor,抑癌基因
+vaccine,疫苗
+xenograft,异种移植
+ELISA,酶联免疫吸附测定
+RCT,随机对照试验
+BBB,血脑屏障
+TME,肿瘤微环境
+IC50,半数抑制浓度
+MRI,磁共振成像
+CT,计算机断层扫描
+PET,正电子发射断层扫描
+OS,总生存期
+PFS,无进展生存期
+acute kidney injury,急性肾损伤
+acute myeloid leukemia,急性髓系白血病
+adenocarcinoma,腺癌
+adjuvant therapy,辅助治疗
+adoptive cell therapy,过继细胞疗法
+adverse drug reaction,药物不良反应
+albumin,白蛋白
+allogeneic,异基因的
+allograft,同种异体移植物
+amyloid-beta,β-淀粉样蛋白
+anaphylaxis,过敏性休克
+anemia,贫血
+aneurysm,动脉瘤
+angina pectoris,心绞痛
+angiotensin-converting enzyme,血管紧张素转换酶
+animal model,动物模型
+antibiotic stewardship,抗生素管理
+antibody-drug conjugate,抗体偶联药物
+anticoagulant,抗凝剂
+antidepressant,抗抑郁药
+antifungal,抗真菌药
+antigen-presenting cell,抗原呈递细胞
+antihypertensive,降压药
+anti-inflammatory,抗炎的
+antimicrobial,抗菌的
+antipsychotic,抗精神病药
+antiviral,抗病毒药
+aortic stenosis,主动脉瓣狭窄
+aplastic anemia,再生障碍性贫血
+arrhythmia,心律失常
+arteriosclerosis,动脉硬化
+astrocyte,星形胶质细胞
+atherosclerosis,动脉粥样硬化
+atrial fibrillation,心房颤动
+attenuated vaccine,减毒疫苗
+autologous,自体的
+autoantibody,自身抗体
+B cell,B 细胞
+benign tumor,良性肿瘤
+beta-blocker,β受体阻滞剂
+bioequivalence,生物等效性
+biodegradable,可生物降解的
+bioimaging,生物成像
+biopsy specimen,活检标本
+bispecific antibody,双特异性抗体
+blood-tumor barrier,血瘤屏障
+bone marrow,骨髓
+breast cancer,乳腺癌
+cachexia,恶病质
+carcinoma,癌
+cardiac arrest,心脏骤停
+cardiac hypertrophy,心肌肥厚
+cardiomyopathy,心肌病
+cardiotoxicity,心脏毒性
+cardiovascular disease,心血管疾病
+case-control study,病例对照研究
+case fatality rate,病死率
+cell-free DNA,游离 DNA
+central nervous system,中枢神经系统
+cerebral ischemia,脑缺血
+cerebrospinal fluid,脑脊液
+checkpoint blockade,免疫检查点阻断
+chemosensitivity,化疗敏感性
+chimeric antigen receptor,嵌合抗原受体
+chronic kidney disease,慢性肾脏病
+chronic obstructive pulmonary disease,慢性阻塞性肺疾病
+circulating tumor cell,循环肿瘤细胞
+circulating tumor DNA,循环肿瘤 DNA
+cirrhosis,肝硬化
+clearance rate,清除率
+clinical endpoint,临床终点
+clinical remission,临床缓解
+coagulation cascade,凝血级联反应
+cognitive impairment,认知障碍
+colorectal cancer,结直肠癌
+combination therapy,联合治疗
+companion diagnostic,伴随诊断
+complete response,完全缓解
+confidence interval,置信区间
+confounding factor,混杂因素
+congestive heart failure,充血性心力衰竭
+contrast agent,造影剂
+coronary artery disease,冠状动脉疾病
+corticosteroid,皮质类固醇
+cross-sectional study,横断面研究
+cryopreservation,冷冻保存
+cytokine release syndrome,细胞因子释放综合征
+cytotoxic T lymphocyte,细胞毒性 T 淋巴细胞
+deep vein thrombosis,深静脉血栓形成
+degenerative disease,退行性疾病
+dementia,痴呆
+demyelination,脱髓鞘
+dendritic cell,树突状细胞
+diabetes mellitus,糖尿病
+diagnostic accuracy,诊断准确性
+differential diagnosis,鉴别诊断
+disease-free survival,无病生存期
+diuretic,利尿剂
+dopaminergic,多巴胺能的
+dosage regimen,给药方案
+dose escalation,剂量递增
+dose-limiting toxicity,剂量限制性毒性
+drug metabolism,药物代谢
+drug repurposing,老药新用
+drug-drug interaction,药物相互作用
+dysbiosis,菌群失调
+dyslipidemia,血脂异常
+dysplasia,发育不良
+dyspnea,呼吸困难
+echocardiography,超声心动图
+edema,水肿
+embolism,栓塞
+encephalopathy,脑病
+endocrine therapy,内分泌治疗
+endoscopy,内窥镜检查
+epilepsy,癫痫
+etiology,病因学
+exclusion criteria,排除标准
+false negative,假阴性
+false positive,假阳性
+fibrosis,纤维化
+first-in-human,首次人体试验
+first-pass metabolism,首过效应
+follow-up,随访
+formulation,制剂
+gastric cancer,胃癌
+gene delivery,基因递送
+glioblastoma,胶质母细胞瘤
+glucocorticoid,糖皮质激素
+graft-versus-host disease,移植物抗宿主病
+gut-brain axis,肠-脑轴
+hazard ratio,风险比
+hematologic malignancy,血液系统恶性肿瘤
+hemodynamics,血流动力学
+hepatocellular carcinoma,肝细胞癌
+hepatotoxicity,肝毒性
+histopathology,组织病理学
+hormone receptor,激素受体
+humoral immunity,体液免疫
+hyperglycemia,高血糖
+hyperlipidemia,高脂血症
+hypersensitivity,超敏反应
+hypertension,高血压
+immune evasion,免疫逃逸
+immune infiltration,免疫浸润
+immune tolerance,免疫耐受
+immunogenicity,免疫原性
+immunosuppression,免疫抑制
+in situ hybridization,原位杂交
+inclusion criteria,纳入标准
+infarction,梗死
+infectious disease,传染病
+inflammasome,炎症小体
+insulin resistance,胰岛素抵抗
+intention-to-treat,意向性治疗
+interleukin,白细胞介素
+interstitial lung disease,间质性肺病
+ischemia-reperfusion injury,缺血再灌注损伤
+Kaplan-Meier curve,Kaplan-Meier 生存曲线
+leukemia,白血病
+liquid biopsy,液体活检
+longitudinal study,纵向研究
+lung adenocarcinoma,肺腺癌
+lymph node,淋巴结
+lymphangiogenesis,淋巴管生成
+lymphoma,淋巴瘤
+malignancy,恶性肿瘤
+maximal tolerated dose,最大耐受剂量
+melanoma,黑色素瘤
+mesenchymal stem cell,间充质干细胞
+meta-analysis,荟萃分析
+metabolic syndrome,代谢综合征
+micelle,胶束
+microfluidic chip,微流控芯片
+mitochondrial dysfunction,线粒体功能障碍
+molecular imaging,分子影像学
+multidrug resistance,多药耐药性
+multiple myeloma,多发性骨髓瘤
+multiple sclerosis,多发性硬化症
+myeloid-derived suppressor cell,髓源性抑制细胞
+myocardial infarction,心肌梗死
+nanocarrier,纳米载体
+nanomedicine,纳米医学
+nanoparticle,纳米颗粒
+natural killer cell,自然杀伤细胞
+neoadjuvant therapy,新辅助治疗
+nephropathy,肾病
+nephrotoxicity,肾毒性
+neural regeneration,神经再生
+neurodegeneration,神经退行性变
+neuroinflammation,神经炎症
+neuropathic pain,神经病理性疼痛
+neuroprotection,神经保护
+neutropenia,中性粒细胞减少症
+neutrophil,中性粒细胞
+non-inferiority trial,非劣效性试验
+non-small cell lung cancer,非小细胞肺癌
+obesity,肥胖症
+observational study,观察性研究
+odds ratio,比值比
+off-target effect,脱靶效应
+oncolytic virus,溶瘤病毒
+open-label,开放标签
+oral administration,口服给药
+orthotopic model,原位移植模型
+osteoarthritis,骨关节炎
+osteoporosis,骨质疏松症
+ototoxicity,耳毒性
+ovarian cancer,卵巢癌
+p-value,p 值
+palliative care,姑息治疗
+pancreatic ductal adenocarcinoma,胰腺导管腺癌
+paraneoplastic syndrome,副肿瘤综合征
+Parkinson's disease,帕金森病
+partial response,部分缓解
+patient-derived xenograft,人源肿瘤异种移植模型
+PEGylation,聚乙二醇化
+penetrance,外显率
+permeability,通透性
+personalized medicine,个性化医疗
+pharmacogenomics,药物基因组学
+pharmacovigilance,药物警戒
+phase I trial,I 期临床试验
+phase II trial,II 期临床试验
+phase III trial,III 期临床试验
+photodynamic therapy,光动力疗法
+photothermal therapy,光热疗法
+placebo-controlled,安慰剂对照的
+plasma concentration,血药浓度
+platelet,血小板
+pneumonia,肺炎
+preclinical study,临床前研究
+precision medicine,精准医学
+primary endpoint,主要终点
+prodrug,前药
+proinflammatory,促炎的
+prostate cancer,前列腺癌
+pulmonary embolism,肺栓塞
+pulmonary fibrosis,肺纤维化
+pulmonary hypertension,肺动脉高压
+pyroptosis,细胞焦亡
+quality of life,生活质量
+radiosensitizer,放疗增敏剂
+receiver operating characteristic,受试者工作特征
+recurrence,复发
+regenerative medicine,再生医学
+regulatory T cell,调节性 T 细胞
+reproductive toxicity,生殖毒性
+response rate,缓解率
+rheumatoid arthritis,类风湿关节炎
+risk factor,危险因素
+risk ratio,风险比
+sarcoma,肉瘤
+scaffold,支架（组织工程）
+screening,筛查
+secondary endpoint,次要终点
+sensitivity,灵敏度
+sepsis,脓毒症
+septic shock,脓毒性休克
+side effect,副作用
+single-arm trial,单臂试验
+solid tumor,实体瘤
+specificity,特异度
+staging,分期（肿瘤）
+statin,他汀类药物
+stent,支架（血管）
+stratification,分层
+stroke,脑卒中
+subcutaneous,皮下注射的
+survival analysis,生存分析
+sustained release,缓释
+synergistic effect,协同效应
+systemic lupus erythematosus,系统性红斑狼疮
+therapeutic index,治疗指数
+therapeutic window,治疗窗
+thrombocytopenia,血小板减少症
+thrombosis,血栓形成
+tissue engineering,组织工程
+transdermal delivery,透皮给药
+translational medicine,转化医学
+transplant rejection,移植排斥反应
+treatment-emergent adverse event,治疗期间出现的不良事件
+tumorigenesis,肿瘤发生
+ultrasound imaging,超声成像
+viral vector,病毒载体
+wound healing,伤口愈合
+ADC,抗体偶联药物
+ADME,吸收分布代谢排泄
+AE,不良事件
+AKI,急性肾损伤
+ALT,丙氨酸氨基转移酶
+AML,急性髓系白血病
+APC,抗原呈递细胞
+AST,天冬氨酸氨基转移酶
+AUC,药时曲线下面积
+BMI,体重指数
+CAR-T,嵌合抗原受体 T 细胞
+cfDNA,游离 DNA
+CI,置信区间
+CKD,慢性肾脏病
+Cmax,峰浓度
+CNS,中枢神经系统
+COPD,慢性阻塞性肺疾病
+CR,完全缓解
+CRP,C 反应蛋白
+CSF,脑脊液
+CTC,循环肿瘤细胞
+ctDNA,循环肿瘤 DNA
+CTL,细胞毒性 T 淋巴细胞
+DCR,疾病控制率
+DFS,无病生存期
+DLT,剂量限制性毒性
+DWI,弥散加权成像
+ECG,心电图
+EEG,脑电图
+EGFR,表皮生长因子受体
+EPR effect,高通透性和滞留效应
+FDA,美国食品药品监督管理局
+fMRI,功能性磁共振成像
+GFR,肾小球滤过率
+GVHD,移植物抗宿主病
+HCC,肝细胞癌
+HER2,人表皮生长因子受体 2
+HIF-1α,缺氧诱导因子 1α
+HR,风险比
+IBD,炎症性肠病
+ICI,免疫检查点抑制剂
+IFN-γ,γ-干扰素
+IgG,免疫球蛋白 G
+IL-6,白细胞介素 6
+ITT,意向性治疗
+IV,静脉注射
+LDH,乳酸脱氢酶
+LNP,脂质纳米颗粒
+MDSC,髓源性抑制细胞
+MHC,主要组织相容性复合体
+MIC,最小抑菌浓度
+MSC,间充质干细胞
+MTD,最大耐受剂量
+NK cell,自然杀伤细胞
+NSCLC,非小细胞肺癌
+ORR,客观缓解率
+OR,比值比
+PD-1,程序性死亡受体 1
+PD-L1,程序性死亡配体 1
+PDX,人源肿瘤异种移植模型
+PK/PD,药代动力学/药效学
+PR,部分缓解
+QoL,生活质量
+ROC,受试者工作特征曲线
+RR,相对危险度
+SD,疾病稳定
+SLE,系统性红斑狼疮
+TNF-α,肿瘤坏死因子 α
+Treg,调节性 T 细胞
+VEGF,血管内皮生长因子
+WBC,白细胞计数
+tumor mutational burden,肿瘤突变负荷
+TMB,肿瘤突变负荷
+microsatellite instability,微卫星不稳定性
+MSI,微卫星不稳定性
+mismatch repair deficiency,错配修复缺陷
+dMMR,错配修复缺陷
+homologous recombination deficiency,同源重组修复缺陷
+minimal residual disease,微小残留病灶
+MRD,微小残留病灶
+clonal hematopoiesis,克隆性造血
+tumor-infiltrating lymphocyte,肿瘤浸润淋巴细胞
+TIL,肿瘤浸润淋巴细胞
+cancer-associated fibroblast,肿瘤相关成纤维细胞
+tumor-associated macrophage,肿瘤相关巨噬细胞
+TAM,肿瘤相关巨噬细胞
+triple-negative breast cancer,三阴性乳腺癌
+TNBC,三阴性乳腺癌
+squamous cell carcinoma,鳞状细胞癌
+small cell lung cancer,小细胞肺癌
+renal cell carcinoma,肾细胞癌
+clear cell renal cell carcinoma,透明细胞肾细胞癌
+cholangiocarcinoma,胆管癌
+esophageal squamous cell carcinoma,食管鳞状细胞癌
+nasopharyngeal carcinoma,鼻咽癌
+diffuse large B-cell lymphoma,弥漫大 B 细胞淋巴瘤
+chronic lymphocytic leukemia,慢性淋巴细胞白血病
+myelodysplastic syndrome,骨髓增生异常综合征
+myeloproliferative neoplasm,骨髓增殖性肿瘤
+osteosarcoma,骨肉瘤
+Ewing sarcoma,尤文肉瘤
+neuroblastoma,神经母细胞瘤
+retinoblastoma,视网膜母细胞瘤
+astrocytoma,星形细胞瘤
+medulloblastoma,髓母细胞瘤
+neoantigen,新抗原
+abscopal effect,远隔效应
+pseudoprogression,假性进展
+hyperprogression,超进展
+irAE,免疫相关不良事件
+acquired resistance,获得性耐药
+intrinsic resistance,固有耐药
+synthetic lethality,合成致死
+PARP inhibitor,PARP 抑制剂
+tyrosine kinase inhibitor,酪氨酸激酶抑制剂
+proteasome inhibitor,蛋白酶体抑制剂
+CDK4/6 inhibitor,CDK4/6 抑制剂
+proton therapy,质子治疗
+stereotactic body radiation therapy,立体定向体部放疗
+brachytherapy,近距离放疗
+transarterial chemoembolization,经动脉化疗栓塞术
+TACE,经动脉化疗栓塞术
+cryoablation,冷冻消融
+resection margin,手术切缘
+sentinel lymph node,前哨淋巴结
+TNM staging,TNM 分期
+Gleason score,格里森评分
+pathological complete response,病理完全缓解
+major pathological response,主要病理缓解
+event-free survival,无事件生存期
+recurrence-free survival,无复发生存期
+time to progression,至疾病进展时间
+duration of response,缓解持续时间
+cancer immunotherapy,肿瘤免疫治疗
+innate lymphoid cell,固有淋巴细胞
+gamma-delta T cell,γδ T 细胞
+plasmacytoid dendritic cell,浆细胞样树突状细胞
+follicular helper T cell,滤泡辅助性 T 细胞
+memory T cell,记忆 T 细胞
+effector T cell,效应 T 细胞
+T cell exhaustion,T 细胞耗竭
+tissue-resident memory T cell,组织驻留记忆 T 细胞
+plasma cell,浆细胞
+memory B cell,记忆 B 细胞
+mast cell,肥大细胞
+basophil,嗜碱性粒细胞
+eosinophil,嗜酸性粒细胞
+Kupffer cell,库普弗细胞
+alveolar macrophage,肺泡巨噬细胞
+Langerhans cell,朗格汉斯细胞
+pattern recognition receptor,模式识别受体
+NOD-like receptor,NOD 样受体
+cGAS-STING pathway,cGAS-STING 信号通路
+antibody-dependent cellular cytotoxicity,抗体依赖性细胞介导的细胞毒性作用
+ADCC,抗体依赖性细胞介导的细胞毒性作用
+complement-dependent cytotoxicity,补体依赖性细胞毒性作用
+immunological synapse,免疫突触
+costimulatory molecule,共刺激分子
+CTLA-4,细胞毒性 T 淋巴细胞相关抗原 4
+TIM-3,T 细胞免疫球蛋白和黏蛋白结构域分子 3
+TIGIT,具有 Ig 和 ITIM 结构域的 T 细胞免疫受体
+cytokine storm,细胞因子风暴
+macrophage activation syndrome,巨噬细胞活化综合征
+hemophagocytic lymphohistiocytosis,噬血细胞性淋巴组织细胞增多症
+CAR-NK cell,嵌合抗原受体自然杀伤细胞
+cancer vaccine,肿瘤疫苗
+mRNA vaccine,mRNA 疫苗
+immunologic adjuvant,免疫佐剂
+STING agonist,STING 激动剂
+immunogenic cell death,免疫原性细胞死亡
+ICD,免疫原性细胞死亡
+peripheral blood mononuclear cell,外周血单个核细胞
+Th1 cell,辅助性 T 细胞 1
+Th2 cell,辅助性 T 细胞 2
+Th17 cell,辅助性 T 细胞 17
+M1 macrophage,M1 型巨噬细胞
+M2 macrophage,M2 型巨噬细胞
+macrophage polarization,巨噬细胞极化
+neutralizing antibody,中和抗体
+polyclonal antibody,多克隆抗体
+Fc receptor,Fc 受体
+immune reconstitution,免疫重建
+graft rejection,移植物排斥
+immune homeostasis,免疫稳态
+elimination half-life,消除半衰期
+steady-state concentration,稳态血药浓度
+trough concentration,谷浓度
+therapeutic drug monitoring,治疗药物监测
+TDM,治疗药物监测
+area under the curve,药时曲线下面积
+renal clearance,肾清除率
+biliary excretion,胆汁排泄
+enterohepatic circulation,肠肝循环
+cytochrome P450,细胞色素 P450
+CYP450,细胞色素 P450
+phase I metabolism,I 相代谢
+phase II metabolism,II 相代谢
+P-glycoprotein,P-糖蛋白
+efflux transporter,外排转运体
+placental barrier,胎盘屏障
+plasma protein binding,血浆蛋白结合
+unbound fraction,游离分数
+nonlinear pharmacokinetics,非线性药代动力学
+physiologically based pharmacokinetic model,基于生理的药代动力学模型
+PBPK,基于生理的药代动力学模型
+EC50,半数有效浓度
+ED50,半数有效剂量
+LD50,半数致死剂量
+NOAEL,未观察到不良反应的剂量水平
+SAR,构效关系
+quantitative structure-activity relationship,定量构效关系
+QSAR,定量构效关系
+high-throughput screening,高通量筛选
+virtual screening,虚拟筛选
+lead compound,先导化合物
+lead optimization,先导化合物优化
+genotoxicity,遗传毒性
+teratogenicity,致畸性
+mutagenicity,致突变性
+Ames test,艾姆斯试验
+QT prolongation,QT 间期延长
+drug-induced liver injury,药物性肝损伤
+tachyphylaxis,快速耐受性
+withdrawal syndrome,戒断综合征
+partial agonist,部分激动剂
+inverse agonist,反向激动剂
+allosteric modulator,变构调节剂
+irreversible inhibitor,不可逆抑制剂
+receptor desensitization,受体脱敏
+receptor internalization,受体内化
+Tmax,达峰时间
+maximum plasma concentration,血药峰浓度
+minimum inhibitory concentration,最小抑菌浓度
+post-antibiotic effect,抗生素后效应
+chronic toxicity,慢性毒性
+acute toxicity,急性毒性
+maximum tolerated dose,最大耐受剂量
+pharmacophore,药效团
+allosteric site,变构位点
+synergistic interaction,协同相互作用
+antagonistic interaction,拮抗相互作用
+extended release,缓释（延长释放）
+pH-responsive release,pH 响应性释放
+redox-responsive release,氧化还原响应性释放
+stimuli-responsive nanocarrier,刺激响应性纳米载体
+active targeting,主动靶向
+passive targeting,被动靶向
+zeta potential,Zeta 电位
+polydispersity index,多分散指数
+hydrodynamic diameter,水合粒径
+encapsulation efficiency,包封率
+drug loading capacity,载药量
+burst release,突释
+polymeric nanoparticle,聚合物纳米颗粒
+solid lipid nanoparticle,固体脂质纳米粒
+nanostructured lipid carrier,纳米结构脂质载体
+dendrimer,树枝状大分子
+mesoporous silica nanoparticle,介孔二氧化硅纳米粒
+gold nanoparticle,金纳米颗粒
+biomimetic nanoparticle,仿生纳米颗粒
+cell membrane-coated nanoparticle,细胞膜包覆纳米颗粒
+microneedle patch,微针贴片
+thermosensitive hydrogel,温敏水凝胶
+injectable hydrogel,可注射水凝胶
+dry powder inhaler,干粉吸入剂
+metered-dose inhaler,定量吸入气雾剂
+intrathecal injection,鞘内注射
+intraperitoneal injection,腹腔注射
+intramuscular injection,肌肉注射
+intratumoral injection,瘤内注射
+intravenous injection,静脉注射
+amorphous solid dispersion,无定形固体分散体
+mucoadhesive polymer,黏膜黏附聚合物
+lysosomal escape,溶酶体逃逸
+endosomal escape,内体逃逸
+reticuloendothelial system,网状内皮系统
+mononuclear phagocyte system,单核吞噬细胞系统
+protein corona,蛋白冠
+targeted drug delivery,靶向药物递送
+sonodynamic therapy,声动力疗法
+chemodynamic therapy,化学动力学疗法
+photoacoustic imaging,光声成像
+theranostics,诊疗一体化
+metaplasia,化生
+hyperplasia,增生
+atrophy,萎缩
+anaplasia,间变
+carcinoma in situ,原位癌
+invasive carcinoma,浸润性癌
+microvascular invasion,微血管侵犯
+perineural invasion,神经周围侵犯
+coagulative necrosis,凝固性坏死
+liquefactive necrosis,液化性坏死
+caseous necrosis,干酪样坏死
+granuloma,肉芽肿
+granulomatous inflammation,肉芽肿性炎症
+chronic inflammation,慢性炎症
+exudate,渗出液
+transudate,漏出液
+hemorrhage,出血
+hematoma,血肿
+petechia,瘀点
+purpura,紫癜
+steatosis,脂肪变性
+hepatic steatosis,肝脂肪变性
+cholestasis,胆汁淤积
+dystrophic calcification,营养不良性钙化
+vulnerable plaque,易损斑块
+plaque rupture,斑块破裂
+endothelial dysfunction,内皮功能障碍
+myofibroblast,肌成纤维细胞
+tissue remodeling,组织重塑
+multiple organ dysfunction syndrome,多器官功能障碍综合征
+MODS,多器官功能障碍综合征
+systemic inflammatory response syndrome,全身炎症反应综合征
+SIRS,全身炎症反应综合征
+DIC,弥散性血管内凝血
+metabolic acidosis,代谢性酸中毒
+respiratory acidosis,呼吸性酸中毒
+metabolic alkalosis,代谢性碱中毒
+hyperkalemia,高钾血症
+hypokalemia,低钾血症
+hypercalcemia,高钙血症
+hypocalcemia,低钙血症
+ischemia,缺血
+reperfusion,再灌注
+vasoconstriction,血管收缩
+vasodilation,血管舒张
+heart failure with preserved ejection fraction,射血分数保留型心力衰竭
+HFpEF,射血分数保留型心力衰竭
+heart failure with reduced ejection fraction,射血分数降低型心力衰竭
+HFrEF,射血分数降低型心力衰竭
+dilated cardiomyopathy,扩张型心肌病
+hypertrophic cardiomyopathy,肥厚型心肌病
+myocarditis,心肌炎
+pericarditis,心包炎
+ventricular fibrillation,心室颤动
+ventricular tachycardia,室性心动过速
+bradycardia,心动过缓
+myocardial ischemia,心肌缺血
+unstable angina,不稳定型心绞痛
+STEMI,ST 段抬高型心肌梗死
+non-ST-elevation myocardial infarction,非 ST 段抬高型心肌梗死
+NSTEMI,非 ST 段抬高型心肌梗死
+peripheral artery disease,外周动脉疾病
+aortic dissection,主动脉夹层
+carotid artery stenosis,颈动脉狭窄
+Huntington's disease,亨廷顿病
+amyotrophic lateral sclerosis,肌萎缩侧索硬化症
+ALS,肌萎缩侧索硬化症
+frontotemporal dementia,额颞叶痴呆
+vascular dementia,血管性痴呆
+ischemic stroke,缺血性脑卒中
+transient ischemic attack,短暂性脑缺血发作
+TIA,短暂性脑缺血发作
+subarachnoid hemorrhage,蛛网膜下腔出血
+intracerebral hemorrhage,脑出血
+status epilepticus,癫痫持续状态
+migraine,偏头痛
+peripheral neuropathy,周围神经病变
+myasthenia gravis,重症肌无力
+spinal cord injury,脊髓损伤
+traumatic brain injury,创伤性脑损伤
+TBI,创伤性脑损伤
+asthma,哮喘
+bronchiectasis,支气管扩张
+ARDS,急性呼吸窘迫综合征
+idiopathic pulmonary fibrosis,特发性肺纤维化
+IPF,特发性肺纤维化
+pleural effusion,胸腔积液
+pneumothorax,气胸
+obstructive sleep apnea,阻塞性睡眠呼吸暂停
+tuberculosis,结核病
+influenza,流行性感冒
+methicillin-resistant Staphylococcus aureus,耐甲氧西林金黄色葡萄球菌
+MRSA,耐甲氧西林金黄色葡萄球菌
+candidiasis,念珠菌病
+aspergillosis,曲霉病
+type 1 diabetes mellitus,1 型糖尿病
+diabetic nephropathy,糖尿病肾病
+diabetic retinopathy,糖尿病视网膜病变
+diabetic neuropathy,糖尿病神经病变
+diabetic ketoacidosis,糖尿病酮症酸中毒
+hypothyroidism,甲状腺功能减退症
+hyperthyroidism,甲状腺功能亢进症
+Hashimoto's thyroiditis,桥本甲状腺炎
+Cushing's syndrome,库欣综合征
+polycystic ovary syndrome,多囊卵巢综合征
+PCOS,多囊卵巢综合征
+nonalcoholic fatty liver disease,非酒精性脂肪性肝病
+NAFLD,非酒精性脂肪性肝病
+MASLD,代谢功能障碍相关脂肪性肝病
+gout,痛风
+hyperuricemia,高尿酸血症
+Crohn's disease,克罗恩病
+ulcerative colitis,溃疡性结肠炎
+ankylosing spondylitis,强直性脊柱炎
+psoriatic arthritis,银屑病关节炎
+Sjögren's syndrome,干燥综合征
+systemic sclerosis,系统性硬化症
+vasculitis,血管炎
+atopic dermatitis,特应性皮炎
+celiac disease,乳糜泻
+osteomyelitis,骨髓炎
+nephrotic syndrome,肾病综合征
+end-stage renal disease,终末期肾病
+ESRD,终末期肾病
+allocation concealment,分配隐藏
+block randomization,区组随机化
+stratified randomization,分层随机化
+crossover trial,交叉试验
+adaptive trial design,适应性试验设计
+basket trial,篮式试验
+umbrella trial,伞式试验
+platform trial,平台试验
+phase IV trial,IV 期临床试验
+real-world evidence,真实世界证据
+RWE,真实世界证据
+real-world data,真实世界数据
+RWD,真实世界数据
+per-protocol analysis,符合方案集分析
+interim analysis,中期分析
+DSMB,数据安全监查委员会
+statistical power,统计效能
+sample size calculation,样本量计算
+type I error,I 类错误
+type II error,II 类错误
+Cox proportional hazards model,Cox 比例风险模型
+log-rank test,对数秩检验
+propensity score matching,倾向性评分匹配
+PSM,倾向性评分匹配
+inverse probability weighting,逆概率加权
+logistic regression,逻辑回归
+multivariable regression,多变量回归
+linear mixed-effects model,线性混合效应模型
+subgroup analysis,亚组分析
+publication bias,发表偏倚
+funnel plot,漏斗图
+forest plot,森林图
+number needed to treat,需治疗人数
+NNT,需治疗人数
+absolute risk reduction,绝对风险降低
+relative risk reduction,相对风险降低
+positive predictive value,阳性预测值
+PPV,阳性预测值
+negative predictive value,阴性预测值
+NPV,阴性预测值
+AUROC,ROC 曲线下面积
+concordance index,一致性指数
+C-index,一致性指数
+calibration curve,校准曲线
+decision curve analysis,决策曲线分析
+standardized mortality ratio,标准化死亡比
+disability-adjusted life year,伤残调整寿命年
+quality-adjusted life year,质量调整生命年
+QALY,质量调整生命年
+good clinical practice,药物临床试验质量管理规范
+GCP,药物临床试验质量管理规范
+institutional review board,机构审查委员会
+IRB,机构审查委员会
+serious adverse event,严重不良事件
+SAE,严重不良事件
+dose-response curve,剂量-反应曲线
+computed tomography angiography,CT 血管造影
+magnetic resonance angiography,磁共振血管造影
+diffusion tensor imaging,弥散张量成像
+perfusion-weighted imaging,灌注加权成像
+PET-CT,正电子发射断层显像/X 线计算机体层成像
+SPECT,单光子发射计算机断层成像
+contrast-enhanced ultrasound,超声造影
+Doppler ultrasound,多普勒超声
+elastography,弹性成像
+mammography,乳腺 X 线摄影
+optical coherence tomography,光学相干断层扫描
+OCT,光学相干断层扫描
+fine-needle aspiration,细针穿刺抽吸
+core needle biopsy,粗针穿刺活检
+bronchoscopy,支气管镜检查
+colonoscopy,结肠镜检查
+laparoscopy,腹腔镜检查
+bone marrow aspiration,骨髓穿刺
+lumbar puncture,腰椎穿刺
+multiplex immunofluorescence,多重免疫荧光
+digital pathology,数字病理学
+whole-slide imaging,全切片成像
+computer-aided diagnosis,计算机辅助诊断
+point-of-care testing,即时检验
+POCT,即时检验
+lateral flow assay,侧向流层析检测
+chemiluminescent immunoassay,化学发光免疫分析
+metagenomic next-generation sequencing,宏基因组二代测序
+blood culture,血培养
+antimicrobial susceptibility testing,抗菌药物敏感性试验
+minimally invasive surgery,微创手术
+robotic-assisted surgery,机器人辅助手术
+laparoscopic surgery,腹腔镜手术
+endoscopic resection,内镜下切除术
+radical resection,根治性切除术
+anastomosis,吻合术
+hemostasis,止血
+surgical site infection,手术部位感染
+enhanced recovery after surgery,加速康复外科
+ERAS,加速康复外科
+organ transplantation,器官移植
+HSCT,造血干细胞移植
+cold ischemia time,冷缺血时间
+warm ischemia time,热缺血时间
+decellularized extracellular matrix,脱细胞细胞外基质
+dECM,脱细胞细胞外基质
+electrospun scaffold,静电纺丝支架
+bioink,生物墨水
+bone regeneration,骨再生
+cartilage repair,软骨修复
+peripheral nerve repair,周围神经修复
+cardiac patch,心肌补片
+prognostic biomarker,预后生物标志物
+diagnostic biomarker,诊断生物标志物
+surrogate endpoint,替代终点
+carcinoembryonic antigen,癌胚抗原
+CEA,癌胚抗原
+alpha-fetoprotein,甲胎蛋白
+AFP,甲胎蛋白
+prostate-specific antigen,前列腺特异性抗原
+troponin,肌钙蛋白
+B-type natriuretic peptide,B 型利钠肽
+BNP,B 型利钠肽
+procalcitonin,降钙素原
+PCT,降钙素原
+D-dimer,D-二聚体
+HbA1c,糖化血红蛋白
+erythrocyte sedimentation rate,红细胞沉降率
+ESR,红细胞沉降率
+blood urea nitrogen,血尿素氮
+BUN,血尿素氮
+serum creatinine,血清肌酐
+international normalized ratio,国际标准化比值
+INR,国际标准化比值
+low-density lipoprotein,低密度脂蛋白
+LDL,低密度脂蛋白
+high-density lipoprotein,高密度脂蛋白
+HDL,高密度脂蛋白

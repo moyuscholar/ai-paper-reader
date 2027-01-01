@@ -1,0 +1,917 @@
+source,target
+allele,等位基因
+allosteric,变构的
+amino acid,氨基酸
+apoptosis,细胞凋亡
+autophagy,自噬
+cell cycle,细胞周期
+cell line,细胞系
+cell proliferation,细胞增殖
+cell signaling,细胞信号传导
+cell viability,细胞活力
+chromatin,染色质
+confocal microscopy,共聚焦显微镜
+CRISPR-Cas9,CRISPR-Cas9 基因编辑
+cytoplasm,细胞质
+differentiation,细胞分化
+endocytosis,内吞作用
+endoplasmic reticulum,内质网
+enzyme,酶
+epigenetics,表观遗传学
+eukaryote,真核生物
+exosome,外泌体
+extracellular matrix,细胞外基质
+flow cytometry,流式细胞术
+fluorescence microscopy,荧光显微镜
+gene expression,基因表达
+gene knockout,基因敲除
+gene ontology,基因本体论
+genome,基因组
+genotype,基因型
+homeostasis,稳态
+homologous recombination,同源重组
+in situ,原位
+in vitro,体外
+in vivo,体内
+kinase,激酶
+knockdown,敲低
+ligand,配体
+lysosome,溶酶体
+messenger RNA,信使 RNA
+metabolism,代谢
+microbiome,微生物组
+microRNA,微小 RNA
+mitochondria,线粒体
+morphology,形态学
+mutation,突变
+nucleotide,核苷酸
+nucleus,细胞核
+organoid,类器官
+pathway,信号通路
+peptide,多肽
+phenotype,表型
+phosphorylation,磷酸化
+plasmid,质粒
+polymerase chain reaction,聚合酶链式反应
+prokaryote,原核生物
+promoter,启动子
+proteasome,蛋白酶体
+protein folding,蛋白质折叠
+proteomics,蛋白质组学
+receptor,受体
+recombinant protein,重组蛋白
+RNA sequencing,RNA 测序
+senescence,细胞衰老
+single-cell RNA sequencing,单细胞 RNA 测序
+stem cell,干细胞
+transcription factor,转录因子
+transcriptomics,转录组学
+transfection,转染
+translation,翻译（核糖体合成）
+western blot,蛋白质印迹
+wild-type,野生型
+PCR,聚合酶链式反应
+qPCR,实时荧光定量 PCR
+scRNA-seq,单细胞 RNA 测序
+mRNA,信使 RNA
+siRNA,小干扰 RNA
+gRNA,引导 RNA
+GFP,绿色荧光蛋白
+ChIP-seq,染色质免疫共沉淀测序
+ATAC-seq,转座酶可及染色质测序
+active site,活性位点
+adhesion molecule,黏附分子
+aerobic respiration,有氧呼吸
+affinity chromatography,亲和层析
+agarose gel electrophoresis,琼脂糖凝胶电泳
+alpha helix,α-螺旋
+alternative splicing,可变剪接
+anaphase,分裂后期
+aneuploidy,非整倍体
+antibiotic resistance,抗生素耐药性
+anticodon,反密码子
+antigen presentation,抗原呈递
+antioxidant,抗氧化剂
+archaea,古菌
+ATP synthase,ATP 合酶
+autocrine,自分泌
+autophagosome,自噬体
+axon guidance,轴突导向
+bacteriophage,噬菌体
+base excision repair,碱基切除修复
+beta sheet,β-折叠
+biofilm,生物被膜
+bioinformatics,生物信息学
+bioluminescence,生物发光
+blastocyst,囊胚
+C-terminus,C 端（羧基端）
+cadherin,钙黏蛋白
+calcium signaling,钙信号传导
+calmodulin,钙调蛋白
+capsid,衣壳
+catalytic domain,催化结构域
+cell adhesion,细胞黏附
+cell fate,细胞命运
+cell junction,细胞连接
+cell membrane,细胞膜
+cell migration,细胞迁移
+cell polarity,细胞极性
+cell sorting,细胞分选
+cell wall,细胞壁
+centriole,中心粒
+centromere,着丝粒
+centrosome,中心体
+chaperone,分子伴侣
+chemiosmosis,化学渗透
+chemotaxis,趋化性
+chimera,嵌合体
+chloroplast,叶绿体
+chromatid,染色单体
+chromatin remodeling,染色质重塑
+chromosome,染色体
+cilium,纤毛
+circadian rhythm,昼夜节律
+circular RNA,环状 RNA
+cis-regulatory element,顺式调控元件
+clade,演化支
+clonal expansion,克隆扩增
+cloning vector,克隆载体
+codon,密码子
+coenzyme,辅酶
+cofactor,辅因子
+cohesin,黏连蛋白
+collagen,胶原蛋白
+commensal,共生的
+comparative genomics,比较基因组学
+complement system,补体系统
+condensate,生物分子凝聚体
+consensus sequence,共有序列
+conserved domain,保守结构域
+constitutive expression,组成型表达
+copy number variation,拷贝数变异
+CpG island,CpG 岛
+crossing over,染色体互换
+cryo-electron microscopy,冷冻电镜
+cytokinesis,胞质分裂
+cytoskeleton,细胞骨架
+cytosol,胞质溶胶
+deacetylase,去乙酰化酶
+deletion,缺失（突变）
+demethylation,去甲基化
+denaturation,变性
+dendrite,树突
+dephosphorylation,去磷酸化
+desmosome,桥粒
+differential expression,差异表达
+dimerization,二聚化
+diploid,二倍体
+disulfide bond,二硫键
+DNA methylation,DNA 甲基化
+DNA polymerase,DNA 聚合酶
+DNA repair,DNA 修复
+DNA replication,DNA 复制
+dominant negative,显性负效应
+double helix,双螺旋
+Drosophila,果蝇
+dynein,动力蛋白
+ecological niche,生态位
+ecosystem,生态系统
+ectoderm,外胚层
+effector,效应分子
+electron transport chain,电子传递链
+electroporation,电穿孔
+elongation factor,延伸因子
+embryogenesis,胚胎发生
+embryonic stem cell,胚胎干细胞
+endoderm,内胚层
+endogenous,内源性的
+endonuclease,核酸内切酶
+endosymbiosis,内共生
+enhancer,增强子
+epigenome,表观基因组
+epistasis,上位性
+epithelial-mesenchymal transition,上皮-间质转化
+epitope,表位
+evolutionary conservation,进化保守性
+exocytosis,胞吐作用
+exon,外显子
+exonuclease,核酸外切酶
+expression vector,表达载体
+extracellular vesicle,细胞外囊泡
+fatty acid oxidation,脂肪酸氧化
+feedback inhibition,反馈抑制
+fermentation,发酵
+fibronectin,纤连蛋白
+flagellum,鞭毛
+fluorescence resonance energy transfer,荧光共振能量转移
+focal adhesion,黏着斑
+frameshift mutation,移码突变
+functional enrichment,功能富集
+fusion protein,融合蛋白
+G protein-coupled receptor,G 蛋白偶联受体
+gap junction,缝隙连接
+gastrulation,原肠胚形成
+gene amplification,基因扩增
+gene cluster,基因簇
+gene regulatory network,基因调控网络
+gene silencing,基因沉默
+gene therapy,基因治疗
+genetic code,遗传密码
+genetic drift,遗传漂变
+genome editing,基因组编辑
+genome-wide association study,全基因组关联研究
+genomic imprinting,基因组印记
+germline,生殖系
+glial cell,神经胶质细胞
+glycolysis,糖酵解
+glycoprotein,糖蛋白
+glycosylation,糖基化
+Golgi apparatus,高尔基体
+gram-negative,革兰氏阴性的
+gram-positive,革兰氏阳性的
+growth factor,生长因子
+haploid,单倍体
+heat shock protein,热休克蛋白
+helicase,解旋酶
+heterochromatin,异染色质
+heterodimer,异源二聚体
+heterozygous,杂合的
+histone,组蛋白
+histone modification,组蛋白修饰
+homeobox,同源异型盒
+homodimer,同源二聚体
+homology,同源性
+homozygous,纯合的
+horizontal gene transfer,水平基因转移
+housekeeping gene,管家基因
+hybridization,杂交
+hydrogen bond,氢键
+hydrolysis,水解
+hydrophobic interaction,疏水相互作用
+hypermethylation,高甲基化
+hypomethylation,低甲基化
+immunofluorescence,免疫荧光
+immunoprecipitation,免疫共沉淀
+induced pluripotent stem cell,诱导多能干细胞
+inducible promoter,诱导型启动子
+initiation factor,起始因子
+integrin,整合素
+interferon,干扰素
+interphase,分裂间期
+intracellular trafficking,胞内运输
+intron,内含子
+ion channel,离子通道
+isoform,异构体
+karyotype,核型
+kinesin,驱动蛋白
+knock-in,基因敲入
+knockout mouse,基因敲除小鼠
+laminin,层粘连蛋白
+lectin,凝集素
+lentivirus,慢病毒
+ligase,连接酶
+linkage disequilibrium,连锁不平衡
+lipid bilayer,脂质双分子层
+lipid droplet,脂滴
+lipopolysaccharide,脂多糖
+locus,基因座
+long non-coding RNA,长链非编码 RNA
+loss-of-function,功能丧失
+luciferase assay,荧光素酶报告基因检测
+mass spectrometry,质谱
+meiosis,减数分裂
+membrane potential,膜电位
+membrane protein,膜蛋白
+mesoderm,中胚层
+metabolomics,代谢组学
+metagenomics,宏基因组学
+metaphase,分裂中期
+methylation,甲基化
+Michaelis-Menten kinetics,米氏动力学
+microarray,微阵列（芯片）
+microglia,小胶质细胞
+microtubule,微管
+mismatch repair,错配修复
+missense mutation,错义突变
+mitochondrial DNA,线粒体 DNA
+mitosis,有丝分裂
+mitotic spindle,有丝分裂纺锤体
+model organism,模式生物
+molecular docking,分子对接
+molecular dynamics,分子动力学
+monomer,单体
+morphogen,形态发生素
+motif,基序
+mutagenesis,诱变
+myelin sheath,髓鞘
+N-terminus,N 端（氨基端）
+natural selection,自然选择
+neural crest,神经嵴
+neural stem cell,神经干细胞
+neurogenesis,神经发生
+neuromuscular junction,神经肌肉接头
+non-coding RNA,非编码 RNA
+non-homologous end joining,非同源末端连接
+nonsense mutation,无义突变
+northern blot,Northern 印迹（RNA 印迹）
+nuclear envelope,核膜
+nuclear localization signal,核定位信号
+nuclear pore complex,核孔复合体
+nucleic acid,核酸
+nucleolus,核仁
+nucleosome,核小体
+nucleotide excision repair,核苷酸切除修复
+open reading frame,开放阅读框
+operon,操纵子
+organelle,细胞器
+oxidative phosphorylation,氧化磷酸化
+paracrine,旁分泌
+peroxisome,过氧化物酶体
+phagocytosis,吞噬作用
+phagosome,吞噬体
+phosphatase,磷酸酶
+phospholipid,磷脂
+photosynthesis,光合作用
+phylogenetics,系统发育学
+phylogenetic tree,系统发育树
+pluripotency,多能性
+point mutation,点突变
+polyadenylation,多聚腺苷酸化
+polymerase,聚合酶
+polymorphism,多态性
+post-translational modification,翻译后修饰
+primary culture,原代培养
+primer,引物
+programmed cell death,程序性细胞死亡
+protease,蛋白酶
+protein aggregation,蛋白质聚集
+protein complex,蛋白质复合物
+protein-protein interaction,蛋白质-蛋白质相互作用
+recombinant DNA,重组 DNA
+replication fork,复制叉
+reporter gene,报告基因
+repressor,阻遏蛋白
+restriction enzyme,限制性内切酶
+retrovirus,逆转录病毒
+reverse transcription,逆转录
+ribosomal RNA,核糖体 RNA
+ribosome,核糖体
+RNA interference,RNA 干扰
+RNA polymerase,RNA 聚合酶
+RNA splicing,RNA 剪接
+sequence alignment,序列比对
+sequencing depth,测序深度
+signal peptide,信号肽
+signal transduction,信号转导
+single-nucleotide polymorphism,单核苷酸多态性
+site-directed mutagenesis,定点诱变
+spatial transcriptomics,空间转录组学
+spliceosome,剪接体
+structural biology,结构生物学
+substrate,底物
+synaptic plasticity,突触可塑性
+synthetic biology,合成生物学
+systems biology,系统生物学
+telomerase,端粒酶
+telomere,端粒
+tight junction,紧密连接
+toll-like receptor,Toll 样受体
+topoisomerase,拓扑异构酶
+totipotency,全能性
+transcription,转录
+transcriptional regulation,转录调控
+transcriptome,转录组
+transfer RNA,转运 RNA
+transformation,转化（遗传）
+transgenic,转基因的
+translocation,易位
+transmembrane domain,跨膜结构域
+transposon,转座子
+tricarboxylic acid cycle,三羧酸循环
+tubulin,微管蛋白
+ubiquitination,泛素化
+unfolded protein response,未折叠蛋白反应
+untranslated region,非翻译区
+vesicle trafficking,囊泡运输
+X-ray crystallography,X 射线晶体学
+yeast,酵母
+zinc finger,锌指结构
+ATP,三磷酸腺苷
+cDNA,互补 DNA
+Co-IP,免疫共沉淀
+cryo-EM,冷冻电镜
+DEG,差异表达基因
+DNA,脱氧核糖核酸
+dsDNA,双链 DNA
+EMSA,电泳迁移率变动分析
+EMT,上皮-间质转化
+ER,内质网
+FACS,荧光激活细胞分选
+FISH,荧光原位杂交
+FRET,荧光共振能量转移
+GO,基因本体论
+GPCR,G 蛋白偶联受体
+GWAS,全基因组关联研究
+IF,免疫荧光
+iPSC,诱导多能干细胞
+KEGG,京都基因与基因组百科全书
+lncRNA,长链非编码 RNA
+MS,质谱
+miRNA,微小 RNA
+ncRNA,非编码 RNA
+NGS,高通量测序
+NMR,核磁共振
+ORF,开放阅读框
+PAGE,聚丙烯酰胺凝胶电泳
+PPI,蛋白质-蛋白质相互作用
+PTM,翻译后修饰
+RNA,核糖核酸
+RNA-seq,RNA 测序
+RNAi,RNA 干扰
+rRNA,核糖体 RNA
+RT-qPCR,逆转录实时荧光定量 PCR
+SDS-PAGE,十二烷基硫酸钠聚丙烯酰胺凝胶电泳
+sgRNA,单链向导 RNA
+shRNA,短发夹 RNA
+SNP,单核苷酸多态性
+ssDNA,单链 DNA
+TCA cycle,三羧酸循环
+TF,转录因子
+TLR,Toll 样受体
+tRNA,转运 RNA
+UPR,未折叠蛋白反应
+UTR,非翻译区
+WB,蛋白质印迹
+WGS,全基因组测序
+WES,全外显子组测序
+WT,野生型
+chromatin accessibility,染色质可及性
+super-enhancer,超级增强子
+silencer,沉默子
+TATA box,TATA 盒
+Kozak sequence,Kozak 序列
+Shine-Dalgarno sequence,SD 序列
+leading strand,前导链
+lagging strand,后随链
+replisome,复制体
+telomere attrition,端粒损耗
+riboswitch,核糖开关
+aptamer,适配体
+antisense RNA,反义 RNA
+snoRNA,核仁小 RNA
+snRNA,核内小 RNA
+enhancer RNA,增强子 RNA
+signal recognition particle,信号识别颗粒
+ubiquitin-proteasome system,泛素-蛋白酶体系统
+neddylation,类泛素化修饰
+acetylation,乙酰化
+ADP-ribosylation,ADP-核糖基化
+myristoylation,豆蔻酰化
+prenylation,异戊二烯化
+N-linked glycosylation,N-连接糖基化
+O-linked glycosylation,O-连接糖基化
+proteolytic cleavage,蛋白水解切割
+polycistronic mRNA,多顺反子 mRNA
+monocistronic mRNA,单顺反子 mRNA
+5' cap,5' 端帽
+nonsense-mediated mRNA decay,无义介导的 mRNA 降解
+RNA stability,RNA 稳定性
+RNA methylation,RNA 甲基化
+m6A modification,m6A 修饰
+transcriptional pausing,转录暂停
+transcriptional termination,转录终止
+trans-acting factor,反式作用因子
+leucine zipper,亮氨酸拉链
+helix-loop-helix,螺旋-环-螺旋
+helix-turn-helix,螺旋-转角-螺旋
+nuclear export signal,核输出信号
+transcription start site,转录起始位点
+stop codon,终止密码子
+start codon,起始密码子
+wobble pairing,摆动配对
+peptidyl transferase,肽基转移酶
+molecular chaperone,分子伴侣
+protein turnover,蛋白质周转
+protein trafficking,蛋白质转运
+intron retention,内含子保留
+adherens junction,黏附连接
+hemidesmosome,半桥粒
+plasmodesmata,胞间连丝
+apoptotic body,凋亡小体
+multivesicular body,多泡体
+late endosome,晚期内体
+clathrin-coated pit,网格蛋白包被小窝
+caveolae,小窝
+transcytosis,跨细胞转运
+nuclear lamina,核纤层
+Cajal body,卡哈尔体
+stress granule,应激颗粒
+P-body,处理小体
+actin filament,肌动蛋白丝
+intermediate filament,中间丝
+keratin,角蛋白
+lamellipodium,片状伪足
+filopodium,丝状伪足
+spindle assembly checkpoint,纺锤体组装检查点
+kinetochore,着丝点
+necroptosis,程序性坏死
+ferroptosis,铁死亡
+cuproptosis,铜死亡
+anoikis,失巢凋亡
+mitophagy,线粒体自噬
+ER stress,内质网应激
+mitochondrial fusion,线粒体融合
+mitochondrial membrane potential,线粒体膜电位
+caspase,半胱天冬酶
+contact inhibition,接触抑制
+cell cycle arrest,细胞周期阻滞
+G2/M checkpoint,G2/M 检查点
+telophase,分裂末期
+prometaphase,分裂前中期
+primary cilium,初级纤毛
+basal body,基体
+transmembrane protein,跨膜蛋白
+peripheral membrane protein,外周膜蛋白
+plasma membrane,质膜
+rough endoplasmic reticulum,粗面内质网
+smooth endoplasmic reticulum,滑面内质网
+trans-Golgi network,反面高尔基体网络
+secretory vesicle,分泌囊泡
+vacuole,液泡
+extracellular acidification,胞外酸化
+oxygen consumption rate,耗氧率
+expressivity,表现度
+pleiotropy,多效性
+polygenic risk score,多基因风险评分
+eQTL,表达数量性状基因座
+haplotype,单倍型
+ortholog,直系同源基因
+paralog,旁系同源基因
+pseudogene,假基因
+LINE-1,长散在核元件-1
+Alu element,Alu 元件
+topologically associating domain,拓扑关联结构域
+TAD,拓扑关联结构域
+chromatin loop,染色质环
+DNA hydroxymethylation,DNA 羟甲基化
+5-methylcytosine,5-甲基胞嘧啶
+histone acetyltransferase,组蛋白乙酰转移酶
+histone deacetylase,组蛋白去乙酰化酶
+histone methyltransferase,组蛋白甲基转移酶
+bromodomain,溴结构域
+chromodomain,染色质结构域
+X-chromosome inactivation,X 染色体失活
+dosage compensation,剂量补偿
+Barr body,巴氏小体
+somatic hypermutation,体细胞高频突变
+V(D)J recombination,V(D)J 重排
+gene conversion,基因转换
+reciprocal translocation,相互易位
+Robertsonian translocation,罗伯逊易位
+monosomy,单体性
+polyploidy,多倍体性
+mosaicism,嵌合现象
+indel,插入缺失
+synonymous mutation,同义突变
+gain-of-function,功能获得
+haploinsufficiency,单倍剂量不足
+incomplete dominance,不完全显性
+genetic linkage,遗传连锁
+recombination frequency,重组率
+founder effect,奠基者效应
+genetic bottleneck,遗传瓶颈
+heterozygosity,杂合度
+allele frequency,等位基因频率
+minor allele frequency,次要等位基因频率
+germline mutation,生殖系突变
+de novo mutation,新发突变
+driver mutation,驱动突变
+loss of heterozygosity,杂合性缺失
+chromothripsis,染色体碎裂
+epigenetic clock,表观遗传时钟
+euchromatin,常染色质
+telomeric repeat,端粒重复序列
+competitive inhibition,竞争性抑制
+noncompetitive inhibition,非竞争性抑制
+uncompetitive inhibition,反竞争性抑制
+turnover number,转换数
+catalytic efficiency,催化效率
+activation energy,活化能
+induced fit,诱导契合
+prosthetic group,辅基
+apoenzyme,脱辅基酶
+metalloenzyme,金属酶
+cysteine protease,半胱氨酸蛋白酶
+metalloproteinase,金属蛋白酶
+phosphodiesterase,磷酸二酯酶
+guanylyl cyclase,鸟苷酸环化酶
+ATPase,ATP 酶
+oxidoreductase,氧化还原酶
+dehydrogenase,脱氢酶
+transferase,转移酶
+lyase,裂解酶
+isomerase,异构酶
+Ramachandran plot,拉曼钱德兰图
+secondary structure,二级结构
+tertiary structure,三级结构
+beta barrel,β-桶状结构
+Rossmann fold,罗斯曼折叠
+immunoglobulin fold,免疫球蛋白折叠
+amyloid fibril,淀粉样纤维
+cryo-electron tomography,冷冻电镜断层扫描
+small-angle X-ray scattering,小角 X 射线散射
+isothermal titration calorimetry,等温滴定量热法
+surface plasmon resonance,表面等离子体共振
+fluorescence polarization,荧光偏振
+biotinylation,生物素化
+GST-tag,GST 标签
+FLAG-tag,FLAG 标签
+pentose phosphate pathway,磷酸戊糖途径
+glycogenolysis,糖原分解
+glycogenesis,糖原合成
+lipogenesis,脂肪生成
+lipolysis,脂肪分解
+urea cycle,尿素循环
+glutaminolysis,谷氨酰胺分解
+Warburg effect,瓦伯格效应
+NADPH,烟酰胺腺嘌呤二核苷酸磷酸
+FADH2,还原型黄素腺嘌呤二核苷酸
+acetyl-CoA,乙酰辅酶 A
+redox homeostasis,氧化还原稳态
+protein misfolding,蛋白质错误折叠
+electrostatic interaction,静电相互作用
+binding affinity,结合亲和力
+dissociation constant,解离常数
+siderophore,铁载体
+peptidoglycan,肽聚糖
+teichoic acid,磷壁酸
+periplasm,周质空间
+type III secretion system,III 型分泌系统
+pilus,菌毛
+endospore,芽孢
+sporulation,产孢
+transduction,转导
+natural competence,自然感受态
+lytic cycle,裂解周期
+prophage,前噬菌体
+provirus,前病毒
+spike protein,刺突蛋白
+reverse transcriptase,逆转录酶
+integrase,整合酶
+cytopathic effect,细胞病变效应
+plaque assay,噬斑实验
+antigenic drift,抗原漂移
+antigenic shift,抗原转换
+viral reassortment,病毒重配
+mycobiome,真菌组
+rhizosphere,根际
+thermophile,嗜热菌
+halophile,嗜盐菌
+methanogen,产甲烷菌
+nitrification,硝化作用
+denitrification,反硝化作用
+anaerobic respiration,无氧呼吸
+obligate anaerobe,专性厌氧菌
+facultative anaerobe,兼性厌氧菌
+horizontal transfer,水平转移
+virulence factor,毒力因子
+endotoxin,内毒素
+exotoxin,外毒素
+bacteriocin,细菌素
+hypha,菌丝
+conidium,分生孢子
+photosystem II,光系统 II
+Calvin cycle,卡尔文循环
+RuBisCO,"核酮糖-1,5-二磷酸羧化酶/加氧酶"
+C4 photosynthesis,C4 光合作用
+CAM photosynthesis,景天酸代谢光合作用
+thylakoid,类囊体
+grana,基粒
+chlorophyll,叶绿素
+phototropism,向光性
+gravitropism,向重性
+vernalization,春化作用
+stomatal conductance,气孔导度
+transpiration,蒸腾作用
+phloem,韧皮部
+vascular bundle,维管束
+apical meristem,顶端分生组织
+root nodule,根瘤
+arbuscular mycorrhiza,丛枝菌根
+auxin,生长素
+gibberellin,赤霉素
+cytokinin,细胞分裂素
+ethylene,乙烯
+jasmonic acid,茉莉酸
+brassinosteroid,油菜素内酯
+strigolactone,独脚金内酯
+systemic acquired resistance,系统获得性抗性
+pattern-triggered immunity,模式触发免疫
+effector-triggered immunity,效应子触发免疫
+protoplast,原生质体
+somatic embryogenesis,体细胞胚胎发生
+trichome,表皮毛
+germination,萌发
+senescence-associated gene,衰老相关基因
+non-photochemical quenching,非光化学淬灭
+cell fate specification,细胞命运决定
+asymmetric cell division,不对称细胞分裂
+somitogenesis,体节发生
+neural tube,神经管
+notochord,脊索
+zygote,受精卵
+trophectoderm,滋养外胚层
+epiblast,上胚层
+hypoblast,下胚层
+primordial germ cell,原始生殖细胞
+organogenesis,器官发生
+morphogenesis,形态发生
+Hox gene,同源异型框基因
+Wnt signaling,Wnt 信号通路
+Notch signaling,Notch 信号通路
+BMP signaling,骨形态发生蛋白信号通路
+TGF-beta signaling,TGF-β 信号通路
+Hippo pathway,Hippo 信号通路
+MAPK pathway,MAPK 信号通路
+PI3K-AKT pathway,PI3K-AKT 信号通路
+NF-kappaB pathway,NF-κB 信号通路
+planar cell polarity,平面细胞极性
+maternal-to-zygotic transition,母源-合子转换
+transdifferentiation,转分化
+cellular reprogramming,细胞重编程
+multipotency,多潜能性
+stem cell niche,干细胞微环境
+hematopoietic stem cell,造血干细胞
+embryoid body,拟胚体
+blastomere,卵裂球
+implantation,着床
+mesenchymal-epithelial transition,间质-上皮转化
+action potential,动作电位
+depolarization,去极化
+hyperpolarization,超极化
+saltatory conduction,跳跃传导
+node of Ranvier,郎飞结
+oligodendrocyte,少突胶质细胞
+ependymal cell,室管膜细胞
+synaptic vesicle,突触囊泡
+SNARE complex,SNARE 复合体
+dendritic spine,树突棘
+long-term potentiation,长时程增强
+spike-timing-dependent plasticity,脉冲时间依赖可塑性
+NMDA receptor,NMDA 受体
+AMPA receptor,AMPA 受体
+voltage-gated sodium channel,电压门控钠通道
+voltage-gated potassium channel,电压门控钾通道
+optogenetics,光遗传学
+chemogenetics,化学遗传学
+patch-clamp recording,膜片钳记录
+connectome,连接组
+neural circuit,神经环路
+axon myelination,轴突髓鞘化
+Wallerian degeneration,沃勒变性
+growth cone,生长锥
+neurotrophic factor,神经营养因子
+brain-derived neurotrophic factor,脑源性神经营养因子
+synaptogenesis,突触发生
+synaptic pruning,突触修剪
+excitatory postsynaptic potential,兴奋性突触后电位
+excitotoxicity,兴奋性毒性
+glutamatergic neuron,谷氨酸能神经元
+GABAergic neuron,GABA 能神经元
+cholinergic neuron,胆碱能神经元
+serotonergic neuron,5-羟色胺能神经元
+adaptive radiation,适应辐射
+convergent evolution,趋同进化
+divergent evolution,趋异进化
+speciation,物种形成
+allopatric speciation,异域物种形成
+reproductive isolation,生殖隔离
+sexual selection,性选择
+kin selection,亲缘选择
+purifying selection,纯化选择
+positive selection,正选择
+genetic hitchhiking,遗传搭便车
+molecular clock,分子钟
+neutral theory,中性理论
+paraphyletic,并系的
+polyphyletic,多系的
+ancestral state reconstruction,祖先状态重建
+phenotypic plasticity,表型可塑性
+reaction norm,反应规范
+trophic level,营养级
+food web,食物网
+keystone species,关键物种
+beta diversity,β 多样性
+gamma diversity,γ 多样性
+mutualism,互利共生
+commensalism,偏利共生
+parasitism,寄生
+competitive exclusion,竞争排斥
+selective sweep,选择性清除
+effective population size,有效种群大小
+gene flow,基因流
+phylogeography,系统地理学
+convergent trait,趋同性状
+homologous structure,同源结构
+vestigial structure,退化结构
+CRISPRi,CRISPR 干扰
+CRISPRa,CRISPR 激活
+prime editing,先导编辑
+Cas12a,Cas12a 核酸酶
+PAM sequence,前间区序列邻近基序
+protospacer,前间区序列
+off-target cleavage,脱靶切割
+genetic circuit,基因环路
+toggle switch,拨动开关
+repressilator,抑制振荡器
+minimal genome,最小基因组
+directed evolution,定向进化
+metabolic engineering,代谢工程
+flux balance analysis,通量平衡分析
+Golden Gate assembly,金门组装
+biosensor,生物传感器
+unnatural amino acid,非天然氨基酸
+synthetic promoter,合成启动子
+kill switch,自毁开关
+riboregulator,核糖调节子
+microhomology-mediated end joining,微同源介导的末端连接
+adenine base editor,腺嘌呤碱基编辑器
+dead Cas9,失活 Cas9
+dCas9,失活 Cas9
+indel frequency,插入缺失频率
+de novo assembly,从头组装
+contig,重叠群
+multiple sequence alignment,多序列比对
+BLAST,局部序列比对基本检索工具
+hidden Markov model,隐马尔可夫模型
+GSEA,基因集富集分析
+principal component analysis,主成分分析
+PCA,主成分分析
+t-SNE,t-分布随机邻域嵌入
+trajectory inference,轨迹推断
+RNA velocity,RNA 速率
+cell-cell communication,细胞间通讯
+batch effect correction,批次效应校正
+FDR,错误发现率
+Bonferroni correction,邦费罗尼校正
+heatmap,热图
+hierarchical clustering,层次聚类
+weighted gene co-expression network analysis,加权基因共表达网络分析
+multi-omics integration,多组学整合
+spatial proteomics,空间蛋白质组学
+glycomics,糖组学
+epigenomics,表观基因组学
+single-nucleus RNA sequencing,单细胞核 RNA 测序
+CUT&Tag,靶向剪切和转座测序
+CUT&RUN,靶向剪切和核酸酶释放测序
+Nanopore sequencing,纳米孔测序
+long-read sequencing,长读长测序
+short-read sequencing,短读长测序
+16S rRNA sequencing,16S rRNA 测序
+pathway enrichment,通路富集
+protein-ligand docking,蛋白-配体对接
+chromatin state,染色质状态
+motif enrichment,基序富集
+pan-genome,泛基因组
+transcript isoform,转录本异构体
+alternative polyadenylation,可变多聚腺苷酸化
+dimensionality reduction,降维
+violin plot,小提琴图
+super-resolution microscopy,超分辨显微成像
+STED microscopy,受激发射损耗显微镜
+structured illumination microscopy,结构光照明显微镜
+light-sheet microscopy,光片显微镜
+atomic force microscopy,原子力显微镜
+transmission electron microscopy,透射电子显微镜
+live-cell imaging,活细胞成像
+time-lapse imaging,延时成像
+FRAP,光漂白后荧光恢复
+proximity ligation assay,邻近连接实验
+Transwell assay,Transwell 迁移侵袭实验
+TUNEL assay,TUNEL 凋亡检测
+Annexin V staining,Annexin V 染色
+CCK-8 assay,CCK-8 细胞增殖检测
+EdU assay,EdU 细胞增殖检测
+BrdU incorporation,BrdU 掺入实验
+pull-down assay,拉下实验
+yeast two-hybrid,酵母双杂交
+bioluminescent imaging,生物发光成像
+chromatin immunoprecipitation,染色质免疫共沉淀
+ChIP-qPCR,染色质免疫共沉淀定量 PCR
+CLIP-seq,交联免疫共沉淀测序
+mass cytometry,质谱流式细胞术
+single-molecule fluorescence,单分子荧光
+optical tweezers,光镊
+microinjection,显微注射
+Cre-LoxP system,Cre-LoxP 重组系统
+Tet-On system,Tet-On 诱导表达系统
+Seahorse assay,Seahorse 细胞能量代谢检测
+gel filtration chromatography,凝胶过滤层析
+size-exclusion chromatography,尺寸排阻层析
+liquid chromatography-mass spectrometry,液相色谱-质谱联用
+LC-MS,液相色谱-质谱联用
+Southern blot,Southern 印迹（DNA 印迹）
+dot blot,斑点印迹
+isoelectric focusing,等电聚焦
+cell fractionation,细胞分级分离
+ultracentrifugation,超速离心

@@ -1,0 +1,911 @@
+source,target
+activation energy,活化能
+adsorption,吸附
+alloy,合金
+amorphous,非晶态的
+annealing,退火
+anode,阳极
+aqueous solution,水溶液
+atomic force microscopy,原子力显微镜
+band gap,带隙
+binding energy,结合能
+calcination,煅烧
+catalyst,催化剂
+catalytic activity,催化活性
+cathode,阴极
+ceramic,陶瓷
+characterization,表征
+chemical vapor deposition,化学气相沉积
+chemisorption,化学吸附
+composite,复合材料
+conduction band,导带
+coordination,配位
+corrosion,腐蚀
+covalent bond,共价键
+crystal structure,晶体结构
+crystallinity,结晶度
+cyclic voltammetry,循环伏安法
+degradation,降解
+density functional theory,密度泛函理论
+desorption,脱附
+differential scanning calorimetry,差示扫描量热法
+doping,掺杂
+electrochemical impedance spectroscopy,电化学阻抗谱
+electrochemistry,电化学
+electrode,电极
+electrolyte,电解质
+electron microscopy,电子显微镜
+energy dispersive spectroscopy,能谱分析
+enthalpy,焓
+epitaxial growth,外延生长
+faradaic efficiency,法拉第效率
+fourier transform infrared spectroscopy,傅里叶变换红外光谱
+functional group,官能团
+grain boundary,晶界
+heterogeneous catalysis,多相催化
+heterojunction,异质结
+homogeneous catalysis,均相催化
+hydrogen bond,氢键
+hydrothermal synthesis,水热合成
+in situ characterization,原位表征
+interfacial,界面的
+interlayer spacing,层间距
+ionic conductivity,离子电导率
+isotherm,等温线
+kinetics,动力学
+lattice parameter,晶格参数
+ligands,配体
+mass spectrometry,质谱
+mesoporous,介孔的
+microstructure,微观结构
+molar ratio,摩尔比
+molecular weight,分子量
+morphology,形貌
+nanocomposite,纳米复合材料
+nanoparticle,纳米颗粒
+nanosheet,纳米片
+nuclear magnetic resonance,核磁共振
+nucleation,成核
+overpotential,过电位
+oxidation,氧化
+phase diagram,相图
+photoluminescence,光致发光
+physisorption,物理吸附
+polymer,聚合物
+polymerization,聚合反应
+pore size distribution,孔径分布
+porosity,孔隙率
+precursor,前驱体
+raman spectroscopy,拉曼光谱
+reaction mechanism,反应机理
+redox,氧化还原
+reduction,还原
+scanning electron microscopy,扫描电子显微镜
+selectivity,选择性
+self-assembly,自组装
+sintering,烧结
+sol-gel,溶胶-凝胶法
+solid solution,固溶体
+specific surface area,比表面积
+stoichiometry,化学计量比
+substrate,基底（底物）
+surface area,比表面积
+surfactant,表面活性剂
+thermal stability,热稳定性
+thermogravimetric analysis,热重分析
+thin film,薄膜
+transmission electron microscopy,透射电子显微镜
+turnover frequency,转换频率
+valence band,价带
+van der Waals,范德华力
+X-ray diffraction,X 射线衍射
+X-ray photoelectron spectroscopy,X 射线光电子能谱
+yield,产率
+SEM,扫描电子显微镜
+TEM,透射电子显微镜
+XRD,X 射线衍射
+XPS,X 射线光电子能谱
+FTIR,傅里叶变换红外光谱
+AFM,原子力显微镜
+BET,比表面积测试
+TGA,热重分析
+DSC,差示扫描量热法
+CV,循环伏安法
+EIS,电化学阻抗谱
+NMR,核磁共振
+CVD,化学气相沉积
+active site,活性位点
+activity coefficient,活度系数
+addition polymerization,加成聚合
+adsorbent,吸附剂
+adsorption isotherm,吸附等温线
+aerogel,气凝胶
+anion exchange membrane,阴离子交换膜
+anodization,阳极氧化
+Arrhenius equation,阿伦尼乌斯方程
+atom transfer radical polymerization,原子转移自由基聚合
+atomic layer deposition,原子层沉积
+austenite,奥氏体
+ball milling,球磨
+batch reactor,间歇反应器
+bifunctional catalyst,双功能催化剂
+biocompatibility,生物相容性
+biodegradability,生物降解性
+block copolymer,嵌段共聚物
+Brunauer-Emmett-Teller,布鲁瑙尔-埃米特-泰勒法
+buffer solution,缓冲溶液
+Butler-Volmer equation,巴特勒-沃尔默方程
+capacitance,电容
+carbon nanotube,碳纳米管
+carbonization,碳化
+catalytic cracking,催化裂化
+cation exchange,阳离子交换
+chemical looping,化学链
+chemical potential,化学势
+chemical shift,化学位移
+chirality,手性
+chromatography,色谱法
+chronoamperometry,计时电流法
+chronopotentiometry,计时电位法
+cocatalyst,助催化剂
+colloid,胶体
+condensation polymerization,缩聚反应
+contact angle,接触角
+continuous stirred-tank reactor,连续搅拌釜反应器
+conversion,转化率
+coordination number,配位数
+coordination polymer,配位聚合物
+copolymer,共聚物
+coprecipitation,共沉淀法
+core-shell structure,核壳结构
+corrosion resistance,耐蚀性
+coulombic efficiency,库仑效率
+covalent organic framework,共价有机框架
+creep,蠕变
+cross-linking,交联
+crystal facet,晶面
+crystal lattice,晶格
+crystallization,结晶
+current collector,集流体
+current density,电流密度
+cycle stability,循环稳定性
+defect engineering,缺陷工程
+dehydrogenation,脱氢
+delamination,剥离（分层）
+dielectric constant,介电常数
+differential thermal analysis,差热分析
+diffusion coefficient,扩散系数
+dislocation,位错
+double-layer capacitance,双电层电容
+ductility,延展性
+dynamic light scattering,动态光散射
+dynamic mechanical analysis,动态热机械分析
+elastomer,弹性体
+electric double-layer capacitor,双电层电容器
+electrocatalysis,电催化
+electrocatalyst,电催化剂
+electroless plating,化学镀
+electrolysis,电解
+electrolyzer,电解槽
+electron energy loss spectroscopy,电子能量损失谱
+electron paramagnetic resonance,电子顺磁共振
+electronegativity,电负性
+electrophile,亲电试剂
+electroplating,电镀
+electrospinning,静电纺丝
+elongation at break,断裂伸长率
+energy density,能量密度
+entropy,熵
+equilibrium constant,平衡常数
+esterification,酯化反应
+etching,刻蚀
+exfoliation,剥离
+extended X-ray absorption fine structure,扩展 X 射线吸收精细结构
+fatigue strength,疲劳强度
+Fermi level,费米能级
+ferrite,铁素体
+Fick's law,菲克定律
+fixed-bed reactor,固定床反应器
+fluidized-bed reactor,流化床反应器
+fluorescence spectroscopy,荧光光谱
+fracture toughness,断裂韧性
+free radical,自由基
+freeze-drying,冷冻干燥
+fuel cell,燃料电池
+fugacity,逸度
+fullerene,富勒烯
+galvanic corrosion,电偶腐蚀
+galvanostatic,恒电流的
+gas chromatography,气相色谱
+gel permeation chromatography,凝胶渗透色谱
+Gibbs free energy,吉布斯自由能
+glass transition temperature,玻璃化转变温度
+grain growth,晶粒长大
+grain refinement,晶粒细化
+graphene,石墨烯
+graphene oxide,氧化石墨烯
+graphitization,石墨化
+gravimetric capacity,质量比容量
+half-wave potential,半波电位
+hardness,硬度
+heat transfer,传热
+hierarchical structure,分级结构
+high-entropy alloy,高熵合金
+high-performance liquid chromatography,高效液相色谱
+high-resolution transmission electron microscopy,高分辨透射电子显微镜
+hybrid material,杂化材料
+hydrogel,水凝胶
+hydrogen evolution reaction,析氢反应
+hydrogenation,加氢
+hydrolysis,水解
+hydrophilic,亲水的
+hydrophobic,疏水的
+inductively coupled plasma,电感耦合等离子体
+inhibitor,抑制剂
+initiator,引发剂
+intercalation,插层
+intermetallic compound,金属间化合物
+interstitial,间隙（原子）
+ion exchange,离子交换
+ionic liquid,离子液体
+ionization energy,电离能
+isomer,异构体
+layered double hydroxide,层状双氢氧化物
+Lewis acid,路易斯酸
+limiting current density,极限电流密度
+linear sweep voltammetry,线性扫描伏安法
+liquid crystal,液晶
+lithiation,锂化
+lithium-ion battery,锂离子电池
+macroporous,大孔的
+magnetron sputtering,磁控溅射
+martensite,马氏体
+mass activity,质量活性
+mass transfer,传质
+mechanochemical synthesis,机械化学合成
+membrane separation,膜分离
+metal-organic framework,金属有机框架
+metallurgy,冶金学
+microhardness,显微硬度
+microporous,微孔的
+microreactor,微反应器
+Miller indices,密勒指数
+miscibility,相容性（互溶性）
+molecular beam epitaxy,分子束外延
+molecular dynamics,分子动力学
+molecular sieve,分子筛
+monomer,单体
+Mössbauer spectroscopy,穆斯鲍尔谱
+nanofiber,纳米纤维
+nanoporous,纳米孔的
+nanorod,纳米棒
+nanotube,纳米管
+nanowire,纳米线
+Nernst equation,能斯特方程
+nitrogen reduction reaction,氮还原反应
+nucleophile,亲核试剂
+number-average molecular weight,数均分子量
+ohmic resistance,欧姆电阻
+oligomer,低聚物
+onset potential,起始电位
+open-circuit voltage,开路电压
+oxidation state,氧化态
+oxygen evolution reaction,析氧反应
+oxygen reduction reaction,氧还原反应
+oxygen vacancy,氧空位
+packed-bed reactor,填充床反应器
+partition coefficient,分配系数
+passivation,钝化
+perovskite,钙钛矿
+phase separation,相分离
+phase transformation,相变
+photocatalysis,光催化
+photocatalyst,光催化剂
+physical vapor deposition,物理气相沉积
+piezoelectricity,压电性
+pitting corrosion,点蚀
+plug flow reactor,平推流反应器
+polarizability,极化率
+polydispersity index,多分散指数
+polycondensation,缩聚
+polycrystalline,多晶的
+polymorphism,多晶型
+potentiostatic,恒电位的
+power density,功率密度
+precipitation,沉淀
+precipitation hardening,析出硬化
+process intensification,过程强化
+proton exchange membrane,质子交换膜
+pseudocapacitor,赝电容器
+pulsed laser deposition,脉冲激光沉积
+pyrolysis,热解
+quantum dot,量子点
+quasicrystal,准晶
+quenching,淬火
+rate capability,倍率性能
+rate constant,速率常数
+rate-determining step,决速步
+reaction intermediate,反应中间体
+reaction pathway,反应路径
+reaction rate,反应速率
+recrystallization,再结晶
+reduced graphene oxide,还原氧化石墨烯
+residence time,停留时间
+reversible hydrogen electrode,可逆氢电极
+rheology,流变学
+ring-opening polymerization,开环聚合
+Sabatier principle,萨巴蒂尔原理
+saturated calomel electrode,饱和甘汞电极
+scanning transmission electron microscopy,扫描透射电子显微镜
+scanning tunneling microscopy,扫描隧道显微镜
+secondary ion mass spectrometry,二次离子质谱
+selected area electron diffraction,选区电子衍射
+semiconductor,半导体
+separator,隔膜
+shear thinning,剪切变稀
+single crystal,单晶
+single-atom catalyst,单原子催化剂
+size-exclusion chromatography,体积排阻色谱
+sodium-ion battery,钠离子电池
+solid electrolyte interphase,固体电解质界面膜
+solid oxide fuel cell,固体氧化物燃料电池
+solid-state battery,固态电池
+solid-state reaction,固相反应
+solvothermal synthesis,溶剂热合成
+space group,空间群
+space velocity,空速
+spark plasma sintering,放电等离子烧结
+specific activity,比活性
+specific capacity,比容量
+spin coating,旋涂
+spinel,尖晶石
+stacking fault,堆垛层错
+standard hydrogen electrode,标准氢电极
+stereochemistry,立体化学
+stress corrosion cracking,应力腐蚀开裂
+supercapacitor,超级电容器
+supercritical fluid,超临界流体
+superhydrophobic,超疏水的
+support,载体
+surface energy,表面能
+surface plasmon resonance,表面等离子体共振
+surface reconstruction,表面重构
+swelling ratio,溶胀率
+Tafel slope,塔菲尔斜率
+tensile strength,拉伸强度
+thermal conductivity,热导率
+thermal expansion,热膨胀
+thermodynamic equilibrium,热力学平衡
+thermoelectric,热电的
+thermoplastic,热塑性塑料
+thermoset,热固性塑料
+titration,滴定
+toughness,韧性
+transition state,过渡态
+tribology,摩擦学
+turnover number,转换数
+ultraviolet photoelectron spectroscopy,紫外光电子能谱
+ultraviolet-visible spectroscopy,紫外-可见吸收光谱
+unit cell,晶胞
+vacancy,空位
+viscoelasticity,黏弹性
+viscosity,黏度
+volumetric capacity,体积比容量
+vulcanization,硫化
+Warburg impedance,瓦尔堡阻抗
+water splitting,水分解
+weight-average molecular weight,重均分子量
+work hardening,加工硬化
+X-ray absorption near-edge structure,X 射线吸收近边结构
+X-ray absorption spectroscopy,X 射线吸收光谱
+X-ray fluorescence,X 射线荧光光谱
+Young's modulus,杨氏模量
+zeolite,分子筛（沸石）
+zeta potential,Zeta 电位
+ALD,原子层沉积
+ATRP,原子转移自由基聚合
+BJH,巴雷特-乔伊纳-哈伦达孔径分布法
+CO2RR,二氧化碳还原反应
+COF,共价有机框架
+CSTR,连续搅拌釜反应器
+DLS,动态光散射
+DMA,动态热机械分析
+EDLC,双电层电容器
+EDS,能谱分析
+EELS,电子能量损失谱
+EPR,电子顺磁共振
+EXAFS,扩展 X 射线吸收精细结构
+GC,气相色谱
+GC-MS,气相色谱-质谱联用
+GO,氧化石墨烯
+GPC,凝胶渗透色谱
+HER,析氢反应
+HPLC,高效液相色谱
+HRTEM,高分辨透射电子显微镜
+ICP-MS,电感耦合等离子体质谱
+ICP-OES,电感耦合等离子体发射光谱
+LDH,层状双氢氧化物
+LIB,锂离子电池
+LSV,线性扫描伏安法
+MBE,分子束外延
+MOF,金属有机框架
+NRR,氮还原反应
+OER,析氧反应
+ORR,氧还原反应
+PDI,多分散指数
+PEMFC,质子交换膜燃料电池
+PLD,脉冲激光沉积
+PVD,物理气相沉积
+rGO,还原氧化石墨烯
+RHE,可逆氢电极
+SAED,选区电子衍射
+SCE,饱和甘汞电极
+SEC,体积排阻色谱
+SEI,固体电解质界面膜
+SHE,标准氢电极
+SIB,钠离子电池
+SIMS,二次离子质谱
+SOFC,固体氧化物燃料电池
+SPS,放电等离子烧结
+STEM,扫描透射电子显微镜
+STM,扫描隧道显微镜
+TON,转换数
+UPS,紫外光电子能谱
+UV-Vis,紫外-可见吸收光谱
+XANES,X 射线吸收近边结构
+XAS,X 射线吸收光谱
+XRF,X 射线荧光光谱
+pearlite,珠光体
+bainite,贝氏体
+cementite,渗碳体
+martensitic transformation,马氏体相变
+eutectoid,共析
+peritectic,包晶
+spinodal decomposition,调幅分解
+Ostwald ripening,奥斯特瓦尔德熟化
+triple junction,三叉晶界
+twin boundary,孪晶界
+annealing twin,退火孪晶
+deformation twin,形变孪晶
+Peierls-Nabarro stress,派尔斯-纳巴罗应力
+Burgers vector,柏氏矢量
+edge dislocation,刃型位错
+Frenkel defect,弗伦克尔缺陷
+Schottky defect,肖特基缺陷
+point defect,点缺陷
+line defect,线缺陷
+segregation,偏析
+dendrite,枝晶
+equiaxed grain,等轴晶
+columnar grain,柱状晶
+pole figure,极图
+electron backscatter diffraction,电子背散射衍射
+EBSD,电子背散射衍射
+yield strength,屈服强度
+compressive strength,抗压强度
+flexural strength,抗弯强度
+shear modulus,剪切模量
+Poisson's ratio,泊松比
+Vickers hardness,维氏硬度
+Rockwell hardness,洛氏硬度
+nanoindentation,纳米压痕
+strain hardening,应变硬化
+Hall-Petch relation,霍尔-佩奇关系
+superplasticity,超塑性
+brittle fracture,脆性断裂
+cleavage fracture,解理断裂
+fatigue life,疲劳寿命
+S-N curve,S-N 曲线
+creep rupture,蠕变断裂
+hot isostatic pressing,热等静压
+HIP,热等静压
+cold rolling,冷轧
+extrusion,挤压
+forging,锻造
+casting,铸造
+investment casting,熔模铸造
+selective laser melting,选区激光熔化
+SLM,选区激光熔化
+powder metallurgy,粉末冶金
+solid-state sintering,固相烧结
+vitrification,玻璃化
+devitrification,析晶（失透）
+tempering,回火
+solution treatment,固溶处理
+aging treatment,时效处理
+shape memory alloy,形状记忆合金
+superalloy,高温合金
+cermet,金属陶瓷
+piezoceramic,压电陶瓷
+ferroelectric ceramic,铁电陶瓷
+thermal barrier coating,热障涂层
+zirconia,氧化锆
+alumina,氧化铝
+silicon carbide,碳化硅
+boron nitride,氮化硼
+titanium carbide,碳化钛
+tungsten carbide,碳化钨
+mullite,莫来石
+bioceramic,生物陶瓷
+hydroxyapatite,羟基磷灰石
+metallic glass,金属玻璃
+bulk metallic glass,大块金属玻璃
+interstitial alloy,间隙合金
+substitutional solid solution,置换固溶体
+order-disorder transition,有序-无序转变
+tacticity,立构规整度
+syndiotactic,间同立构的
+atactic,无规立构的
+degree of polymerization,聚合度
+living polymerization,活性聚合
+reversible addition-fragmentation chain transfer,可逆加成-断裂链转移
+RAFT,可逆加成-断裂链转移
+ionic polymerization,离子聚合
+chain-growth polymerization,链式聚合
+emulsion polymerization,乳液聚合
+suspension polymerization,悬浮聚合
+interfacial polymerization,界面聚合
+electropolymerization,电聚合
+depolymerization,解聚
+chain scission,断链
+cross-link density,交联密度
+Flory-Huggins parameter,弗洛里-哈金斯参数
+radius of gyration,回转半径
+persistence length,持续长度
+intrinsic viscosity,特性黏度
+storage modulus,储能模量
+loss modulus,损耗模量
+loss factor,损耗因子
+rubbery plateau,高弹平台区
+melting temperature,熔融温度
+crystallization temperature,结晶温度
+lamellar thickness,片晶厚度
+free volume,自由体积
+creep compliance,蠕变柔量
+stress relaxation,应力松弛
+shape memory polymer,形状记忆聚合物
+conducting polymer,导电聚合物
+conjugated polymer,共轭聚合物
+vitrimer,类玻璃高分子
+dendrimer,树枝状大分子
+graft copolymer,接枝共聚物
+alternating copolymer,交替共聚物
+random copolymer,无规共聚物
+CFRP,碳纤维增强复合材料
+glass fiber reinforced polymer,玻璃纤维增强复合材料
+GFRP,玻璃纤维增强复合材料
+fiber-matrix interface,纤维-基体界面
+interlaminar shear strength,层间剪切强度
+layup,铺层
+resin transfer molding,树脂传递模塑
+filament winding,纤维缠绕
+autoclave curing,热压罐固化
+plasticizer,增塑剂
+flame retardant,阻燃剂
+UV stabilizer,紫外光稳定剂
+blowing agent,发泡剂
+coupling agent,偶联剂
+silane coupling agent,硅烷偶联剂
+polyimide,聚酰亚胺
+polyurethane,聚氨酯
+polytetrafluoroethylene,聚四氟乙烯
+polyvinylidene fluoride,聚偏二氟乙烯
+PVDF,聚偏二氟乙烯
+polyetheretherketone,聚醚醚酮
+PEEK,聚醚醚酮
+PDMS,聚二甲基硅氧烷
+polyacrylonitrile,聚丙烯腈
+PAN,聚丙烯腈
+polyaniline,聚苯胺
+polypyrrole,聚吡咯
+MXene,二维过渡金属碳/氮化物（MXene）
+quantum confinement,量子限域
+quantum well,量子阱
+plasmonic nanoparticle,等离激元纳米颗粒
+nanocluster,纳米团簇
+nanoplate,纳米片
+hollow sphere,空心球
+yolk-shell structure,蛋黄-壳结构
+Janus particle,雅努斯粒子
+bottom-up synthesis,自下而上合成
+template-assisted synthesis,模板辅助合成
+sacrificial template,牺牲模板
+hard template,硬模板
+soft template,软模板
+hot-injection method,热注射法
+microwave-assisted synthesis,微波辅助合成
+sonochemical synthesis,声化学合成
+ultrasonic exfoliation,超声剥离
+electrochemical exfoliation,电化学剥离
+Langmuir-Blodgett film,朗缪尔-布洛杰特膜
+self-assembled monolayer,自组装单分子层
+layer-by-layer assembly,层层自组装
+dip coating,浸涂
+drop casting,滴涂
+doctor blading,刮涂
+spray pyrolysis,喷雾热解
+chemical bath deposition,化学水浴沉积
+electrophoretic deposition,电泳沉积
+thermal evaporation,热蒸发
+reactive sputtering,反应溅射
+plasma-enhanced chemical vapor deposition,等离子体增强化学气相沉积
+PECVD,等离子体增强化学气相沉积
+MOCVD,金属有机化学气相沉积
+wetting,润湿
+wettability,润湿性
+Wenzel state,文泽尔态
+superoleophobic,超疏油的
+amphiphilic,两亲性的
+surface tension,表面张力
+interfacial tension,界面张力
+Young's equation,杨氏方程
+Laplace pressure,拉普拉斯压力
+electrostatic repulsion,静电排斥
+steric hindrance,空间位阻
+aggregation,团聚
+agglomeration,聚团
+monodisperse,单分散的
+chelation,螯合作用
+chelating agent,螯合剂
+coordination complex,配位化合物
+crystal field stabilization energy,晶体场稳定化能
+Jahn-Teller distortion,姜-泰勒畸变
+HSAB theory,软硬酸碱理论
+Brønsted-Lowry acid,布朗斯特-劳里酸
+Lewis base,路易斯碱
+electrophilic addition,亲电加成
+elimination reaction,消除反应
+cycloaddition,环加成反应
+cross-coupling reaction,交叉偶联反应
+Suzuki-Miyaura coupling,铃木-宫浦偶联
+Heck reaction,赫克反应
+Sonogashira coupling,薗头偶联
+condensation reaction,缩合反应
+saponification,皂化反应
+transesterification,酯交换反应
+acylation,酰基化
+amidation,酰胺化
+epoxidation,环氧化
+ozonolysis,臭氧化
+photochemical reaction,光化学反应
+enantioselectivity,对映选择性
+regioselectivity,区域选择性
+chemoselectivity,化学选择性
+enantiomer,对映异构体
+racemic mixture,外消旋体
+asymmetric catalysis,不对称催化
+organocatalysis,有机催化
+protecting group,保护基
+leaving group,离去基团
+carbocation,碳正离子
+carbanion,碳负离子
+zwitterion,两性离子
+aromaticity,芳香性
+conjugation,共轭
+inductive effect,诱导效应
+resonance effect,共振效应
+tautomerism,互变异构
+Hammett equation,哈米特方程
+KIE,动力学同位素效应
+activation enthalpy,活化焓
+activation entropy,活化熵
+Eyring equation,艾林方程
+Raoult's law,拉乌尔定律
+Henry's law,亨利定律
+colligative properties,依数性
+osmotic pressure,渗透压
+Debye-Hückel theory,德拜-休克尔理论
+pKa,酸解离常数
+isoelectric point,等电点
+equivalence point,等当点
+limit of detection,检出限
+LOD,检出限
+limit of quantification,定量限
+calibration curve,校准曲线
+linear dynamic range,线性动态范围
+relative standard deviation,相对标准偏差
+RSD,相对标准偏差
+matrix effect,基质效应
+internal standard,内标
+ion chromatography,离子色谱
+capillary electrophoresis,毛细管电泳
+LC-MS,液相色谱-质谱联用
+electrospray ionization,电喷雾电离
+MALDI-TOF,基质辅助激光解吸电离飞行时间质谱
+AAS,原子吸收光谱
+atomic emission spectroscopy,原子发射光谱
+elemental analysis,元素分析
+CHNS analysis,碳氢氮硫元素分析
+unit operation,单元操作
+material balance,物料衡算
+energy balance,能量衡算
+momentum transfer,动量传递
+heat exchanger,换热器
+log mean temperature difference,对数平均温差
+overall heat transfer coefficient,总传热系数
+Sherwood number,舍伍德数
+Schmidt number,施密特数
+Prandtl number,普朗特数
+Nusselt number,努塞尔数
+Damköhler number,丹姆科勒数
+Thiele modulus,西勒模数
+effectiveness factor,有效因子
+boundary layer thickness,边界层厚度
+penetration theory,渗透理论
+distillation,精馏
+azeotropic distillation,共沸精馏
+extractive distillation,萃取精馏
+reflux ratio,回流比
+theoretical plate,理论塔板
+HETP,等板高度
+relative volatility,相对挥发度
+liquid-liquid extraction,液-液萃取
+supercritical fluid extraction,超临界流体萃取
+crystallizer,结晶器
+centrifugation,离心分离
+filtration,过滤
+ultrafiltration,超滤
+nanofiltration,纳滤
+reverse osmosis,反渗透
+forward osmosis,正渗透
+electrodialysis,电渗析
+gas separation membrane,气体分离膜
+mixed-matrix membrane,混合基质膜
+permeability coefficient,渗透系数
+permeance,渗透通量（渗透率）
+membrane fouling,膜污染
+concentration polarization,浓差极化
+molecular weight cut-off,截留分子量
+MWCO,截留分子量
+PSA,变压吸附
+temperature swing adsorption,变温吸附
+TSA,变温吸附
+breakthrough curve,穿透曲线
+Freundlich isotherm,弗罗因德利希等温线
+Temkin isotherm,坦姆金等温线
+pseudo-first-order kinetics,准一级动力学
+intraparticle diffusion,颗粒内扩散
+residence time distribution,停留时间分布
+RTD,停留时间分布
+recycle ratio,循环比
+pilot plant,中试装置
+process flow diagram,工艺流程图
+PFD,工艺流程图
+piping and instrumentation diagram,管道及仪表流程图
+computational fluid dynamics,计算流体动力学
+CFD,计算流体动力学
+trickle-bed reactor,滴流床反应器
+membrane reactor,膜反应器
+active phase,活性相
+metal-support interaction,金属-载体相互作用
+strong metal-support interaction,强金属-载体相互作用
+spillover,溢流效应
+hydrogen spillover,氢溢流
+poisoning,催化剂中毒
+coking,积碳
+active surface area,活性表面积
+electrochemically active surface area,电化学活性表面积
+ECSA,电化学活性表面积
+d-band center,d 带中心
+scaling relation,标度关系
+adsorption energy,吸附能
+Gibbs free energy of adsorption,吸附吉布斯自由能
+Eley-Rideal mechanism,埃利-里德尔机理
+Mars-van Krevelen mechanism,马斯-范克雷维伦机理
+photocatalytic degradation,光催化降解
+quantum yield,量子产率
+AQE,表观量子效率
+charge carrier separation,载流子分离
+charge recombination,电荷复合
+sacrificial agent,牺牲剂
+S-scheme heterojunction,S 型异质结
+type-II heterojunction,II 型异质结
+rotating disk electrode,旋转圆盘电极
+RDE,旋转圆盘电极
+RRDE,旋转环盘电极
+Koutecky-Levich equation,库泰茨基-列维奇方程
+exchange current density,交换电流密度
+solution resistance,溶液电阻
+Nyquist plot,奈奎斯特图
+Bode plot,波特图
+Randles circuit,兰德尔斯等效电路
+non-faradaic process,非法拉第过程
+capacitive contribution,电容贡献
+diffusion-controlled process,扩散控制过程
+transference number,迁移数
+cathode electrolyte interphase,正极电解质界面膜
+CEI,正极电解质界面膜
+dendrite growth,枝晶生长
+solid-state electrolyte,固态电解质
+polymer electrolyte,聚合物电解质
+gel polymer electrolyte,凝胶聚合物电解质
+ionic liquid electrolyte,离子液体电解质
+localized high-concentration electrolyte,局部高浓度电解液
+voltage hysteresis,电压滞后
+voltage decay,电压衰减
+self-discharge,自放电
+state of charge,荷电状态
+SOC,荷电状态
+state of health,健康状态
+SOH,健康状态
+DOD,放电深度
+C-rate,充放电倍率
+galvanostatic intermittent titration technique,恒电流间歇滴定技术
+potentiostatic intermittent titration technique,恒电位间歇滴定技术
+PITT,恒电位间歇滴定技术
+zinc-ion battery,锌离子电池
+lithium-sulfur battery,锂硫电池
+metal-air battery,金属-空气电池
+redox flow battery,液流电池
+vanadium redox flow battery,全钒液流电池
+membrane electrode assembly,膜电极组件
+gas diffusion layer,气体扩散层
+GDL,气体扩散层
+bipolar plate,双极板
+alkaline water electrolysis,碱性水电解
+anion exchange membrane water electrolysis,阴离子交换膜水电解
+AEMWE,阴离子交换膜水电解
+proton exchange membrane water electrolysis,质子交换膜水电解
+uniform corrosion,均匀腐蚀
+crevice corrosion,缝隙腐蚀
+intergranular corrosion,晶间腐蚀
+erosion corrosion,冲刷腐蚀
+Tafel extrapolation,塔菲尔外推法
+corrosion potential,腐蚀电位
+corrosion current density,腐蚀电流密度
+polarization resistance,极化电阻
+cathodic protection,阴极保护
+anodic protection,阳极保护
+passivation film,钝化膜
+pitting potential,点蚀电位
+coefficient of friction,摩擦系数
+wear rate,磨损率
+specific wear rate,比磨损率
+adhesive wear,黏着磨损
+fretting wear,微动磨损
+fatigue wear,疲劳磨损
+lubrication,润滑
+hydrodynamic lubrication,流体动力润滑
+elastohydrodynamic lubrication,弹性流体动力润滑
+solid lubricant,固体润滑剂
+tribofilm,摩擦膜
+PXRD,粉末 X 射线衍射
+grazing incidence X-ray diffraction,掠入射 X 射线衍射
+GIXRD,掠入射 X 射线衍射
+SAXS,小角 X 射线散射
+wide-angle X-ray scattering,广角 X 射线散射
+WAXS,广角 X 射线散射
+Rietveld refinement,Rietveld 精修
+PDF,对分布函数
+neutron diffraction,中子衍射
+high-angle annular dark-field,高角环形暗场
+HAADF-STEM,高角环形暗场扫描透射电子显微镜
+dark-field TEM,暗场透射电镜
+focused ion beam,聚焦离子束
+FIB,聚焦离子束
+APT,原子探针层析成像
+X-ray computed tomography,X 射线计算机断层扫描
+operando characterization,工况原位表征
+in situ XRD,原位 X 射线衍射
+in situ Raman,原位拉曼光谱
+diffuse reflectance infrared Fourier transform spectroscopy,漫反射傅里叶变换红外光谱
+DRIFTS,漫反射傅里叶变换红外光谱
+temperature-programmed desorption,程序升温脱附
+temperature-programmed reduction,程序升温还原
+TPR,程序升温还原
+temperature-programmed oxidation,程序升温氧化
+TPO,程序升温氧化
+ToF-SIMS,飞行时间二次离子质谱
+Auger electron spectroscopy,俄歇电子能谱
+AES,俄歇电子能谱
+PLE,光致发光激发光谱
+time-resolved photoluminescence,时间分辨光致发光
+TRPL,时间分辨光致发光
+transient absorption spectroscopy,瞬态吸收光谱
+Mott-Schottky plot,莫特-肖特基曲线
+Kelvin probe force microscopy,开尔文探针力显微镜
+KPFM,开尔文探针力显微镜
+piezoresponse force microscopy,压电力显微镜
+solid-state NMR,固体核磁共振
+ssNMR,固体核磁共振
+positron annihilation lifetime spectroscopy,正电子湮灭寿命谱

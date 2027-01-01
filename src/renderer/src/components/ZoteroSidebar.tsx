@@ -505,15 +505,6 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
           >
             <RefreshCw size={13} className={loading ? 'spin' : ''} />
           </button>
-          {onCollapse && (
-            <button
-              className="icon-btn mini-collapse-btn"
-              onClick={onCollapse}
-              title="隐藏左侧文献栏 (Ctrl + B)"
-            >
-              <PanelLeftClose size={14} />
-            </button>
-          )}
         </div>
       </div>
 
@@ -521,7 +512,7 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
         <div className="zotero-fallback-box">
           <AlertCircle size={18} />
           <p>{library?.reason || '正在检测本机 Zotero...'}</p>
-          <span>你仍可直接点击上方「打开本地 PDF」或将原文/SI 拖入窗口阅读。</span>
+          <span>你仍可直接点击上方「打开 PDF」或将原文/SI 拖入窗口阅读。</span>
         </div>
       ) : (
         <>

@@ -1,9 +1,9 @@
 {
   "name": "ai-paper-reader",
-  "version": "0.1.0",
-  "description": "轻量科研文献伴读器：直连 Zotero、知云式本地/云端划词翻译、主文+SI 联合溯源问答",
+  "version": "1.0.0",
+  "description": "纸鹤研读（PaperCrane）— 免费离线、直连 Zotero 的 AI 科研文献伴读器",
   "main": "./out/main/index.js",
-  "author": "AI Paper Reader",
+  "author": "Moyu Scholar",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -12,8 +12,8 @@
     "pack:win": "electron-vite build && electron-builder --win portable"
   },
   "build": {
-    "appId": "com.aipaperreader.desktop",
-    "productName": "文献阅读器",
+    "appId": "com.papercrane.desktop",
+    "productName": "纸鹤研读",
     "directories": {
       "output": "release"
     },
@@ -31,29 +31,52 @@
         "to": "icon.ico"
       },
       {
-        "from": "build/materials_glossary.csv",
-        "to": "materials_glossary.csv"
+        "from": "build/materials_chem_glossary.csv",
+        "to": "materials_chem_glossary.csv"
+      },
+      {
+        "from": "build/physics_glossary.csv",
+        "to": "physics_glossary.csv"
+      },
+      {
+        "from": "build/cs_ai_glossary.csv",
+        "to": "cs_ai_glossary.csv"
+      },
+      {
+        "from": "build/electronics_comm_glossary.csv",
+        "to": "electronics_comm_glossary.csv"
+      },
+      {
+        "from": "build/electrical_auto_glossary.csv",
+        "to": "electrical_auto_glossary.csv"
+      },
+      {
+        "from": "build/mechanics_glossary.csv",
+        "to": "mechanics_glossary.csv"
+      },
+      {
+        "from": "build/biology_glossary.csv",
+        "to": "biology_glossary.csv"
+      },
+      {
+        "from": "build/medicine_glossary.csv",
+        "to": "medicine_glossary.csv"
       }
     ],
+    "afterPack": "scripts/after-pack.cjs",
     "win": {
       "icon": "build/icon.ico",
       "signAndEditExecutable": false,
       "target": [
         "portable"
-      ],
-      "fileAssociations": [
-        {
-          "ext": "pdf",
-          "name": "PDF Document",
-          "role": "Viewer"
-        }
       ]
     },
     "portable": {
-      "artifactName": "文献阅读器${version}.exe"
+      "artifactName": "PaperCrane-${version}.exe"
     }
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
     "katex": "^0.16.11",
     "lucide-react": "^0.468.0",
     "pdf-lib": "^1.17.1",

@@ -10,9 +10,6 @@ import {
   Square,
   X,
   Save,
-  FileDown,
-  Undo2,
-  Redo2,
   Sun,
   Eye,
   Moon,
@@ -20,8 +17,9 @@ import {
   Copy,
   Check,
   ExternalLink,
-  Share2,
-  HelpCircle
+  HelpCircle,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react'
 import appIconUrl from './assets/app-icon.png'
 import {
@@ -46,7 +44,6 @@ import {
 } from './utils/pdfService'
 import { ZoteroSidebar } from './components/ZoteroSidebar'
 import { PdfViewer, PdfViewerHandle } from './components/PdfViewer'
-import { SplitCompanionViewer, SPLIT_TRANSLATE_ID } from './components/SplitCompanionViewer'
 import { MultiPaperWorkspace } from './components/MultiPaperWorkspace'
 import { RightAssistantHandle, RightAssistantPanel } from './components/RightAssistantPanel'
 import { SettingsModal, SettingsTabId } from './components/SettingsModal'
@@ -142,10 +139,18 @@ interface OpenPaperTab {
   activeDocId: string | null
 }
 
-function computePaperTabKey(zoteroItemId: number | null, docs: PaperDoc[], title: string): string {
-  if (zoteroItemId !== null) return `zotero:${zoteroItemId}`
-  const first = docs.find((d) => d.role === 'main') || docs[0]
-  return `file:${(first?.filePath || title).toLowerCase()}`
+function computePaperTabKey(
+  zoteroItemId: number | null,
+  targetDoc: PaperDoc | null,
+  title: string
+): string {
+  if (targetDoc?.filePath) {
+    return `doc:${targetDoc.filePath.trim().toLowerCase()}`
+  }
+  if (zoteroItemId !== null && targetDoc?.id) {
+    return `zotero:${zoteroItemId}:${targetDoc.id}`
+  }
+  return `paper:${zoteroItemId ?? title.toLowerCase()}`
 }
 
 function computeChatHistoryKey(docs: PaperDoc[]): string {
@@ -163,7 +168,7 @@ export const App: React.FC = () => {
     setSettingsOpen(true)
   }, [])
   const [appTheme, setAppTheme] = useState<AppTheme>(() => loadAppTheme())
-  const [saveModalMode, setSaveModalMode] = useState<'save' | 'saveAs' | 'share' | null>(null)
+  const [saveModalMode, setSaveModalMode] = useState<'save' | 'saveAs' | null>(null)
   const [savingBundle, setSavingBundle] = useState(false)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
   const [globalSaveToast, setGlobalSaveToast] = useState<string | null>(null)
@@ -224,18 +229,19 @@ export const App: React.FC = () => {
   // 当前阅读文献组（主文 + SI + 附加文档）及多文献顶部标签页
   const [openTabs, setOpenTabs] = useState<OpenPaperTab[]>([])
   const [activeTabKey, setActiveTabKey] = useState<string | null>(null)
+  const [draggingTabKey, setDraggingTabKey] = useState<string | null>(null)
+  const [dragOffsetX, setDragOffsetX] = useState(0)
+  const suppressTabClickRef = useRef(false)
+  const tabBarRef = useRef<HTMLDivElement | null>(null)
+  const [tabBarOverflow, setTabBarOverflow] = useState({ canLeft: false, canRight: false })
   const [paperTitle, setPaperTitle] = useState('')
   const [docs, setDocs] = useState<PaperDoc[]>([])
   const [activeDocId, setActiveDocId] = useState<string | null>(null)
   const [activePdfDoc, setActivePdfDoc] = useState<PDFDocumentProxy | null>(null)
+  const [activePdfDocKey, setActivePdfDocKey] = useState<string | undefined>(undefined)
   const [activePage, setActivePage] = useState(1)
   const [pdfLoadError, setPdfLoadError] = useState<string | null>(null)
   const chatLoadedKeyRef = useRef<string>('')
-
-  // 左右分屏对照状态（左原文 + 右 SI / 双语）
-  const [splitViewOpen, setSplitViewOpen] = useState(false)
-  const [splitDocId, setSplitDocId] = useState<string | null>(null)
-  const [splitPdfDoc, setSplitPdfDoc] = useState<PDFDocumentProxy | null>(null)
 
   // 各文档已缓存的 PDF proxy 与按页全文（用于主文 + SI 联合秒问与秒切）
   const pdfProxyCacheRef = useRef<Map<string, PDFDocumentProxy>>(new Map())
@@ -311,15 +317,49 @@ export const App: React.FC = () => {
     return () => window.clearTimeout(timer)
   }, [messages, asking, currentChatKey])
 
-  // 同步当前激活文档 ID 与文档列表变更回多文献标签页
+  // 同步文档列表变更（如右键改角色、新增附件）回同文献的已开标签页，不覆盖各标签各自打开的文件
   useEffect(() => {
-    if (!activeTabKey) return
+    if (!activeTabKey || docs.length === 0) return
+    const curChatKey = computeChatHistoryKey(docs)
     setOpenTabs((prev) =>
-      prev.map((t) =>
-        t.tabKey === activeTabKey ? { ...t, activeDocId, docs: docs.length > 0 ? docs : t.docs } : t
-      )
+      prev.map((t) => {
+        if (t.tabKey === activeTabKey) {
+          return { ...t, docs }
+        }
+        if (curChatKey && computeChatHistoryKey(t.docs) === curChatKey) {
+          return { ...t, docs }
+        }
+        return t
+      })
     )
-  }, [activeTabKey, activeDocId, docs])
+  }, [activeTabKey, docs])
+
+  const updateTabBarOverflow = useCallback(() => {
+    const el = tabBarRef.current
+    if (!el) {
+      setTabBarOverflow({ canLeft: false, canRight: false })
+      return
+    }
+    const canLeft = el.scrollLeft > 2
+    const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+    setTabBarOverflow((prev) =>
+      prev.canLeft === canLeft && prev.canRight === canRight ? prev : { canLeft, canRight }
+    )
+  }, [])
+
+  useEffect(() => {
+    const el = tabBarRef.current
+    if (!el) return
+    const activeEl = el.querySelector<HTMLElement>('.open-paper-tab.active')
+    activeEl?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+    const t = window.setTimeout(updateTabBarOverflow, 40)
+    const onResize = () => updateTabBarOverflow()
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.clearTimeout(t)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [openTabs.length, activeTabKey, sidebarOpen, rightOpen, leftWidth, rightWidth, updateTabBarOverflow])
 
   const showGlobalToast = useCallback((msg: string) => {
     setGlobalSaveToast(msg)
@@ -502,11 +542,13 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (!activeDoc) {
       setActivePdfDoc(null)
+      setActivePdfDocKey(undefined)
       setPdfLoadError(null)
       return
     }
     if (!activeDoc.exists) {
       setActivePdfDoc(null)
+      setActivePdfDocKey(undefined)
       setPdfLoadError(`文件不存在：${activeDoc.filePath}`)
       return
     }
@@ -522,6 +564,7 @@ export const App: React.FC = () => {
           pdfProxyCacheRef.current.set(activeDoc.id, proxy)
         }
         if (cancelled) return
+        setActivePdfDocKey(activeDoc.filePath)
         setActivePdfDoc(proxy)
 
         // 若还没有提取该文档的文本，顺手提取
@@ -536,13 +579,13 @@ export const App: React.FC = () => {
           return prev
         })
 
-        // 如果有跨文档溯源跳页请求，切换完成后自动跳到目标页
+        // 如果有跨文档溯源跳页请求，等 PdfViewer 初始进度恢复（120ms）完成后再精准跳到目标页
         if (pendingJumpPageRef.current !== null) {
           const target = pendingJumpPageRef.current
           pendingJumpPageRef.current = null
           setTimeout(() => {
             viewerRef.current?.scrollToPage(target)
-          }, 90)
+          }, 220)
         }
       } catch (err) {
         if (!cancelled) {
@@ -555,51 +598,6 @@ export const App: React.FC = () => {
       cancelled = true
     }
   }, [activeDoc])
-
-  // 加载分屏右侧对照 PDF（若为本页实时译文模式则不加载额外 PDF）
-  useEffect(() => {
-    if (!splitViewOpen || !splitDocId || splitDocId === SPLIT_TRANSLATE_ID) {
-      setSplitPdfDoc(null)
-      return
-    }
-    const targetDoc = docs.find((d) => d.id === splitDocId && d.exists)
-    if (!targetDoc) {
-      setSplitPdfDoc(null)
-      return
-    }
-    let cancelled = false
-    ;(async () => {
-      try {
-        let proxy = pdfProxyCacheRef.current.get(targetDoc.id)
-        if (!proxy) {
-          proxy = await loadPdfDocumentFromPath(targetDoc.filePath)
-          pdfProxyCacheRef.current.set(targetDoc.id, proxy)
-        }
-        if (!cancelled) setSplitPdfDoc(proxy)
-      } catch {
-        if (!cancelled) setSplitPdfDoc(null)
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [splitViewOpen, splitDocId, docs])
-
-  const handleToggleSplitView = useCallback(() => {
-    setSplitViewOpen((prev) => {
-      const next = !prev
-      if (next) {
-        const existing = docs.filter((d) => d.exists)
-        const preferred =
-          existing.find((d) => d.id !== activeDocId && d.role === 'si') ||
-          existing.find((d) => d.id !== activeDocId && d.role === 'translation') ||
-          existing.find((d) => d.id !== activeDocId) ||
-          null
-        setSplitDocId(preferred ? preferred.id : SPLIT_TRANSLATE_ID)
-      }
-      return next
-    })
-  }, [docs, activeDocId])
 
   // 当打开一篇新文献时，加入多文献标签页、保留缓存秒切，并自动恢复该篇的单篇 AI 问答历史
   const openPaperGroup = useCallback(
@@ -617,13 +615,13 @@ export const App: React.FC = () => {
         }
       }
 
-      const tabKey = computePaperTabKey(zoteroItemId, nextDocs, title)
       const targetDoc =
         (preferredDocId ? nextDocs.find((d) => d.id === preferredDocId && d.exists) : null) ||
         nextDocs.find((d) => d.exists) ||
         nextDocs[0] ||
         null
       const nextActiveDocId = targetDoc ? targetDoc.id : null
+      const tabKey = computePaperTabKey(zoteroItemId, targetDoc, title)
 
       setOpenTabs((prev) => {
         const exists = prev.some((t) => t.tabKey === tabKey)
@@ -638,7 +636,7 @@ export const App: React.FC = () => {
           ...prev,
           { tabKey, title, zoteroItemId, docs: nextDocs, activeDocId: nextActiveDocId }
         ]
-        return nextList.length > 8 ? nextList.slice(nextList.length - 8) : nextList
+        return nextList.length > 12 ? nextList.slice(nextList.length - 12) : nextList
       })
       setActiveTabKey(tabKey)
 
@@ -647,21 +645,20 @@ export const App: React.FC = () => {
       setSelectedItemId(zoteroItemId)
       setPaperTitle(title)
       setDocs(nextDocs)
-      setSplitViewOpen(false)
-      setSplitDocId(null)
-      setSplitPdfDoc(null)
       setActiveDocId(nextActiveDocId)
       setActivePage(1)
 
-      // 异步恢复这篇文献上次保存的单篇 AI 问答记录
+      // 同一篇文献的 原文 / 双语 / SI 之间切换时保留当前 AI 对话，切换到另一篇文献才重新加载历史
       const chatKey = computeChatHistoryKey(nextDocs)
-      chatLoadedKeyRef.current = ''
-      setMessages([])
-      if (chatKey) {
-        void window.paperApi.getChatHistory(chatKey).then((savedMsgs) => {
-          chatLoadedKeyRef.current = chatKey
-          setMessages(Array.isArray(savedMsgs) ? savedMsgs : [])
-        })
+      if (!chatKey || chatKey !== chatLoadedKeyRef.current) {
+        chatLoadedKeyRef.current = ''
+        setMessages([])
+        if (chatKey) {
+          void window.paperApi.getChatHistory(chatKey).then((savedMsgs) => {
+            chatLoadedKeyRef.current = chatKey
+            setMessages(Array.isArray(savedMsgs) ? savedMsgs : [])
+          })
+        }
       }
 
       for (const doc of nextDocs) {
@@ -862,6 +859,7 @@ export const App: React.FC = () => {
             setDocs([])
             setActiveDocId(null)
             setActivePdfDoc(null)
+            setActivePdfDocKey(undefined)
             setMessages([])
             chatLoadedKeyRef.current = ''
           }
@@ -872,16 +870,96 @@ export const App: React.FC = () => {
     [activeTabKey, openPaperGroup]
   )
 
+  const handleTabMouseDown = useCallback(
+    (tabKey: string, e: React.MouseEvent<HTMLDivElement>) => {
+      if (e.button === 1) {
+        e.preventDefault()
+        handleClosePaperTab(tabKey)
+        return
+      }
+      if (e.button !== 0) return
+      if ((e.target as HTMLElement).closest('.opt-close')) return
+
+      const startX = e.clientX
+      let anchorX = startX
+      let dragging = false
+
+      const onMouseMove = (ev: MouseEvent) => {
+        if (!dragging) {
+          if (Math.abs(ev.clientX - startX) < 5) return
+          dragging = true
+          suppressTabClickRef.current = true
+          setDraggingTabKey(tabKey)
+        }
+
+        const bar = tabBarRef.current
+        if (bar) {
+          const barRect = bar.getBoundingClientRect()
+          if (ev.clientX < barRect.left + 24) {
+            bar.scrollLeft -= 10
+          } else if (ev.clientX > barRect.right - 24) {
+            bar.scrollLeft += 10
+          }
+
+          const tabEls = Array.from(bar.querySelectorAll<HTMLElement>('.open-paper-tab[data-tab-key]'))
+          const curIdx = tabEls.findIndex((el) => el.dataset.tabKey === tabKey)
+          if (curIdx >= 0) {
+            let targetIdx = curIdx
+            for (let i = 0; i < tabEls.length; i++) {
+              if (i === curIdx) continue
+              const rect = tabEls[i].getBoundingClientRect()
+              if (i > curIdx && ev.clientX > rect.left + rect.width * 0.45) {
+                targetIdx = i
+              } else if (i < curIdx && ev.clientX < rect.right - rect.width * 0.45) {
+                targetIdx = i
+                break
+              }
+            }
+            if (targetIdx !== curIdx) {
+              const targetKey = tabEls[targetIdx].dataset.tabKey
+              if (targetKey) {
+                setOpenTabs((prev) => {
+                  const from = prev.findIndex((t) => t.tabKey === tabKey)
+                  const to = prev.findIndex((t) => t.tabKey === targetKey)
+                  if (from < 0 || to < 0 || from === to) return prev
+                  const next = [...prev]
+                  const [moved] = next.splice(from, 1)
+                  next.splice(to, 0, moved)
+                  return next
+                })
+                anchorX = ev.clientX
+              }
+            }
+          }
+        }
+
+        setDragOffsetX(Math.max(-90, Math.min(90, ev.clientX - anchorX)))
+      }
+
+      const onMouseUp = () => {
+        window.removeEventListener('mousemove', onMouseMove)
+        window.removeEventListener('mouseup', onMouseUp)
+        if (dragging) {
+          setDraggingTabKey(null)
+          setDragOffsetX(0)
+          window.setTimeout(() => {
+            suppressTabClickRef.current = false
+          }, 0)
+        }
+      }
+
+      window.addEventListener('mousemove', onMouseMove)
+      window.addEventListener('mouseup', onMouseUp)
+    },
+    [handleClosePaperTab]
+  )
+
   const handleSelectZoteroPaper = (item: ZoteroPaperItem, preferredDocId?: string) => {
     // 正在多篇联合研读时点选某篇文献：仅临时切到该文献 PDF 查阅，完整保留多篇会话与对比结果，随时一键切回
     if (multiPaperViewOpen) {
       setMultiPaperViewOpen(false)
     }
-    // 若点击的是同一篇已打开文献下的不同标签（如从 [原文] 切到 [双语] 或 [附件]），直接秒切标签而不清空当前对话
-    if (selectedItemId === item.itemId && preferredDocId && docs.some((d) => d.id === preferredDocId)) {
-      setActiveDocId(preferredDocId)
-      return
-    }
+    // 同一条目下的 原文 / 双语 / SI 各自作为独立标签在上方同时展开，且保留同一篇的 AI 对话
     openPaperGroup(item.title, item.docs, item.itemId, preferredDocId)
   }
 
@@ -1768,8 +1846,8 @@ export const App: React.FC = () => {
           </button>
 
           <div className="brand-title">
-            <img src={appIconUrl} alt="文献阅读器" className="brand-logo-img" />
-            <span>文献阅读器</span>
+            <img src={appIconUrl} alt="纸鹤研读" className="brand-logo-img" />
+            <span>纸鹤研读</span>
           </div>
 
           <div className="nav-save-group">
@@ -1778,53 +1856,10 @@ export const App: React.FC = () => {
               className={`nav-save-btn ${hasUnsavedChanges ? 'primary' : ''}`}
               disabled={!activeDoc}
               onClick={() => setSaveModalMode('save')}
-              title={
-                hasUnsavedChanges
-                  ? '有未保存的新批注/笔记/问答，点击保存到原目录 (Ctrl + S)'
-                  : '保存：勾选要保存到原目录的内容 (Ctrl + S)'
-              }
+              title="保存批注/笔记/问答到 Zotero 原条目目录，或在弹窗内切换「另存为」(Ctrl + S / Ctrl + Shift + S)"
             >
               <Save size={13} />
-              <span>保存</span>
-              {hasUnsavedChanges && <span className="save-dirty-dot" />}
-            </button>
-            <button
-              type="button"
-              className="nav-save-btn"
-              disabled={!activeDoc}
-              onClick={() => setSaveModalMode('saveAs')}
-              title="另存为：勾选内容并保存到电脑指定位置 (Ctrl + Shift + S)"
-            >
-              <FileDown size={13} />
-              <span>另存为</span>
-            </button>
-            <button
-              type="button"
-              className="nav-save-btn"
-              disabled={!activeDoc}
-              onClick={() => setSaveModalMode('share')}
-              title="分享：将本篇批注版 PDF、笔记与 AI 问答一键打包为 ZIP 分享给他人"
-            >
-              <Share2 size={13} />
-              <span>分享</span>
-            </button>
-            <button
-              type="button"
-              className="icon-btn nav-undo-btn"
-              disabled={!canUndo}
-              onClick={handleUndoAnnotations}
-              title="撤销上一步批注/画笔/笔记操作 (Ctrl + Z)"
-            >
-              <Undo2 size={14} />
-            </button>
-            <button
-              type="button"
-              className="icon-btn nav-undo-btn"
-              disabled={!canRedo}
-              onClick={handleRedoAnnotations}
-              title="步进 / 重做下一步批注操作 (Ctrl + Y)"
-            >
-              <Redo2 size={14} />
+              <span>保存 / 导出</span>
             </button>
           </div>
 
@@ -1834,7 +1869,7 @@ export const App: React.FC = () => {
                 <button
                   key={doc.id}
                   className={`doc-tab ${doc.id === activeDocId ? 'active' : ''} role-${doc.role}`}
-                  onClick={() => setActiveDocId(doc.id)}
+                  onClick={() => openPaperGroup(paperTitle, docs, selectedItemId, doc.id)}
                   onContextMenu={(e) => handleCycleDocRole(doc.id, e)}
                   title={`${doc.filePath}\n（右键点击可手动切换角色：原文 / SI / 双语 / 附件）`}
                 >
@@ -1917,21 +1952,21 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            type="button"
-            className={`icon-btn ${helpOpen ? 'panel-toggle-on' : ''}`}
-            onClick={() => setHelpOpen(true)}
-            title="快捷键与使用说明 (F1)"
-          >
-            <HelpCircle size={16} />
-          </button>
-
-          <button
             className="settings-trigger-btn"
             onClick={() => openSettingsTab('translate')}
             title="配置翻译模型、问答 API 与 Zotero 路径"
           >
             <Settings size={15} />
             <span>设置</span>
+          </button>
+
+          <button
+            type="button"
+            className={`icon-btn ${helpOpen ? 'panel-toggle-on' : ''}`}
+            onClick={() => setHelpOpen(true)}
+            title="快捷键、使用说明与分享 (F1)"
+          >
+            <HelpCircle size={16} />
           </button>
 
           <button
@@ -2035,37 +2070,93 @@ export const App: React.FC = () => {
 
         <div className="center-stage-wrapper">
           {!multiPaperViewOpen && openTabs.length >= 2 && (
-            <div className="open-papers-tabbar">
-              {openTabs.map((tab) => {
-                const isActive = tab.tabKey === activeTabKey
-                return (
-                  <div
-                    key={tab.tabKey}
-                    className={`open-paper-tab ${isActive ? 'active' : ''}`}
-                    onClick={() => handleSwitchPaperTab(tab)}
-                    onMouseDown={(e) => {
-                      if (e.button === 1) {
-                        e.preventDefault()
-                        handleClosePaperTab(tab.tabKey)
+            <div className="open-papers-tabbar-wrap">
+              <div
+                ref={tabBarRef}
+                className="open-papers-tabbar"
+                onScroll={updateTabBarOverflow}
+                onWheel={(e) => {
+                  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault()
+                    e.currentTarget.scrollLeft += e.deltaY
+                    updateTabBarOverflow()
+                  }
+                }}
+              >
+                {openTabs.map((tab) => {
+                  const isActive = tab.tabKey === activeTabKey
+                  const tabDoc =
+                    tab.docs.find((d) => d.id === tab.activeDocId) || tab.docs[0] || null
+                  const role = tabDoc?.role || 'main'
+                  const roleLabel =
+                    tabDoc?.label ||
+                    (role === 'translation'
+                      ? '双语'
+                      : role === 'si'
+                        ? 'SI'
+                        : role === 'other'
+                          ? '附件'
+                          : '原文')
+                  return (
+                    <div
+                      key={tab.tabKey}
+                      data-tab-key={tab.tabKey}
+                      className={`open-paper-tab role-${role} ${isActive ? 'active' : ''} ${draggingTabKey === tab.tabKey ? 'is-dragging' : ''}`}
+                      style={
+                        draggingTabKey === tab.tabKey
+                          ? { transform: `translateX(${dragOffsetX}px)` }
+                          : undefined
                       }
-                    }}
-                    title={tab.title}
-                  >
-                    <span className="opt-title">{tab.title}</span>
-                    <button
-                      type="button"
-                      className="opt-close"
-                      onClick={(e) => handleClosePaperTab(tab.tabKey, e)}
-                      title="关闭此文献标签"
+                      onClick={() => {
+                        if (suppressTabClickRef.current) return
+                        handleSwitchPaperTab(tab)
+                      }}
+                      onMouseDown={(e) => handleTabMouseDown(tab.tabKey, e)}
+                      title={`[${roleLabel}] ${tab.title}\n（按住横向拖动可调序，中键关闭）`}
                     >
-                      <X size={11} />
-                    </button>
-                  </div>
-                )
-              })}
+                      <span className={`opt-role-badge role-${role}`}>{roleLabel}</span>
+                      <span className="opt-title">{tab.title}</span>
+                      <button
+                        type="button"
+                        className="opt-close"
+                        onClick={(e) => handleClosePaperTab(tab.tabKey, e)}
+                        title="关闭此文献标签"
+                      >
+                        <X size={11} />
+                      </button>
+                    </div>
+                  )
+                })}
+              </div>
+              {(tabBarOverflow.canLeft || tabBarOverflow.canRight) && (
+                <div className="open-papers-tabbar-nav">
+                  <button
+                    type="button"
+                    className="tabbar-nav-btn"
+                    disabled={!tabBarOverflow.canLeft}
+                    onClick={() => {
+                      tabBarRef.current?.scrollBy({ left: -200, behavior: 'smooth' })
+                    }}
+                    title="向左滚动标签栏（也可直接在标签栏上滚轮滑动）"
+                  >
+                    <ChevronLeft size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    className="tabbar-nav-btn"
+                    disabled={!tabBarOverflow.canRight}
+                    onClick={() => {
+                      tabBarRef.current?.scrollBy({ left: 200, behavior: 'smooth' })
+                    }}
+                    title="向右滚动标签栏（也可直接在标签栏上滚轮滑动）"
+                  >
+                    <ChevronRight size={13} />
+                  </button>
+                </div>
+              )}
             </div>
           )}
-          <div className={`center-reader-column ${!multiPaperViewOpen && splitViewOpen ? 'is-split' : ''}`}>
+          <div className="center-reader-column">
           {multiPaperContext && multiPaperViewOpen ? (
             <MultiPaperWorkspace
               titles={multiPaperContext.titles}
@@ -2137,16 +2228,17 @@ export const App: React.FC = () => {
                   <PdfViewer
                     ref={viewerRef}
                     pdfDoc={activePdfDoc}
-                    docKey={activeDoc?.filePath}
+                    docKey={activePdfDocKey}
                     docLabel={activeDoc?.label || '原文'}
                     pagesText={activeDoc ? pagesByDocId[activeDoc.id] : undefined}
                     annotations={docAnnotations}
                     onCommitAnnotations={commitAnnotations}
                     onRequestSave={() => setSaveModalMode('save')}
                     onRequestSaveAs={() => setSaveModalMode('saveAs')}
-                    canSplitView={Boolean(activeDoc)}
-                    splitViewOpen={splitViewOpen}
-                    onToggleSplitView={handleToggleSplitView}
+                    canUndo={canUndo}
+                    canRedo={canRedo}
+                    onUndo={handleUndoAnnotations}
+                    onRedo={handleRedoAnnotations}
                     cleanLineBreaks={settings.cleanPdfLineBreaks}
                     onTextSelected={handlePdfTextSelected}
                     onQuoteSelection={addQuoteAndFocusSidebar}
@@ -2166,26 +2258,6 @@ export const App: React.FC = () => {
                   />
                 )}
               </div>
-
-              {splitViewOpen && (
-                <div className="center-split-pane">
-                  <SplitCompanionViewer
-                    docs={docs}
-                    splitDocId={splitDocId}
-                    pdfDoc={splitPdfDoc}
-                    activeDocId={activeDoc?.id || null}
-                    activeDocLabel={activeDoc?.label || '原文'}
-                    activePage={activePage}
-                    activePageText={
-                      (activeDoc && pagesByDocId[activeDoc.id]?.find((p) => p.page === activePage)?.text) ||
-                      ''
-                    }
-                    paperTitle={paperTitle}
-                    onChangeSplitDoc={setSplitDocId}
-                    onClose={() => setSplitViewOpen(false)}
-                  />
-                </div>
-              )}
             </>
           )}
           </div>
@@ -2222,8 +2294,8 @@ export const App: React.FC = () => {
               settings={settings}
               onUpdateSettings={handleUpdateSettings}
               onOpenSettingsModal={() => openSettingsTab('ai')}
+              onOpenTranslateSettings={() => openSettingsTab('translate')}
               onOpenPromptsSettings={() => openSettingsTab('prompts')}
-              onCollapse={() => setRightOpen(false)}
               sourceText={sourceText}
               sourceLocation={sourceLocation}
               translatedText={translatedText}
@@ -2495,7 +2567,7 @@ export const App: React.FC = () => {
               </button>
             </div>
             <p className="close-confirm-desc">
-              你希望将 <strong>文献阅读器</strong> 最小化到右下角系统托盘后台运行，还是直接退出？
+              你希望将 <strong>纸鹤研读</strong> 最小化到右下角系统托盘后台运行，还是直接退出？
             </p>
             <label className="close-confirm-remember">
               <input

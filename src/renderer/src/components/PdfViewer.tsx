@@ -13,7 +13,6 @@ import {
   ZoomIn,
   ZoomOut,
   Crop,
-  RotateCcw,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -28,7 +27,6 @@ import {
   Copy,
   Check,
   Pin,
-  Highlighter,
   Trash2,
   Sigma,
   Sparkles,
@@ -38,8 +36,9 @@ import {
   PenTool,
   StickyNote,
   Eraser,
-  Columns2,
   NotebookPen,
+  Undo2,
+  Redo2,
   SquareDashedMousePointer,
   SlidersHorizontal
 } from 'lucide-react'
@@ -130,9 +129,10 @@ interface PdfViewerProps {
   ) => void
   onRequestSave?: () => void
   onRequestSaveAs?: () => void
-  canSplitView?: boolean
-  splitViewOpen?: boolean
-  onToggleSplitView?: () => void
+  canUndo?: boolean
+  canRedo?: boolean
+  onUndo?: () => void
+  onRedo?: () => void
   cleanLineBreaks: boolean
   onTextSelected: (cleanedText: string, page: number) => void
   onQuoteSelection?: (cleanedText: string, page: number) => void
@@ -199,25 +199,60 @@ const HIGHLIGHT_COLORS: Array<{ id: HighlightColor; label: string; hex: string }
 
 const PROGRESS_STORAGE_KEY = 'paperReader.readingProgress.v1'
 
-function loadReadingProgress(docKey?: string): number {
-  if (!docKey) return 1
+interface SavedReadingPosition {
+  page: number
+  offsetRatio: number
+  scale?: number
+}
+
+function loadReadingProgress(docKey?: string): SavedReadingPosition {
+  const normKey = docKey?.trim().toLowerCase()
+  if (!normKey) return { page: 1, offsetRatio: 0 }
   try {
     const raw = localStorage.getItem(PROGRESS_STORAGE_KEY)
-    if (!raw) return 1
-    const map = JSON.parse(raw) as Record<string, number>
-    const p = map[docKey]
-    return typeof p === 'number' && p >= 1 ? p : 1
+    if (!raw) return { page: 1, offsetRatio: 0 }
+    const map = JSON.parse(raw) as Record<string, number | Partial<SavedReadingPosition>>
+    const entry = map[normKey] ?? map[docKey!]
+    if (typeof entry === 'number' && entry >= 1) {
+      return { page: Math.round(entry), offsetRatio: 0 }
+    }
+    if (entry && typeof entry === 'object' && typeof entry.page === 'number' && entry.page >= 1) {
+      const ratio =
+        typeof entry.offsetRatio === 'number' && Number.isFinite(entry.offsetRatio)
+          ? Math.max(0, Math.min(0.99, entry.offsetRatio))
+          : 0
+      const savedScale =
+        typeof entry.scale === 'number' &&
+        Number.isFinite(entry.scale) &&
+        entry.scale >= 0.5 &&
+        entry.scale <= 4.0
+          ? entry.scale
+          : undefined
+      return { page: Math.round(entry.page), offsetRatio: ratio, scale: savedScale }
+    }
+    return { page: 1, offsetRatio: 0 }
   } catch {
-    return 1
+    return { page: 1, offsetRatio: 0 }
   }
 }
 
-function saveReadingProgress(docKey: string | undefined, page: number): void {
-  if (!docKey || page < 1) return
+function saveReadingProgress(
+  docKey: string | undefined,
+  pos: { page: number; offsetRatio: number }
+): void {
+  const normKey = docKey?.trim().toLowerCase()
+  if (!normKey || pos.page < 1) return
   try {
     const raw = localStorage.getItem(PROGRESS_STORAGE_KEY)
-    const map: Record<string, number> = raw ? JSON.parse(raw) : {}
-    map[docKey] = page
+    const map: Record<string, number | SavedReadingPosition> = raw ? JSON.parse(raw) : {}
+    const prev = map[normKey] ?? (docKey ? map[docKey] : undefined)
+    const prevScale =
+      prev && typeof prev === 'object' && typeof prev.scale === 'number' ? prev.scale : undefined
+    map[normKey] = {
+      page: Math.max(1, Math.round(pos.page)),
+      offsetRatio: Number(Math.max(0, Math.min(0.99, pos.offsetRatio || 0)).toFixed(4)),
+      ...(prevScale !== undefined ? { scale: prevScale } : {})
+    }
     const keys = Object.keys(map)
     if (keys.length > 300) {
       delete map[keys[0]]
@@ -226,6 +261,74 @@ function saveReadingProgress(docKey: string | undefined, page: number): void {
   } catch {
     // ignore
   }
+}
+
+function saveReadingScale(docKey: string | undefined, scale: number | null): void {
+  const normKey = docKey?.trim().toLowerCase()
+  if (!normKey) return
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY)
+    const map: Record<string, number | SavedReadingPosition> = raw ? JSON.parse(raw) : {}
+    const prev = map[normKey] ?? (docKey ? map[docKey] : undefined)
+    const page =
+      typeof prev === 'number'
+        ? Math.max(1, Math.round(prev))
+        : prev && typeof prev === 'object' && typeof prev.page === 'number'
+          ? Math.max(1, Math.round(prev.page))
+          : 1
+    const offsetRatio =
+      prev && typeof prev === 'object' && typeof prev.offsetRatio === 'number'
+        ? prev.offsetRatio
+        : 0
+    const next: SavedReadingPosition = { page, offsetRatio }
+    if (typeof scale === 'number' && Number.isFinite(scale)) {
+      next.scale = Number(scale.toFixed(4))
+    }
+    map[normKey] = next
+    const keys = Object.keys(map)
+    if (keys.length > 300) {
+      delete map[keys[0]]
+    }
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(map))
+  } catch {
+    // ignore
+  }
+}
+
+function captureCurrentReadingProgress(
+  container: HTMLElement | null,
+  fallbackPage: number
+): SavedReadingPosition {
+  if (!container) return { page: Math.max(1, fallbackPage), offsetRatio: 0 }
+  const pages = container.querySelectorAll<HTMLElement>('[data-page-number]')
+  if (pages.length === 0) return { page: Math.max(1, fallbackPage), offsetRatio: 0 }
+
+  const cRect = container.getBoundingClientRect()
+  const anchorY = cRect.top + 14
+  let bestPage = Math.max(1, fallbackPage)
+  let bestOffset = 0
+  let bestDist = Infinity
+
+  for (let i = 0; i < pages.length; i++) {
+    const el = pages[i]
+    const pageNum = Number(el.dataset.pageNumber)
+    if (!Number.isFinite(pageNum) || pageNum < 1) continue
+    const eRect = el.getBoundingClientRect()
+    if (eRect.height <= 0) continue
+
+    if (eRect.top <= anchorY && eRect.bottom >= anchorY) {
+      const ratio = Math.max(0, Math.min(0.99, (anchorY - eRect.top) / eRect.height))
+      return { page: pageNum, offsetRatio: ratio }
+    }
+    const dist = anchorY < eRect.top ? eRect.top - anchorY : anchorY - eRect.bottom
+    if (dist < bestDist) {
+      bestDist = dist
+      bestPage = pageNum
+      bestOffset = anchorY < eRect.top ? 0 : 0.95
+    }
+  }
+
+  return { page: bestPage, offsetRatio: bestOffset }
 }
 
 function escapeRegExp(s: string): string {
@@ -1109,9 +1212,10 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
       onCommitAnnotations,
       onRequestSave,
       onRequestSaveAs,
-      canSplitView = false,
-      splitViewOpen = false,
-      onToggleSplitView,
+      canUndo = false,
+      canRedo = false,
+      onUndo,
+      onRedo,
       cleanLineBreaks,
       onTextSelected,
       onQuoteSelection,
@@ -1140,7 +1244,8 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
     const zoomRafRef = useRef<number | null>(null)
     const zoomAnchorRef = useRef<ZoomAnchor | null>(null)
     const pendingAnchorSyncRef = useRef(false)
-    const hasUserZoomedRef = useRef(false)
+    const docKeyRef = useRef<string | undefined>(docKey)
+    docKeyRef.current = docKey
     const [docEpoch, setDocEpoch] = useState(0)
 
     const [currentPage, setCurrentPage] = useState(1)
@@ -1388,7 +1493,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
         const nextTarget = clampScale(nextScaleRaw)
         if (Math.abs(nextTarget - targetScaleRef.current) < 0.0015) return
 
-        hasUserZoomedRef.current = true
+        saveReadingScale(docKeyRef.current, nextTarget)
         setQuotePill(null)
         captureZoomAnchor(focalClientX, focalClientY, zoomRafRef.current !== null)
         targetScaleRef.current = nextTarget
@@ -1410,7 +1515,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
     )
 
     const fitToWidth = useCallback(
-      (pagePointWidth?: number) => {
+      (pagePointWidth?: number, clearSavedScale = false) => {
         const container = scrollContainerRef.current
         const w = pagePointWidth || baseSize.w
         if (!container || !w) return
@@ -1425,12 +1530,30 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
         targetScaleRef.current = ideal
         setScale(ideal)
         setRenderScale(ideal)
+        if (clearSavedScale) {
+          saveReadingScale(docKeyRef.current, null)
+        }
       },
       [baseSize.w]
     )
 
+    const fitToWidthRef = useRef(fitToWidth)
+    fitToWidthRef.current = fitToWidth
+    const isRestoringProgressRef = useRef(false)
+    const suppressProgressSaveUntilRef = useRef(0)
+    const scrollSaveTimerRef = useRef<number | null>(null)
+
     useEffect(() => {
       if (!pdfDoc) return
+      let cancelled = false
+      const timers: number[] = []
+      const rafIds: number[] = []
+
+      // 切换文档期间锁定进度写入，避免第 1 页的 IntersectionObserver 把原阅读位置覆盖成第 1 页
+      isRestoringProgressRef.current = true
+      suppressProgressSaveUntilRef.current = Date.now() + 900
+      suppressAutoHistoryUntilRef.current = Date.now() + 900
+
       setDocEpoch((n) => n + 1)
       backStackRef.current = []
       forwardStackRef.current = []
@@ -1441,39 +1564,133 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
       setFigPopover(null)
       pagePreviewCacheRef.current.clear()
 
-      const savedPage = Math.min(pdfDoc.numPages, Math.max(1, loadReadingProgress(docKey)))
+      const savedPos = loadReadingProgress(docKey)
+      const savedPage = Math.min(pdfDoc.numPages, Math.max(1, savedPos.page))
+      const savedOffset = savedPos.offsetRatio
+      currentPageRef.current = savedPage
       setCurrentPage(savedPage)
       setPageInput(String(savedPage))
+      onPageChange?.(savedPage)
+
+      const applySavedScroll = () => {
+        if (cancelled) return
+        const scroller = scrollContainerRef.current
+        if (!scroller) return
+        if (savedPage > 1 || savedOffset > 0.005) {
+          const el = scroller.querySelector<HTMLElement>(`[data-page-number="${savedPage}"]`)
+          if (el) {
+            const cRect = scroller.getBoundingClientRect()
+            const eRect = el.getBoundingClientRect()
+            const targetTop = Math.max(
+              0,
+              scroller.scrollTop + (eRect.top - cRect.top) + eRect.height * savedOffset - 14
+            )
+            scroller.scrollTo({ top: targetTop, behavior: 'auto' })
+          }
+        } else {
+          scroller.scrollTo({ top: 0, behavior: 'auto' })
+        }
+      }
 
       pdfDoc
         .getPage(1)
         .then((p) => {
+          if (cancelled) return
           const vp = p.getViewport({ scale: 1 })
           setBaseSize({ w: vp.width, h: vp.height })
-          // 首次打开自动适应中间阅读栏宽度，保证字号饱满清晰
-          if (!hasUserZoomedRef.current) {
-            fitToWidth(vp.width)
-          }
-          // 恢复上次阅读进度页码（严格只在 pdf-scroll-area 内滚动，绝不触发外层窗口位移）
-          if (savedPage > 1) {
-            setTimeout(() => {
-              const scroller = scrollContainerRef.current
-              const el = scroller?.querySelector<HTMLElement>(`[data-page-number="${savedPage}"]`)
-              if (scroller && el) {
-                const cRect = scroller.getBoundingClientRect()
-                const eRect = el.getBoundingClientRect()
-                scroller.scrollTo({
-                  top: Math.max(0, scroller.scrollTop + (eRect.top - cRect.top) - 14),
-                  behavior: 'auto'
-                })
-              }
-            }, 90)
+          // 每个 PDF 文件（含同一条目下的原文 / 双语 / SI）独立记忆缩放比例；未手动缩放过的文件自动适应宽度
+          if (typeof savedPos.scale === 'number') {
+            if (zoomRafRef.current !== null) {
+              cancelAnimationFrame(zoomRafRef.current)
+              zoomRafRef.current = null
+            }
+            zoomAnchorRef.current = null
+            const restoredScale = clampScale(savedPos.scale)
+            scaleRef.current = restoredScale
+            targetScaleRef.current = restoredScale
+            setScale(restoredScale)
+            setRenderScale(restoredScale)
           } else {
-            scrollContainerRef.current?.scrollTo({ top: 0 })
+            fitToWidthRef.current(vp.width, false)
+          }
+          // 等 React 提交新页高后再精准恢复上次阅读页码与页内滚动位置
+          rafIds.push(
+            requestAnimationFrame(() => {
+              rafIds.push(
+                requestAnimationFrame(() => {
+                  applySavedScroll()
+                })
+              )
+            })
+          )
+          timers.push(
+            window.setTimeout(() => {
+              applySavedScroll()
+            }, 120)
+          )
+          timers.push(
+            window.setTimeout(() => {
+              if (!cancelled) {
+                isRestoringProgressRef.current = false
+                suppressProgressSaveUntilRef.current = 0
+              }
+            }, 280)
+          )
+        })
+        .catch(() => {
+          if (!cancelled) {
+            isRestoringProgressRef.current = false
+            suppressProgressSaveUntilRef.current = 0
           }
         })
-        .catch(() => {})
-    }, [pdfDoc, docKey, fitToWidth])
+
+      return () => {
+        cancelled = true
+        timers.forEach((id) => window.clearTimeout(id))
+        rafIds.forEach((id) => cancelAnimationFrame(id))
+      }
+    }, [pdfDoc, docKey])
+
+    // 持续记录精确阅读位置（页码 + 页内相对偏移），切走文献前立刻落盘
+    useEffect(() => {
+      if (!pdfDoc || !docKey) return
+      const container = scrollContainerRef.current
+      if (!container) return
+
+      const onScroll = () => {
+        if (isRestoringProgressRef.current || Date.now() < suppressProgressSaveUntilRef.current) {
+          return
+        }
+        if (scrollSaveTimerRef.current !== null) {
+          window.clearTimeout(scrollSaveTimerRef.current)
+        }
+        scrollSaveTimerRef.current = window.setTimeout(() => {
+          scrollSaveTimerRef.current = null
+          if (isRestoringProgressRef.current || Date.now() < suppressProgressSaveUntilRef.current) {
+            return
+          }
+          saveReadingProgress(
+            docKey,
+            captureCurrentReadingProgress(scrollContainerRef.current, currentPageRef.current)
+          )
+        }, 120)
+      }
+
+      container.addEventListener('scroll', onScroll, { passive: true })
+      return () => {
+        container.removeEventListener('scroll', onScroll)
+        if (scrollSaveTimerRef.current !== null) {
+          window.clearTimeout(scrollSaveTimerRef.current)
+          scrollSaveTimerRef.current = null
+        }
+        if (!isRestoringProgressRef.current && Date.now() >= suppressProgressSaveUntilRef.current) {
+          saveReadingProgress(
+            docKey,
+            captureCurrentReadingProgress(container, currentPageRef.current)
+          )
+        }
+      }
+    }, [pdfDoc, docKey])
 
     // 监听 Ctrl + 鼠标滚轮 放大缩小（鼠标离散滚轮走 60fps 阻尼插值，触控板微步进走直驱）
     useEffect(() => {
@@ -1522,7 +1739,8 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
           setCanGoForward(false)
         }
 
-        // 抑制平滑滚动期间 IntersectionObserver 触发的误压栈
+        // 抑制平滑滚动期间 IntersectionObserver 触发的误压栈，并取消可能仍在排队的初始恢复锁
+        isRestoringProgressRef.current = false
         suppressAutoHistoryUntilRef.current = Date.now() + 950
 
         const el = container.querySelector<HTMLElement>(`[data-page-number="${clamped}"]`)
@@ -1536,7 +1754,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
           currentPageRef.current = clamped
           setCurrentPage(clamped)
           setPageInput(String(clamped))
-          saveReadingProgress(docKey, clamped)
+          saveReadingProgress(docKey, { page: clamped, offsetRatio: 0 })
           setHighlightedPage(clamped)
           setTimeout(() => {
             setHighlightedPage((cur) => (cur === clamped ? null : cur))
@@ -1630,7 +1848,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
           applyZoom(targetScaleRef.current / 1.15)
         } else if (e.key === '0') {
           e.preventDefault()
-          fitToWidth()
+          fitToWidth(undefined, true)
         }
       }
       window.addEventListener('keydown', onKeyDown)
@@ -1699,6 +1917,9 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
 
     const handleVisiblePage = useCallback(
       (page: number) => {
+        if (isRestoringProgressRef.current || Date.now() < suppressProgressSaveUntilRef.current) {
+          return
+        }
         const prev = currentPageRef.current
         // 仅在非程序跳页期间，用户手动大幅拖动滚动条跨度 >= 4 页时才压入返回栈
         if (
@@ -1718,7 +1939,10 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
         currentPageRef.current = page
         setCurrentPage(page)
         setPageInput(String(page))
-        saveReadingProgress(docKey, page)
+        saveReadingProgress(
+          docKey,
+          captureCurrentReadingProgress(scrollContainerRef.current, page)
+        )
         onPageChange?.(page)
       },
       [docKey, onPageChange]
@@ -2165,38 +2389,17 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
 
     return (
       <div className="pdf-viewer-root">
-        {/* 精简主工具栏：常用导航 + 缩放 + 搜索 + 折叠式「工具箱」 */}
+        {/* 精简主工具栏：仅在打开 PDF 后显示，窄屏自动换行避免工具箱被截断 */}
+        {pdfDoc && (
         <div className="pdf-toolbar">
           <div className="pdf-toolbar-group">
             <button
-              className={`icon-btn ${outlineOpen && drawerTab === 'outline' ? 'panel-toggle-on' : ''}`}
+              className={`icon-btn hl-toolbar-btn ${outlineOpen ? 'panel-toggle-on' : ''}`}
               disabled={!pdfDoc}
-              onClick={() => {
-                if (outlineOpen && drawerTab === 'outline') {
-                  setOutlineOpen(false)
-                } else {
-                  setDrawerTab('outline')
-                  setOutlineOpen(true)
-                }
-              }}
-              title={`章节目录大纲 (${outlineItems.length} 项)`}
+              onClick={() => setOutlineOpen((v) => !v)}
+              title={`展开/收起「目录 · 批注 · 整篇笔记」抽屉（目录 ${outlineItems.length} 项 / 批注 ${totalAnnotCount} 条）`}
             >
               <ListTree size={15} />
-            </button>
-            <button
-              className={`icon-btn hl-toolbar-btn ${outlineOpen && drawerTab === 'highlights' ? 'panel-toggle-on' : ''}`}
-              disabled={!pdfDoc}
-              onClick={() => {
-                if (outlineOpen && drawerTab === 'highlights') {
-                  setOutlineOpen(false)
-                } else {
-                  setDrawerTab('highlights')
-                  setOutlineOpen(true)
-                }
-              }}
-              title={`本篇荧光笔高亮与页面笔记 (${totalAnnotCount} 条)`}
-            >
-              <Highlighter size={14} />
               {totalAnnotCount > 0 && <span className="hl-count-dot">{totalAnnotCount}</span>}
             </button>
             <div className="nav-jump-pills">
@@ -2265,9 +2468,15 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
             >
               <ZoomOut size={15} />
             </button>
-            <span className="zoom-label" title="按住 Ctrl + 鼠标滚轮可自由无级丝滑缩放">
+            <button
+              type="button"
+              className="zoom-label zoom-reset-btn"
+              disabled={!pdfDoc}
+              onClick={() => applyZoom(1.4)}
+              title="点击重置缩放为 140%（按住 Ctrl + 滚轮可自由无级缩放）"
+            >
               {Math.round(scale * 100)}%
-            </span>
+            </button>
             <button
               className="icon-btn"
               disabled={!pdfDoc}
@@ -2279,18 +2488,10 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
             <button
               className="icon-btn"
               disabled={!pdfDoc}
-              onClick={() => fitToWidth()}
+              onClick={() => fitToWidth(undefined, true)}
               title="适应阅读区页宽 (Ctrl + 0)"
             >
               <Maximize2 size={14} />
-            </button>
-            <button
-              className="icon-btn"
-              disabled={!pdfDoc}
-              onClick={() => applyZoom(1.4)}
-              title="重置缩放为 140%"
-            >
-              <RotateCcw size={13} />
             </button>
             <button
               className={`icon-btn ${searchOpen ? 'panel-toggle-on' : ''}`}
@@ -2307,18 +2508,6 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
               <Search size={15} />
             </button>
 
-            {canSplitView && onToggleSplitView && (
-              <button
-                type="button"
-                className={`icon-btn ${splitViewOpen ? 'panel-toggle-on' : ''}`}
-                disabled={!pdfDoc}
-                onClick={onToggleSplitView}
-                title={splitViewOpen ? '关闭左右分屏对照' : '开启左右分屏对照（左原文 + 右 SI / 双语）'}
-              >
-                <Columns2 size={15} />
-              </button>
-            )}
-
             <div className="toolbar-divider" />
 
             <button
@@ -2326,7 +2515,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
               className={`tool-pill-btn toolbox-trigger-btn ${toolboxOpen || toolMode !== 'select' ? 'active' : ''}`}
               disabled={!pdfDoc}
               onClick={() => setToolboxOpen((v) => !v)}
-              title="展开/收起阅读工具箱（画笔、写笔记、橡皮、撤销/重做、钉图、框选公式、护眼模式）"
+              title="展开/收起阅读工具箱（画笔、页内笔记、整篇笔记、橡皮、撤销/重做、钉图、框选问图）"
             >
               <Wrench size={13} />
               <span>工具箱</span>
@@ -2334,6 +2523,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
             </button>
           </div>
         </div>
+        )}
 
         {/* 折叠式「工具箱」收纳条：把画笔、写笔记、橡皮、Word式撤销/重做、钉图、框选问图、护眼全部收纳于此 */}
         {toolboxOpen && pdfDoc && (
@@ -2507,6 +2697,34 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
                 <span>框选问图</span>
               </button>
             </div>
+
+            {(onUndo || onRedo) && (
+              <>
+                <div className="toolbar-divider" />
+                <div className="toolbox-group">
+                  <button
+                    type="button"
+                    className="tb-btn"
+                    disabled={!canUndo}
+                    onClick={onUndo}
+                    title="撤销上一步批注/画笔/笔记操作 (Ctrl + Z)"
+                  >
+                    <Undo2 size={13} />
+                    <span>撤销</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="tb-btn"
+                    disabled={!canRedo}
+                    onClick={onRedo}
+                    title="重做下一步批注操作 (Ctrl + Y)"
+                  >
+                    <Redo2 size={13} />
+                    <span>重做</span>
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -3096,7 +3314,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, PdfViewerProps>(
                   <p>
                     支持自动关联同一条目下的 <strong>原文 + SI 补充材料</strong>，按住{' '}
                     <code>Ctrl + 滚轮</code> 无级高清缩放，<code>Ctrl + F</code> 正文内高亮搜索，
-                    点右上角 <strong>🧰 工具箱</strong> 使用画笔、写笔记、橡皮与撤销/步进。
+                    点工具栏 <strong>🧰 工具箱</strong> 使用画笔、页内笔记、橡皮与撤销/重做。
                   </p>
                 </div>
               </div>

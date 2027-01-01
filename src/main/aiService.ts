@@ -10,6 +10,7 @@ import {
   TranslateRequest
 } from '../shared/types'
 import { GlossaryMatch, matchGlossaryTerms } from './glossary'
+import { isBuiltinTierReady, translateViaBuiltinOffline } from './offlineTranslate'
 
 const activeControllers = new Map<string, AbortController>()
 let ollamaBootPromise: Promise<boolean> = null as unknown as Promise<boolean>
@@ -398,20 +399,20 @@ async function translateViaFreeWeb(
 
   if (results.some((r) => r.quotaExceeded)) {
     throw new Error(
-      '今日免 Key 在线翻译免费额度（按本机 IP 每日约 5,000 字符）已用完。建议在「设置 → 翻译与词库」部署本地 Ollama 专用翻译模型（零成本无限用），或切换为复用 AI 模型。'
+      '今日免 Key 在线翻译免费额度（按本机 IP 每日约 5,000 字符）已用完。建议在「设置 → 翻译与词库」一键下载内置离线翻译模型（免费断网无限用），或连接本机 Ollama / 切换 AI 模型。'
     )
   }
 
   if (results.length > 0 && results.every((r) => Boolean(r.text))) {
     emit({
       requestId: req.requestId,
-      delta: restore(results.map((r) => r.text as string).join(''))
+      delta: restore(results.map((r) => r.text as string).join('\n'))
     })
     return
   }
 
   throw new Error(
-    '免 Key 在线翻译暂时连接失败，请检查网络，或在「设置 → 翻译与词库」部署本地 Ollama 专用翻译模型（推荐）或切换 AI 模型。'
+    '免 Key 在线翻译暂时连接失败，请检查网络，或在「设置 → 翻译与词库」一键下载内置离线翻译模型（断网可用）或连接本机 Ollama。'
   )
 }
 
@@ -468,17 +469,18 @@ async function streamOpenAICompatibleChat(
       if (!line || !line.startsWith('data:')) continue
       const payload = line.slice(5).trim()
       if (payload === '[DONE]') return
-      try {
-        const parsed = JSON.parse(payload) as {
-          choices?: Array<{ delta?: { content?: string; reasoning_content?: string } }>
-          error?: { message?: string }
-        }
-        if (parsed.error?.message) throw new Error(parsed.error.message)
-        const content = parsed.choices?.[0]?.delta?.content
-        if (content) onDelta(content)
-      } catch (e) {
-        if (e instanceof Error && !payload.startsWith('{')) continue
+      let parsed: {
+        choices?: Array<{ delta?: { content?: string; reasoning_content?: string } }>
+        error?: { message?: string }
       }
+      try {
+        parsed = JSON.parse(payload)
+      } catch {
+        continue
+      }
+      if (parsed.error?.message) throw new Error(parsed.error.message)
+      const content = parsed.choices?.[0]?.delta?.content
+      if (content) onDelta(content)
     }
   }
 }
@@ -493,13 +495,41 @@ export async function streamTranslate(
   activeControllers.set(req.requestId, controller)
 
   try {
-    const glossaryHits = matchGlossaryTerms(req.text, settings.glossaryPath, settings.glossaryMode)
+    const glossaryHits = matchGlossaryTerms(
+      req.text,
+      settings.glossaryPath,
+      settings.glossaryMode,
+      settings.activeGlossaryIds
+    )
     if (glossaryHits.length > 0) {
       emit({ requestId: req.requestId, glossaryHits })
     }
 
     if (settings.translateProvider === 'ollama') {
       await translateViaOllama(req, settings, glossaryHits, controller.signal, emit)
+    } else if (settings.translateProvider === 'builtin') {
+      const tier = settings.builtinOfflineTier || 'hy-mt3-q4'
+      const customPath = settings.builtinCustomGgufPath || ''
+      if (!isBuiltinTierReady(tier, customPath)) {
+        // 新手首次开箱未下载离线模型时，先无感用官方免费在线接口出译文，避免直接报错
+        await translateViaFreeWeb(req, glossaryHits, controller.signal, emit)
+        emit({
+          requestId: req.requestId,
+          delta:
+            '\n\n> 💡 当前尚未下载内置离线模型，已临时使用免费在线体验；可在「设置 → 翻译与词库」一键下载离线模型以享受断网无限翻译。'
+        })
+      } else {
+        await translateViaBuiltinOffline(
+          req.requestId,
+          req.text,
+          tier,
+          customPath,
+          glossaryHits,
+          protectGlossaryForFreeWeb,
+          controller.signal,
+          emit
+        )
+      }
     } else if (settings.translateProvider === 'free') {
       await translateViaFreeWeb(req, glossaryHits, controller.signal, emit)
     } else {
@@ -608,10 +638,29 @@ export async function generateDisciplineGlossaryCsv(
   for (const line of raw.split(/\r?\n/)) {
     const t = line.trim()
     if (!t || /^source\s*,\s*target/i.test(t)) continue
-    const commaIdx = t.indexOf(',')
-    if (commaIdx <= 0 || commaIdx === t.length - 1) continue
-    const src = t.slice(0, commaIdx).trim().replace(/^"+|"+$/g, '')
-    const tgt = t.slice(commaIdx + 1).trim().replace(/^"+|"+$/g, '')
+    const cols: string[] = []
+    let cur = ''
+    let inQ = false
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i]
+      if (ch === '"') {
+        if (inQ && t[i + 1] === '"') {
+          cur += '"'
+          i += 1
+        } else {
+          inQ = !inQ
+        }
+      } else if (ch === ',' && !inQ) {
+        cols.push(cur.trim())
+        cur = ''
+      } else {
+        cur += ch
+      }
+    }
+    cols.push(cur.trim())
+    if (cols.length < 2) continue
+    const src = cols[0]
+    const tgt = cols.slice(1).join('，').trim()
     if (!src || !tgt) continue
     const k = src.toLowerCase()
     if (seen.has(k)) continue

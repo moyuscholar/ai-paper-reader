@@ -9,7 +9,15 @@ const execFileAsync = promisify(execFile)
 import { loadSettings, saveSettings } from './settings'
 import { loadZoteroLibrary } from './zotero'
 import { fetchMissingJournalMetrics } from './journalMetrics'
-import { getGlossaryStatus, loadGlossaryEntries } from './glossary'
+import {
+  BUILTIN_GLOSSARY_PACKS,
+  getGlossaryStatus,
+  listGlossaryPacks,
+  loadGlossaryEntries,
+  readGlossaryCsvRaw,
+  resolvePackIdToPath,
+  writeGlossaryCsvRaw
+} from './glossary'
 import { buildSiblingAnnotatedPath, exportAnnotatedPdf } from './pdfExport'
 import {
   abortStreamRequest,
@@ -21,12 +29,23 @@ import {
   streamTranslate
 } from './aiService'
 import {
+  cancelOfflineDownload,
+  deleteOfflineTier,
+  downloadOfflineTier,
+  getOfflineModelsDir,
+  getOfflineTranslateStatus,
+  stopManagedLlamaServer
+} from './offlineTranslate'
+import {
   AppSettings,
   AskPaperRequest,
   BackupExportOptions,
+  BuiltinOfflineTierId,
   ChatMessage,
   ExternalOpenPayload,
   GlossaryMode,
+  GlossaryPackInfo,
+  GlossaryTermItem,
   PaperDoc,
   PdfDocAnnotations,
   PdfHighlightItem,
@@ -122,7 +141,7 @@ function createTray(): void {
   const iconPath = resolveAppIconPath()
   const icon = iconPath ? nativeImage.createFromPath(iconPath) : nativeImage.createEmpty()
   tray = new Tray(icon)
-  tray.setToolTip('文献阅读器')
+  tray.setToolTip('纸鹤研读 · PaperCrane')
 
   const contextMenu = Menu.buildFromTemplate([
     {
@@ -131,7 +150,7 @@ function createTray(): void {
     },
     { type: 'separator' },
     {
-      label: '退出文献阅读器',
+      label: '退出纸鹤研读',
       click: () => {
         isQuitting = true
         app.quit()
@@ -151,7 +170,7 @@ function createWindow(): void {
     height: 920,
     minWidth: 1020,
     minHeight: 640,
-    title: '文献阅读器',
+    title: '纸鹤研读',
     icon: iconPath,
     backgroundColor: '#f5f4f0',
     frame: false,
@@ -319,12 +338,12 @@ function registerIpcHandlers(): void {
     }
     const dateStr = new Date().toISOString().slice(0, 10)
     const defaultName = opts.includeApiKeys
-      ? `文献阅读器-完整备份(含密钥)-${dateStr}.json`
-      : `文献阅读器-备份-${dateStr}.json`
+      ? `纸鹤研读-完整备份(含密钥)-${dateStr}.json`
+      : `纸鹤研读-备份-${dateStr}.json`
     const res = await dialog.showSaveDialog(mainWindow, {
       title: '导出配置与笔记备份',
       defaultPath: path.join(app.getPath('documents'), defaultName),
-      filters: [{ name: '文献阅读器备份文件', extensions: ['json'] }]
+      filters: [{ name: '纸鹤研读备份文件', extensions: ['json'] }]
     })
     if (res.canceled || !res.filePath) return null
 
@@ -364,32 +383,49 @@ function registerIpcHandlers(): void {
     }
 
     let glossaryBundle: { fileName: string; content: string; mode: GlossaryMode } | undefined
+    const customGlossariesBundle: Array<{ fileName: string; content: string }> = []
     if (opts.includeGlossary) {
       exportedSettings.glossaryMode = rawSettings.glossaryMode
-      const gMode = rawSettings.glossaryMode || 'builtin'
+      const activeIds = Array.isArray(rawSettings.activeGlossaryIds)
+        ? rawSettings.activeGlossaryIds
+        : []
+      const exportedBuiltinIds = activeIds.filter((id) => id.startsWith('builtin:'))
+      const customFilePaths = new Set<string>()
+      for (const id of activeIds) {
+        if (id.startsWith('file:')) {
+          const fp = id.slice(5).trim()
+          if (fp && fs.existsSync(fp)) customFilePaths.add(fp)
+        }
+      }
       const gPath = (rawSettings.glossaryPath || '').trim()
-      if (gMode === 'custom' && gPath && fs.existsSync(gPath)) {
+      if ((rawSettings.glossaryMode || 'builtin') === 'custom' && gPath && fs.existsSync(gPath)) {
+        customFilePaths.add(gPath)
+      }
+      for (const fp of customFilePaths) {
         try {
-          glossaryBundle = {
-            fileName: path.basename(gPath),
-            content: await fs.promises.readFile(gPath, 'utf-8'),
-            mode: 'custom'
+          const content = await fs.promises.readFile(fp, 'utf-8')
+          const item = { fileName: path.basename(fp), content }
+          customGlossariesBundle.push(item)
+          if (!glossaryBundle) {
+            glossaryBundle = { ...item, mode: 'custom' }
           }
         } catch {
           // ignore unreadable glossary
         }
       }
+      exportedSettings.activeGlossaryIds = exportedBuiltinIds
     }
 
     const annotations = opts.includeAnnotations ? readAllAnnotations() : undefined
     const highlights = opts.includeAnnotations ? readAllHighlights() : undefined
     const chatHistory = opts.includeAnnotations ? readAllChatHistory() : undefined
     const bundle = {
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       includesApiKeys: opts.includeAiModels && opts.includeApiKeys,
       settings: Object.keys(exportedSettings).length > 0 ? exportedSettings : undefined,
       glossary: glossaryBundle,
+      glossaries: customGlossariesBundle.length > 0 ? customGlossariesBundle : undefined,
       annotations,
       highlights,
       chatHistory
@@ -398,7 +434,7 @@ function registerIpcHandlers(): void {
     return {
       filePath: res.filePath,
       docCount: annotations ? Object.keys(annotations).length : 0,
-      hasGlossary: Boolean(glossaryBundle),
+      hasGlossary: Boolean(glossaryBundle || customGlossariesBundle.length > 0),
       includesApiKeys: Boolean(opts.includeAiModels && opts.includeApiKeys)
     }
   })
@@ -406,8 +442,8 @@ function registerIpcHandlers(): void {
   ipcMain.handle('app:importBackup', async () => {
     if (!mainWindow) return null
     const res = await dialog.showOpenDialog(mainWindow, {
-      title: '选择要恢复的文献阅读器备份文件 (.json)',
-      filters: [{ name: '文献阅读器备份文件', extensions: ['json'] }],
+      title: '选择要恢复的纸鹤研读备份文件 (.json)',
+      filters: [{ name: '纸鹤研读备份文件', extensions: ['json'] }],
       properties: ['openFile']
     })
     if (res.canceled || res.filePaths.length === 0) return null
@@ -419,7 +455,7 @@ function registerIpcHandlers(): void {
       typeof parsed !== 'object' ||
       (!parsed.settings && !parsed.annotations && !parsed.glossary)
     ) {
-      throw new Error('该文件不是有效的文献阅读器备份文件')
+      throw new Error('该文件不是有效的纸鹤研读备份文件')
     }
 
     const currentSettings = loadSettings()
@@ -447,17 +483,40 @@ function registerIpcHandlers(): void {
     }
 
     let restoredGlossary = false
-    if (parsed.glossary && typeof parsed.glossary.content === 'string') {
+    const incomingGlossaries: Array<{ fileName: string; content: string }> = Array.isArray(
+      parsed.glossaries
+    )
+      ? parsed.glossaries
+      : parsed.glossary && typeof parsed.glossary.content === 'string'
+        ? [{ fileName: parsed.glossary.fileName || 'imported_glossary.csv', content: parsed.glossary.content }]
+        : []
+
+    if (incomingGlossaries.length > 0) {
       const dir = path.join(app.getPath('userData'), 'glossaries')
       fs.mkdirSync(dir, { recursive: true })
-      const safeName =
-        path.basename(parsed.glossary.fileName || 'imported_glossary.csv').replace(/[<>:"/\\|?*]/g, '_') ||
-        'imported_glossary.csv'
-      const targetCsv = path.join(dir, safeName)
-      await fs.promises.writeFile(targetCsv, parsed.glossary.content, 'utf-8')
-      patchSettings.glossaryMode = 'custom'
-      patchSettings.glossaryPath = targetCsv
-      restoredGlossary = true
+      const restoredFileIds: string[] = []
+      let firstCsv = ''
+      for (const g of incomingGlossaries) {
+        if (!g || typeof g.content !== 'string') continue
+        const safeName =
+          path.basename(g.fileName || 'imported_glossary.csv').replace(/[<>:"/\\|?*]/g, '_') ||
+          'imported_glossary.csv'
+        const targetCsv = path.join(dir, safeName)
+        await fs.promises.writeFile(targetCsv, g.content, 'utf-8')
+        if (!firstCsv) firstCsv = targetCsv
+        restoredFileIds.push(`file:${targetCsv}`)
+      }
+      if (restoredFileIds.length > 0) {
+        const baseIds = Array.isArray(patchSettings.activeGlossaryIds)
+          ? patchSettings.activeGlossaryIds
+          : Array.isArray(currentSettings.activeGlossaryIds)
+            ? currentSettings.activeGlossaryIds
+            : []
+        patchSettings.activeGlossaryIds = Array.from(new Set([...baseIds, ...restoredFileIds]))
+        patchSettings.glossaryMode = 'custom'
+        patchSettings.glossaryPath = firstCsv
+        restoredGlossary = true
+      }
     }
 
     const nextSettings =
@@ -519,8 +578,157 @@ function registerIpcHandlers(): void {
     const settings = loadSettings()
     return getGlossaryStatus(
       customPath ?? settings.glossaryPath,
-      mode ?? settings.glossaryMode
+      mode ?? settings.glossaryMode,
+      settings.activeGlossaryIds
     )
+  })
+
+  ipcMain.handle('glossary:listPacks', (): GlossaryPackInfo[] => {
+    const settings = loadSettings()
+    const userDir = path.join(app.getPath('userData'), 'glossaries')
+    return listGlossaryPacks(userDir, settings.glossaryPath)
+  })
+
+  ipcMain.handle(
+    'glossary:readEntries',
+    (_event, packId: string): { entries: GlossaryTermItem[]; builtin: boolean; filePath: string } => {
+      const fp = resolvePackIdToPath(packId)
+      return {
+        entries: readGlossaryCsvRaw(fp),
+        builtin: packId.startsWith('builtin:'),
+        filePath: fp
+      }
+    }
+  )
+
+  ipcMain.handle(
+    'glossary:saveEntries',
+    (
+      _event,
+      packId: string,
+      entries: GlossaryTermItem[]
+    ): { id: string; filePath: string; name: string; count: number; forkedFromBuiltin: boolean } => {
+      const userDir = path.join(app.getPath('userData'), 'glossaries')
+      fs.mkdirSync(userDir, { recursive: true })
+      if (packId.startsWith('builtin:')) {
+        const def = BUILTIN_GLOSSARY_PACKS.find((p) => p.id === packId)
+        const baseName = `${def?.name || '内置词库'}-个人版`
+        const safe = baseName.replace(/[<>:"/\\|?*\x00-\x1F]+/g, '_')
+        let outPath = path.join(userDir, `${safe}.csv`)
+        let suffix = 2
+        while (fs.existsSync(outPath)) {
+          outPath = path.join(userDir, `${safe}_${suffix}.csv`)
+          suffix += 1
+        }
+        const count = writeGlossaryCsvRaw(outPath, entries)
+        return {
+          id: `file:${outPath}`,
+          filePath: outPath,
+          name: path.basename(outPath).replace(/\.csv$/i, ''),
+          count,
+          forkedFromBuiltin: true
+        }
+      }
+      const targetPath = resolvePackIdToPath(packId)
+      if (!targetPath) {
+        throw new Error('找不到目标词库文件')
+      }
+      const count = writeGlossaryCsvRaw(targetPath, entries)
+      const name = path
+        .basename(targetPath)
+        .replace(/\.csv$/i, '')
+        .replace(/-glossary$/i, '')
+      return {
+        id: `file:${targetPath}`,
+        filePath: targetPath,
+        name,
+        count,
+        forkedFromBuiltin: false
+      }
+    }
+  )
+
+  ipcMain.handle('glossary:createPack', (_event, packName: string): GlossaryPackInfo => {
+    const cleanName = (packName || '我的个人词库').trim() || '我的个人词库'
+    const safe = cleanName.replace(/[<>:"/\\|?*\x00-\x1F]+/g, '_').slice(0, 40)
+    const userDir = path.join(app.getPath('userData'), 'glossaries')
+    fs.mkdirSync(userDir, { recursive: true })
+    let outPath = path.join(userDir, `${safe}.csv`)
+    let suffix = 2
+    while (fs.existsSync(outPath)) {
+      outPath = path.join(userDir, `${safe}_${suffix}.csv`)
+      suffix += 1
+    }
+    writeGlossaryCsvRaw(outPath, [])
+    return {
+      id: `file:${outPath}`,
+      name: path.basename(outPath).replace(/\.csv$/i, ''),
+      filePath: outPath,
+      count: 0,
+      builtin: false
+    }
+  })
+
+  ipcMain.handle('glossary:importCsv', async (): Promise<GlossaryPackInfo | null> => {
+    if (!mainWindow) return null
+    const res = await dialog.showOpenDialog(mainWindow, {
+      title: '导入专业术语词库 CSV 文件（source,target 格式）',
+      filters: [{ name: 'CSV 词库文件', extensions: ['csv'] }],
+      properties: ['openFile']
+    })
+    if (res.canceled || res.filePaths.length === 0) return null
+    const srcPath = res.filePaths[0]
+    const items = readGlossaryCsvRaw(srcPath)
+    const userDir = path.join(app.getPath('userData'), 'glossaries')
+    fs.mkdirSync(userDir, { recursive: true })
+    const baseName = path.basename(srcPath).replace(/\.csv$/i, '') || '导入词库'
+    const safe = baseName.replace(/[<>:"/\\|?*\x00-\x1F]+/g, '_').slice(0, 40)
+    let outPath = path.join(userDir, `${safe}.csv`)
+    let suffix = 2
+    while (fs.existsSync(outPath) && outPath.toLowerCase() !== srcPath.toLowerCase()) {
+      outPath = path.join(userDir, `${safe}_${suffix}.csv`)
+      suffix += 1
+    }
+    const count = writeGlossaryCsvRaw(outPath, items)
+    return {
+      id: `file:${outPath}`,
+      name: path.basename(outPath).replace(/\.csv$/i, ''),
+      filePath: outPath,
+      count,
+      builtin: false
+    }
+  })
+
+  ipcMain.handle(
+    'glossary:exportCsv',
+    async (_event, packId: string, defaultName?: string): Promise<string | null> => {
+      if (!mainWindow) return null
+      const srcPath = resolvePackIdToPath(packId)
+      if (!srcPath || !fs.existsSync(srcPath)) return null
+      const safeName = (defaultName || path.basename(srcPath, '.csv')).replace(
+        /[<>:"/\\|?*\x00-\x1F]+/g,
+        '_'
+      )
+      const res = await dialog.showSaveDialog(mainWindow, {
+        title: '导出专业术语词库 CSV',
+        defaultPath: path.join(app.getPath('documents'), `${safeName}.csv`),
+        filters: [{ name: 'CSV 词库文件', extensions: ['csv'] }]
+      })
+      if (res.canceled || !res.filePath) return null
+      await fs.promises.copyFile(srcPath, res.filePath)
+      return res.filePath
+    }
+  )
+
+  ipcMain.handle('glossary:deletePack', async (_event, packId: string): Promise<boolean> => {
+    if (packId.startsWith('builtin:')) return false
+    const fp = resolvePackIdToPath(packId)
+    if (!fp || !fs.existsSync(fp)) return false
+    const userDir = path.join(app.getPath('userData'), 'glossaries').toLowerCase()
+    if (path.resolve(fp).toLowerCase().startsWith(userDir)) {
+      await fs.promises.unlink(fp)
+    }
+    return true
   })
 
   ipcMain.handle('glossary:pickFile', async () => {
@@ -939,6 +1147,55 @@ function registerIpcHandlers(): void {
     return listOllamaModels(host || settings.ollamaHost)
   })
 
+  ipcMain.handle('offlineTranslate:getStatus', () => {
+    const settings = loadSettings()
+    return getOfflineTranslateStatus(settings.builtinCustomGgufPath || '')
+  })
+
+  ipcMain.handle(
+    'offlineTranslate:download',
+    async (event, tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>) => {
+      await downloadOfflineTier(tierId, (payload) => {
+        if (!event.sender.isDestroyed()) {
+          event.sender.send('offlineTranslate:progress', payload)
+        }
+      })
+      const settings = loadSettings()
+      return getOfflineTranslateStatus(settings.builtinCustomGgufPath || '')
+    }
+  )
+
+  ipcMain.handle('offlineTranslate:cancel', (_event, tierId: BuiltinOfflineTierId) => {
+    return cancelOfflineDownload(tierId)
+  })
+
+  ipcMain.handle(
+    'offlineTranslate:delete',
+    async (_event, tierId: Exclude<BuiltinOfflineTierId, 'custom-gguf'>) => {
+      await deleteOfflineTier(tierId)
+      const settings = loadSettings()
+      return getOfflineTranslateStatus(settings.builtinCustomGgufPath || '')
+    }
+  )
+
+  ipcMain.handle('offlineTranslate:pickCustomGguf', async () => {
+    if (!mainWindow) return null
+    const res = await dialog.showOpenDialog(mainWindow, {
+      title: '选择本地 GGUF 翻译模型文件',
+      properties: ['openFile'],
+      filters: [{ name: 'GGUF 模型文件', extensions: ['gguf'] }]
+    })
+    if (res.canceled || res.filePaths.length === 0) return null
+    return res.filePaths[0]
+  })
+
+  ipcMain.handle('offlineTranslate:openModelsDir', async () => {
+    const dir = getOfflineModelsDir()
+    fs.mkdirSync(dir, { recursive: true })
+    await shell.openPath(dir)
+    return dir
+  })
+
   ipcMain.handle('ai:translate', async (event, req: TranslateRequest) => {
     const settings = loadSettings()
     void streamTranslate(req, settings, (payload) => {
@@ -1010,6 +1267,7 @@ app.on('will-quit', () => {
     tray = null
   }
   stopManagedOllama()
+  stopManagedLlamaServer()
 })
 
 app.on('window-all-closed', () => {

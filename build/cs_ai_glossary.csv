@@ -1,0 +1,945 @@
+source,target
+ablation study,消融实验
+activation function,激活函数
+adversarial attack,对抗攻击
+adversarial training,对抗训练
+attention mechanism,注意力机制
+autoencoder,自编码器
+autoregressive,自回归
+backpropagation,反向传播
+batch normalization,批归一化
+Bayesian inference,贝叶斯推断
+beam search,束搜索
+benchmark,基准测试
+bidirectional,双向
+bottleneck,瓶颈层
+causal attention,因果注意力
+chain-of-thought,思维链
+classification,分类
+clustering,聚类
+contrastive learning,对比学习
+convolutional neural network,卷积神经网络
+cross-attention,交叉注意力
+cross-entropy,交叉熵
+curriculum learning,课程学习
+data augmentation,数据增强
+decoder,解码器
+diffusion model,扩散模型
+dimensionality reduction,降维
+distillation,蒸馏
+domain adaptation,域适应
+domain generalization,域泛化
+downstream task,下游任务
+dropout,随机失活
+embedding,嵌入表示
+encoder,编码器
+end-to-end,端到端
+epoch,训练轮次
+explainability,可解释性
+feature extraction,特征提取
+federated learning,联邦学习
+few-shot learning,少样本学习
+fine-tuning,微调
+foundation model,基础模型
+generalization,泛化能力
+generative adversarial network,生成对抗网络
+gradient descent,梯度下降
+gradient vanishing,梯度消失
+graph neural network,图神经网络
+ground truth,真实标签（真值）
+hallucination,幻觉
+heuristic,启发式
+hidden state,隐藏状态
+hyperparameter,超参数
+in-context learning,上下文学习
+inductive bias,归纳偏置
+inference,推理
+instruction tuning,指令微调
+interpretability,可解释性
+knowledge distillation,知识蒸馏
+knowledge graph,知识图谱
+latent space,潜在空间
+layer normalization,层归一化
+learning rate,学习率
+linear probing,线性探测
+logits,对数几率
+long-tail distribution,长尾分布
+loss function,损失函数
+low-rank adaptation,低秩自适应
+machine learning,机器学习
+masked language modeling,掩码语言建模
+meta-learning,元学习
+metric learning,度量学习
+mixture of experts,混合专家模型
+multi-head attention,多头注意力
+multimodal,多模态
+natural language processing,自然语言处理
+neural architecture search,神经架构搜索
+neural network,神经网络
+objective function,目标函数
+out-of-distribution,分布外
+overfitting,过拟合
+parameter-efficient fine-tuning,参数高效微调
+perplexity,困惑度
+positional encoding,位置编码
+post-training,后训练
+pre-training,预训练
+precision,精确率
+prompt engineering,提示词工程
+pruning,剪枝
+quantization,量化
+recall,召回率
+recurrent neural network,循环神经网络
+regularization,正则化
+reinforcement learning,强化学习
+representation learning,表征学习
+residual connection,残差连接
+retrieval-augmented generation,检索增强生成
+reward model,奖励模型
+robustness,鲁棒性
+scalability,可扩展性
+scaling law,缩放定律
+self-attention,自注意力
+self-supervised learning,自监督学习
+semantic segmentation,语义分割
+semi-supervised learning,半监督学习
+sequence-to-sequence,序列到序列
+skip connection,跳跃连接
+softmax,归一化指数函数
+sparse attention,稀疏注意力
+state-of-the-art,最先进水平（SOTA）
+supervised learning,监督学习
+synthetic data,合成数据
+throughput,吞吐量
+tokenization,分词
+transfer learning,迁移学习
+transformer,Transformer 架构
+underfitting,欠拟合
+unsupervised learning,无监督学习
+variational autoencoder,变分自编码器
+vision transformer,视觉 Transformer
+weight decay,权重衰减
+zero-shot learning,零样本学习
+LLM,大语言模型
+CNN,卷积神经网络
+GNN,图神经网络
+RNN,循环神经网络
+GAN,生成对抗网络
+VAE,变分自编码器
+RLHF,基于人类反馈的强化学习
+LoRA,低秩自适应
+RAG,检索增强生成
+SOTA,最先进水平
+OOD,分布外
+NLP,自然语言处理
+CV,计算机视觉
+MLP,多层感知机
+FLOPs,浮点运算次数
+deep learning,深度学习
+computer vision,计算机视觉
+artificial neural network,人工神经网络
+multilayer perceptron,多层感知机
+large language model,大语言模型
+multimodal large language model,多模态大语言模型
+gradient clipping,梯度裁剪
+gradient explosion,梯度爆炸
+gradient accumulation,梯度累积
+mixed-precision training,混合精度训练
+weight initialization,权重初始化
+stochastic gradient descent,随机梯度下降
+learning rate schedule,学习率调度
+cosine annealing,余弦退火
+early stopping,早停
+label smoothing,标签平滑
+temperature scaling,温度缩放
+nucleus sampling,核采样
+top-k sampling,Top-k 采样
+greedy decoding,贪心解码
+speculative decoding,投机解码
+KV cache,KV 缓存
+context window,上下文窗口
+context length,上下文长度
+rotary position embedding,旋转位置编码
+grouped-query attention,分组查询注意力
+multi-query attention,多查询注意力
+sliding window attention,滑动窗口注意力
+causal language modeling,因果语言建模
+next-token prediction,下一词元预测
+direct preference optimization,直接偏好优化
+proximal policy optimization,近端策略优化
+reward hacking,奖励欺骗
+alignment,对齐
+red teaming,红队测试
+jailbreak,越狱攻击
+prompt injection,提示词注入
+emergent ability,涌现能力
+catastrophic forgetting,灾难性遗忘
+continual learning,持续学习
+lifelong learning,终身学习
+test-time compute,测试时计算
+test-time adaptation,测试时自适应
+model merging,模型融合
+model editing,模型编辑
+mechanistic interpretability,机制可解释性
+sparse autoencoder,稀疏自编码器
+neural scaling law,神经缩放定律
+byte-pair encoding,字节对编码
+vocabulary size,词表大小
+feed-forward network,前馈网络
+gated linear unit,门控线性单元
+SwiGLU,SwiGLU 激活函数
+RMSNorm,均方根层归一化
+pre-normalization,前置归一化
+post-normalization,后置归一化
+state space model,状态空间模型
+implicit neural representation,隐式神经表示
+neural radiance field,神经辐射场
+3D Gaussian splatting,3D 高斯泼溅
+denoising diffusion probabilistic model,去噪扩散概率模型
+score matching,得分匹配
+flow matching,流匹配
+latent diffusion,潜在扩散
+classifier-free guidance,无分类器引导
+named entity recognition,命名实体识别
+part-of-speech tagging,词性标注
+dependency parsing,依存句法分析
+coreference resolution,共指消解
+relation extraction,关系抽取
+sentiment analysis,情感分析
+machine translation,机器翻译
+question answering,问答系统
+reading comprehension,阅读理解
+text summarization,文本摘要
+information retrieval,信息检索
+dense retrieval,稠密检索
+sparse retrieval,稀疏检索
+semantic similarity,语义相似度
+reranking,重排序
+cross-encoder,交叉编码器
+bi-encoder,双编码器
+entity linking,实体链接
+semantic parsing,语义解析
+text generation,文本生成
+open-domain question answering,开放域问答
+tool use,工具调用
+function calling,函数调用
+autonomous agent,自主智能体
+multi-agent system,多智能体系统
+self-consistency,自洽性
+tree-of-thoughts,思维树
+code generation,代码生成
+program synthesis,程序合成
+factual consistency,事实一致性
+faithfulness,忠实度
+object detection,目标检测
+instance segmentation,实例分割
+panoptic segmentation,全景分割
+pose estimation,姿态估计
+optical flow,光流
+depth estimation,深度估计
+monocular depth estimation,单目深度估计
+point cloud,点云
+voxel,体素
+mesh reconstruction,网格重建
+novel view synthesis,新视角合成
+image super-resolution,图像超分辨率
+image denoising,图像去噪
+image inpainting,图像修复
+style transfer,风格迁移
+text-to-image generation,文生图
+text-to-video generation,文生视频
+video understanding,视频理解
+action recognition,动作识别
+temporal localization,时序定位
+visual question answering,视觉问答
+visual grounding,视觉定位
+referring expression comprehension,指代表达理解
+image captioning,图像描述生成
+optical character recognition,光学字符识别
+scene graph,场景图
+anomaly detection,异常检测
+open-vocabulary detection,开放词表检测
+feature pyramid network,特征金字塔网络
+region proposal network,区域建议网络
+non-maximum suppression,非极大值抑制
+intersection over union,交并比
+receptive field,感受野
+dilated convolution,空洞卷积
+depthwise separable convolution,深度可分离卷积
+deformable convolution,可变形卷积
+spatial pyramid pooling,空间金字塔池化
+patch embedding,图像块嵌入
+vision-language model,视觉语言模型
+cross-modal alignment,跨模态对齐
+multimodal fusion,多模态融合
+Markov decision process,马尔可夫决策过程
+partially observable Markov decision process,部分可观测马尔可夫决策过程
+policy gradient,策略梯度
+actor-critic,行动者-评论家
+Q-learning,Q 学习
+value iteration,价值迭代
+policy iteration,策略迭代
+temporal difference learning,时序差分学习
+experience replay,经验回放
+reward shaping,奖励塑形
+exploration-exploitation trade-off,探索与利用权衡
+multi-armed bandit,多臂老虎机
+offline reinforcement learning,离线强化学习
+inverse reinforcement learning,逆强化学习
+imitation learning,模仿学习
+behavior cloning,行为克隆
+Monte Carlo tree search,蒙特卡洛树搜索
+model-based reinforcement learning,基于模型的强化学习
+model-free reinforcement learning,无模型强化学习
+advantage function,优势函数
+Bellman equation,贝尔曼方程
+hierarchical reinforcement learning,分层强化学习
+safe reinforcement learning,安全强化学习
+world model,世界模型
+embodied AI,具身智能
+sim-to-real transfer,仿真到现实迁移
+message passing,消息传递
+graph convolutional network,图卷积网络
+graph attention network,图注意力网络
+graph isomorphism network,图同构网络
+node classification,节点分类
+link prediction,链路预测
+graph classification,图分类
+oversmoothing,过平滑
+oversquashing,过挤压
+heterophily,异质性
+homophily,同质性
+spectral graph theory,谱图理论
+graph Laplacian,图拉普拉斯矩阵
+VC dimension,VC 维
+Rademacher complexity,拉德马赫复杂度
+PAC learning,概率近似正确学习
+empirical risk minimization,经验风险最小化
+structural risk minimization,结构风险最小化
+bias-variance trade-off,偏差-方差权衡
+convex optimization,凸优化
+non-convex optimization,非凸优化
+Kullback-Leibler divergence,KL 散度
+Jensen-Shannon divergence,JS 散度
+Wasserstein distance,瓦瑟斯坦距离
+mutual information,互信息
+maximum likelihood estimation,最大似然估计
+maximum a posteriori,最大后验估计
+expectation-maximization,期望最大化
+Markov chain Monte Carlo,马尔可夫链蒙特卡洛
+variational inference,变分推断
+Gaussian process,高斯过程
+kernel method,核方法
+support vector machine,支持向量机
+principal component analysis,主成分分析
+singular value decomposition,奇异值分解
+manifold learning,流形学习
+causal inference,因果推断
+confounding variable,混杂变量
+counterfactual,反事实
+uncertainty quantification,不确定性量化
+conformal prediction,保形预测
+calibration,校准
+cache coherence,缓存一致性
+memory hierarchy,存储层次结构
+virtual memory,虚拟内存
+page table,页表
+translation lookaside buffer,转译后备缓冲器
+instruction-level parallelism,指令级并行
+branch prediction,分支预测
+speculative execution,推测执行
+out-of-order execution,乱序执行
+superscalar,超标量
+pipeline stall,流水线停顿
+SIMD,单指令多数据
+tensor core,张量核心
+high-bandwidth memory,高带宽内存
+memory bandwidth,内存带宽
+compute-bound,计算受限
+memory-bound,访存受限
+arithmetic intensity,算术强度
+roofline model,屋顶线模型
+data parallelism,数据并行
+model parallelism,模型并行
+tensor parallelism,张量并行
+pipeline parallelism,流水线并行
+context parallelism,上下文并行
+zero redundancy optimizer,零冗余优化器
+all-reduce,全归约
+all-gather,全收集
+reduce-scatter,归约散射
+collective communication,集合通信
+load balancing,负载均衡
+fault tolerance,容错性
+consensus protocol,共识协议
+Byzantine fault tolerance,拜占庭容错
+eventual consistency,最终一致性
+linearizability,线性一致性
+serializability,可串行化
+snapshot isolation,快照隔离
+two-phase commit,两阶段提交
+distributed transaction,分布式事务
+sharding,分片
+consistent hashing,一致性哈希
+write-ahead logging,预写日志
+LSM-tree,日志结构合并树
+B+ tree,B+ 树
+query optimization,查询优化
+concurrency control,并发控制
+vector database,向量数据库
+approximate nearest neighbor,近似最近邻
+differential privacy,差分隐私
+homomorphic encryption,同态加密
+secure multi-party computation,安全多方计算
+zero-knowledge proof,零知识证明
+trusted execution environment,可信执行环境
+side-channel attack,侧信道攻击
+backdoor attack,后门攻击
+data poisoning,数据投毒
+membership inference attack,成员推断攻击
+model inversion,模型反演
+model extraction,模型窃取
+adversarial robustness,对抗鲁棒性
+certified robustness,可验证鲁棒性
+formal verification,形式化验证
+static analysis,静态分析
+dynamic analysis,动态分析
+symbolic execution,符号执行
+fuzzing,模糊测试
+taint analysis,污点分析
+abstract syntax tree,抽象语法树
+control flow graph,控制流图
+intermediate representation,中间表示
+dataflow analysis,数据流分析
+deadlock,死锁
+race condition,竞态条件
+memory safety,内存安全
+buffer overflow,缓冲区溢出
+use-after-free,释放后使用
+dynamic programming,动态规划
+greedy algorithm,贪心算法
+branch and bound,分支定界
+amortized analysis,均摊分析
+time complexity,时间复杂度
+space complexity,空间复杂度
+NP-completeness,NP 完全性
+approximation algorithm,近似算法
+randomized algorithm,随机化算法
+ViT,视觉 Transformer
+BERT,双向编码器表征模型
+GPT,生成式预训练模型
+PPO,近端策略优化
+DPO,直接偏好优化
+MDP,马尔可夫决策过程
+SGD,随机梯度下降
+IoU,交并比
+NMS,非极大值抑制
+OCR,光学字符识别
+VQA,视觉问答
+MLLM,多模态大语言模型
+VLM,视觉语言模型
+NER,命名实体识别
+IR,信息检索
+KG,知识图谱
+PCA,主成分分析
+SVD,奇异值分解
+SVM,支持向量机
+MCMC,马尔可夫链蒙特卡洛
+GPU,图形处理器
+TPU,张量处理器
+HBM,高带宽内存
+RDMA,远程直接内存访问
+ACID,原子性一致性隔离性持久性
+MVCC,多版本并发控制
+WAL,预写日志
+AST,抽象语法树
+CFG,控制流图
+TEE,可信执行环境
+MPC,安全多方计算
+ZKP,零知识证明
+BFT,拜占庭容错
+ANN,人工神经网络
+GCN,图卷积网络
+GAT,图注意力网络
+RL,强化学习
+DDPM,去噪扩散概率模型
+NeRF,神经辐射场
+PEFT,参数高效微调
+MoE,混合专家模型
+CoT,思维链
+RoPE,旋转位置编码
+BPE,字节对编码
+FlashAttention,FlashAttention 注意力加速算法
+PagedAttention,分页注意力（PagedAttention）
+ring attention,环形注意力
+linear attention,线性注意力
+sparse mixture of experts,稀疏混合专家模型
+auxiliary loss,辅助损失
+activation checkpointing,激活值检查点
+quantization-aware training,量化感知训练
+post-training quantization,训练后量化
+GPTQ,GPTQ 量化
+AWQ,激活感知权重量化（AWQ）
+QLoRA,量化低秩自适应（QLoRA）
+prefix tuning,前缀微调
+prompt tuning,提示微调
+adapter tuning,适配器微调
+instruction following,指令遵循
+group relative policy optimization,群组相对策略优化（GRPO）
+ORPO,比值比偏好优化（ORPO）
+KTO,Kahneman-Tversky 偏好优化（KTO）
+rejection sampling,拒绝采样
+best-of-N sampling,N 选优采样
+process reward model,过程奖励模型
+outcome reward model,结果奖励模型
+Constitutional AI,宪法式人工智能
+reinforcement learning from AI feedback,基于 AI 反馈的强化学习（RLAIF）
+parametric knowledge,参数化知识
+non-parametric memory,非参数化记忆
+context compression,上下文压缩
+KV cache eviction,KV 缓存驱逐
+KV cache quantization,KV 缓存量化
+Medusa decoding,美杜莎并行解码
+MinHash,最小哈希
+locality-sensitive hashing,局部敏感哈希
+data curation,数据筛选与整理
+mixture of depths,深度混合机制
+early exit,早退机制
+neural tangent kernel,神经正切核
+lottery ticket hypothesis,彩票假说
+grokking,顿悟现象
+double descent,双下降现象
+benign overfitting,良性过拟合
+mode connectivity,模式连通性
+loss landscape,损失地形
+sharpness-aware minimization,锐度感知最小化（SAM）
+AdamW,AdamW 优化器
+weight tying,权重绑定
+logit lens,对数几率透镜
+activation patching,激活修补
+causal tracing,因果追踪
+circuit discovery,神经环路发现
+monosemanticity,单义性
+polysemanticity,多义性
+superposition,特征叠加
+dictionary learning,字典学习
+representation engineering,表征工程
+machine unlearning,机器遗忘
+model collapse,模型坍缩
+model watermarking,模型水印
+teacher forcing,教师强制
+exposure bias,暴露偏差
+length extrapolation,长度外推
+ALiBi,线性偏置注意力（ALiBi）
+ReAct,推理-行动协同框架（ReAct）
+agentic workflow,智能体工作流
+planning horizon,规划视界
+task decomposition,任务分解
+subgoal generation,子目标生成
+self-correction,自我纠错
+self-refinement,自我精炼
+environment feedback,环境反馈
+sandbox execution,沙盒执行
+code interpreter,代码解释器
+episodic memory,情景记忆
+semantic memory,语义记忆
+working memory,工作记忆
+procedural memory,程序性记忆
+hybrid search,混合检索
+reciprocal rank fusion,倒数排序融合（RRF）
+query expansion,查询扩展
+query rewriting,查询重写
+contextual retrieval,上下文检索
+graph RAG,图检索增强生成
+agent orchestration,智能体编排
+multi-agent debate,多智能体辩论
+tool retrieval,工具检索
+schema grounding,模式锚定
+constrained decoding,受限解码
+structured output,结构化输出
+SentencePiece,SentencePiece 分词器
+WordPiece,WordPiece 分词
+lemmatization,词形还原
+stemming,词干提取
+constituency parsing,成分句法分析
+discourse analysis,篇章分析
+pragmatic inference,语用推断
+event extraction,事件抽取
+argument mining,论证挖掘
+stance detection,立场检测
+fact verification,事实验证
+citation generation,引文生成
+automatic speech recognition,自动语音识别
+text-to-speech,文本转语音
+voice cloning,声音克隆
+speaker diarization,说话人日志
+acoustic model,声学模型
+mel spectrogram,梅尔频谱图
+connectionist temporal classification,联结主义时序分类（CTC）
+neural audio codec,神经音频编解码器
+residual vector quantization,残差矢量量化
+prosody modeling,韵律建模
+cross-lingual transfer,跨语言迁移
+word sense disambiguation,词义消歧
+masked autoencoder,掩码自编码器
+self-distillation,自蒸馏
+contrastive language-image pretraining,对比语言-图像预训练（CLIP）
+CLIP,对比语言-图像预训练模型
+segment anything,分割一切模型（SAM）
+referring image segmentation,指代图像分割
+open-vocabulary segmentation,开放词表分割
+panoptic quality,全景质量指标
+mean average precision,平均精度均值（mAP）
+anchor-free detector,无锚框检测器
+bipartite matching,二分图匹配
+Hungarian matching,匈牙利匹配
+deformable attention,可变形注意力
+multi-scale feature fusion,多尺度特征融合
+shifted window attention,移位窗口注意力
+spatial-temporal attention,时空注意力
+temporal action detection,时序动作检测
+keypoint detection,关键点检测
+human mesh recovery,人体网格恢复
+camera calibration,相机标定
+epipolar geometry,对极几何
+fundamental matrix,基础矩阵
+essential matrix,本质矩阵
+homography,单应性矩阵
+bundle adjustment,光束法平差
+structure from motion,运动恢复结构（SfM）
+visual odometry,视觉里程计
+simultaneous localization and mapping,同步定位与建图（SLAM）
+SLAM,同步定位与建图
+signed distance function,有向距离场（SDF）
+truncated signed distance function,截断有向距离场（TSDF）
+occupancy network,占用网络
+marching cubes,移动立方体算法
+differentiable rendering,可微渲染
+volume rendering,体渲染
+ray marching,光线步进
+spherical harmonics,球谐函数
+physically based rendering,基于物理的渲染（PBR）
+bidirectional reflectance distribution function,双向反射分布函数（BRDF）
+relighting,重光照
+surface normal estimation,表面法线估计
+stereo matching,立体匹配
+disparity map,视差图
+multi-view stereo,多视图立体视觉
+3D object detection,三维目标检测
+bird's-eye view,鸟瞰图（BEV）
+occupancy prediction,占用预测
+4D reconstruction,四维重建
+multiple object tracking,多目标跟踪
+video frame interpolation,视频插帧
+trust region policy optimization,置信域策略优化（TRPO）
+soft actor-critic,柔性行动者-评论家（SAC）
+deep deterministic policy gradient,深度确定性策略梯度（DDPG）
+deep Q-network,深度 Q 网络（DQN）
+distributional reinforcement learning,分布式强化学习
+hindsight experience replay,事后经验回放
+generalized advantage estimation,广义优势估计（GAE）
+entropy regularization,熵正则化
+intrinsic motivation,内在动机
+curiosity-driven exploration,好奇心驱动探索
+goal-conditioned reinforcement learning,目标条件强化学习
+multi-agent reinforcement learning,多智能体强化学习（MARL）
+centralized training with decentralized execution,集中训练分散执行（CTDE）
+Nash equilibrium,纳什均衡
+conservative Q-learning,保守 Q 学习（CQL）
+implicit Q-learning,隐式 Q 学习（IQL）
+decision transformer,决策 Transformer
+trajectory optimization,轨迹优化
+model predictive control,模型预测控制（MPC）
+inverse kinematics,逆运动学
+forward kinematics,正运动学
+motion planning,运动规划
+rapidly-exploring random tree,快速扩展随机树（RRT）
+grasp synthesis,抓取姿态合成
+visuomotor policy,视觉运动策略
+action chunking,动作分块
+diffusion policy,扩散策略
+teleoperation,遥操作
+tactile sensing,触觉感知
+domain randomization,域随机化
+vision-language-action model,视觉-语言-动作模型（VLA）
+whole-body control,全身控制
+heterogeneous graph,异构图
+hypergraph,超图
+dynamic graph,动态图
+temporal graph network,时序图网络
+subgraph isomorphism,子图同构
+Weisfeiler-Lehman test,WL 图同构测试
+graph transformer,图 Transformer
+equivariant graph neural network,等变图神经网络
+geometric deep learning,几何深度学习
+message passing neural network,消息传递神经网络
+neural operator,神经算子
+Fourier neural operator,傅里叶神经算子（FNO）
+physics-informed neural network,物理信息神经网络（PINN）
+neural ordinary differential equation,神经常微分方程（Neural ODE）
+molecular conformation generation,分子构象生成
+protein folding,蛋白质折叠
+inverse folding,蛋白质逆折叠
+crystal structure prediction,晶体结构预测
+audio-visual learning,视听多模态学习
+cross-modal retrieval,跨模态检索
+modality gap,模态鸿沟
+modality collapse,模态坍缩
+late fusion,晚期融合
+early fusion,早期融合
+cross-modal attention,跨模态注意力
+graph contrastive learning,图对比学习
+covering number,覆盖数
+concentration inequality,集中不等式
+Hoeffding inequality,霍夫丁不等式
+Bernstein inequality,伯恩斯坦不等式
+Chernoff bound,切尔诺夫界
+minimax risk,极小极大风险
+Fisher information matrix,费希尔信息矩阵
+natural gradient,自然梯度
+Gauss-Newton method,高斯-牛顿法
+L-BFGS,有限内存 BFGS 算法
+conjugate gradient,共轭梯度法
+Nesterov accelerated gradient,Nesterov 加速梯度
+proximal gradient method,近端梯度法
+alternating direction method of multipliers,交替方向乘子法（ADMM）
+Frank-Wolfe algorithm,Frank-Wolfe 算法
+mirror descent,镜像下降
+Lagrangian duality,拉格朗日对偶性
+KKT conditions,Karush-Kuhn-Tucker 条件
+subgradient method,次梯度法
+stochastic variance reduced gradient,随机方差缩减梯度（SVRG）
+coordinate descent,坐标下降法
+Bregman divergence,布雷格曼散度
+f-divergence,f-散度
+total variation distance,全变差距离
+Hellinger distance,海林格距离
+Sinkhorn distance,Sinkhorn 距离
+optimal transport,最优传输
+Gromov-Wasserstein distance,格罗莫夫-瓦瑟斯坦距离
+kernel ridge regression,核岭回归
+reproducing kernel Hilbert space,再生核希尔伯特空间（RKHS）
+Nystrom approximation,Nyström 近似
+random Fourier features,随机傅里叶特征
+Gaussian mixture model,高斯混合模型
+hidden Markov model,隐马尔可夫模型
+conditional random field,条件随机场
+Dirichlet process,狄利克雷过程
+Laplace approximation,拉普拉斯近似
+Hamiltonian Monte Carlo,哈密顿蒙特卡洛
+Stein variational gradient descent,Stein 变分梯度下降
+normalizing flow,标准化流
+energy-based model,基于能量的模型
+score-based generative model,基于分数的生成模型
+stochastic differential equation,随机微分方程（SDE）
+probability flow ODE,概率流常微分方程
+evidence lower bound,证据下界（ELBO）
+importance sampling,重要性采样
+propensity score,倾向性得分
+instrumental variable,工具变量
+do-calculus,do 演算
+structural causal model,结构因果模型
+Shapley value,夏普利值
+expected calibration error,期望校准误差（ECE）
+warp divergence,线程束分化
+thread block,线程块
+shared memory,共享内存
+register spilling,寄存器溢出
+bank conflict,存储体冲突
+coalesced memory access,合并访存
+systolic array,脉动阵列
+vector processor,向量处理器
+very long instruction word,超长指令字（VLIW）
+RISC-V,RISC-V 指令集架构
+microarchitecture,微架构
+reorder buffer,重排序缓冲区
+reservation station,保留站
+store buffer,存储缓冲区
+memory consistency model,内存一致性模型
+sequential consistency,顺序一致性
+total store order,全存储序
+relaxed memory ordering,宽松内存序
+cache line,缓存行
+cache miss,缓存未命中
+false sharing,伪共享
+snooping protocol,监听协议
+directory-based coherence,基于目录的一致性协议
+non-uniform memory access,非统一内存访问（NUMA）
+page fault,缺页异常
+huge page,大页内存
+IOMMU,输入输出内存管理单元
+NVLink,NVLink 高速互联
+Compute Express Link,CXL 互联协议
+unified memory,统一内存
+zero-copy memory,零拷贝内存
+kernel fusion,算子核融合
+operator fusion,算子融合
+loop tiling,循环分块
+loop unrolling,循环展开
+polyhedral compilation,多面体编译优化
+MLIR,多层中间表示（MLIR）
+static single assignment,静态单赋值（SSA）
+register allocation,寄存器分配
+instruction scheduling,指令调度
+dead code elimination,死代码消除
+constant folding,常量折叠
+strength reduction,强度削弱
+CUDA graph,CUDA 计算图
+streaming multiprocessor,流式多处理器
+hardware prefetching,硬件预取
+context switch,上下文切换
+system call,系统调用
+interrupt handling,中断处理
+kernel preemption,内核抢占
+slab allocator,Slab 内存分配器
+copy-on-write,写时复制
+memory-mapped file,内存映射文件
+io_uring,io_uring 异步 I/O 框架
+eBPF,扩展伯克利数据包过滤器（eBPF）
+containerization,容器化
+control group,控制组（cgroup）
+namespace isolation,命名空间隔离
+microVM,微虚拟机
+unikernel,单内核
+serverless computing,无服务器计算
+cold start,冷启动
+Paxos,Paxos 共识算法
+Raft,Raft 共识算法
+state machine replication,状态机复制
+vector clock,向量时钟
+Lamport timestamp,兰伯特逻辑时间戳
+CAP theorem,CAP 定理
+PACELC theorem,PACELC 定理
+quorum,法定人数（Quorum）
+causal consistency,因果一致性
+conflict-free replicated data type,无冲突复制数据类型（CRDT）
+distributed lock,分布式锁
+fencing token,栅栏令牌
+gossip protocol,流言传播协议
+failure detector,故障检测器
+straggler mitigation,长尾慢节点缓解
+tail latency,尾延迟
+backpressure,背压控制
+rate limiting,限流
+token bucket,令牌桶
+circuit breaker,熔断器
+service mesh,服务网格
+sidecar proxy,边车代理
+autoscaling,自动扩缩容
+gang scheduling,成组调度
+erasure coding,纠删码
+disaggregated storage,存算分离架构
+relational algebra,关系代数
+query planner,查询规划器
+cost-based optimizer,基于代价的优化器
+join reordering,连接重排序
+hash join,哈希连接
+sort-merge join,排序归并连接
+index scan,索引扫描
+covering index,覆盖索引
+Bloom filter,布隆过滤器
+cuckoo filter,布谷鸟过滤器
+skip list,跳表
+adaptive radix tree,自适应基数树
+columnar storage,列式存储
+vectorized execution,向量化执行
+just-in-time compilation,即时编译（JIT）
+two-phase locking,两阶段锁协议
+optimistic concurrency control,乐观并发控制
+timestamp ordering,时间戳排序
+strict serializability,严格可串行化
+write skew,写偏斜
+phantom read,幻读
+dirty read,脏读
+hierarchical navigable small world,分层可导航小世界图（HNSW）
+product quantization,乘积量化
+inverted file index,倒排文件索引
+congestion control,拥塞控制
+explicit congestion notification,显式拥塞通知（ECN）
+active queue management,主动队列管理
+weighted fair queueing,加权公平队列
+traffic shaping,流量整形
+software-defined networking,软件定义网络（SDN）
+network function virtualization,网络功能虚拟化（NFV）
+programmable switch,可编程交换机
+in-network computing,在网计算
+QUIC,QUIC 传输协议
+multipath TCP,多路径 TCP
+border gateway protocol,边界网关协议（BGP）
+content delivery network,内容分发网络（CDN）
+data plane,数据平面
+control plane,控制平面
+priority flow control,基于优先级的流量控制
+packet loss rate,丢包率
+round-trip time,往返时延（RTT）
+authenticated encryption,认证加密
+elliptic curve cryptography,椭圆曲线密码学
+lattice-based cryptography,基于格的密码学
+post-quantum cryptography,后量子密码学
+learning with errors,带误差学习问题（LWE）
+key encapsulation mechanism,密钥封装机制
+digital signature,数字签名
+threshold signature,门限签名
+verifiable random function,可验证随机函数
+zk-SNARK,零知识简洁非交互式知识论证
+zk-STARK,零知识可扩展透明知识论证
+oblivious RAM,不经意随机存取存储器（ORAM）
+garbled circuit,混淆电路
+secret sharing,秘密共享
+oblivious transfer,不经意传输
+private information retrieval,隐私信息检索（PIR）
+local differential privacy,本地差分隐私
+gradient inversion attack,梯度反演攻击
+Byzantine-robust aggregation,拜占庭鲁棒聚合
+indirect prompt injection,间接提示词注入
+control-flow integrity,控制流完整性（CFI）
+address space layout randomization,地址空间布局随机化（ASLR）
+return-oriented programming,面向返回编程（ROP）
+hardware Trojan,硬件木马
+root of trust,信任根
+remote attestation,远程证明
+zero-day vulnerability,零日漏洞
+threat modeling,威胁建模
+model checking,模型检验
+linear temporal logic,线性时序逻辑（LTL）
+computation tree logic,计算树逻辑（CTL）
+Hoare logic,霍尔逻辑
+separation logic,分离逻辑
+abstract interpretation,抽象解释
+SMT solver,可满足性模理论求解器
+SAT solver,布尔可满足性求解器
+bounded model checking,有界模型检验
+theorem proving,定理证明
+proof assistant,证明助手
+dependent type,依赖类型
+type inference,类型推断
+refinement type,精化类型
+concolic testing,混合符号执行测试
+coverage-guided fuzzing,覆盖率引导模糊测试
+mutation testing,变异测试
+property-based testing,基于性质的测试
+differential testing,差分测试
+regression testing,回归测试
+fault localization,缺陷定位
+automated program repair,自动程序修复
+call graph,调用图
+points-to analysis,指向分析
+alias analysis,别名分析
+escape analysis,逃逸分析
+interprocedural analysis,过程间分析
+suffix array,后缀数组
+suffix tree,后缀树
+segment tree,线段树
+Fenwick tree,树状数组
+disjoint-set union,并查集
+topological sort,拓扑排序
+strongly connected component,强连通分量
+minimum spanning tree,最小生成树
+shortest path,最短路径
+maximum flow,最大流
+Count-Min sketch,Count-Min 概要数据结构
+HyperLogLog,HyperLogLog 基数估计算法
+streaming algorithm,流式算法
+online algorithm,在线算法
+parameterized complexity,参数化复杂性
+treewidth,树宽

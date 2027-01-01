@@ -1,0 +1,943 @@
+source,target
+additive manufacturing,增材制造
+aerodynamics,空气动力学
+bearing,轴承
+bending moment,弯矩
+boundary condition,边界条件
+boundary layer,边界层
+brittle fracture,脆性断裂
+buckling,屈曲
+cavitation,空化
+centrifugal force,离心力
+coefficient of friction,摩擦系数
+compliance,柔度
+compressible flow,可压缩流
+computational fluid dynamics,计算流体力学
+constitutive equation,本构方程
+contact mechanics,接触力学
+convection,对流
+crack propagation,裂纹扩展
+creep,蠕变
+cutting force,切削力
+damping,阻尼
+deformation,形变
+degree of freedom,自由度
+drag coefficient,阻力系数
+ductility,延展性
+dynamics,动力学
+elastic limit,弹性极限
+elastic modulus,弹性模量
+elasticity,弹性
+elastoplastic,弹塑性的
+fatigue life,疲劳寿命
+finite element analysis,有限元分析
+finite element method,有限元法
+fluid dynamics,流体力学
+fluid-structure interaction,流固耦合
+fracture mechanics,断裂力学
+fracture toughness,断裂韧性
+friction,摩擦
+gearbox,齿轮箱
+hardness,硬度
+heat conduction,热传导
+heat exchanger,换热器
+heat flux,热流密度
+heat transfer,传热
+hydraulic,液压的
+impact resistance,抗冲击性
+incompressible flow,不可压缩流
+inertia,惯性
+kinematics,运动学
+laminar flow,层流
+lift coefficient,升力系数
+load-bearing,承载的
+lubrication,润滑
+Mach number,马赫数
+machining,机械加工
+material removal rate,材料去除率
+mesh generation,网格划分
+microfluidics,微流控
+modal analysis,模态分析
+moment of inertia,转动惯量
+natural frequency,固有频率
+Navier-Stokes equation,纳维-斯托克斯方程
+normal stress,正应力
+numerical simulation,数值模拟
+plastic deformation,塑性变形
+plasticity,塑性
+pneumatic,气动的
+Poisson's ratio,泊松比
+pressure drop,压降
+residual stress,残余应力
+Reynolds number,雷诺数
+rigid body,刚体
+rigidity,刚度
+rotordynamics,转子动力学
+shear modulus,剪切模量
+shear stress,剪应力
+shock wave,激波
+stiffness,刚度
+strain,应变
+strain rate,应变率
+stress concentration,应力集中
+stress intensity factor,应力强度因子
+structural optimization,结构优化
+surface roughness,表面粗糙度
+surface tension,表面张力
+tensile strength,抗拉强度
+thermal expansion,热膨胀
+thermal stress,热应力
+tolerance,公差
+topology optimization,拓扑优化
+torque,转矩
+tribology,摩擦学
+turbulence,湍流
+turbulent flow,湍流
+vibration,振动
+viscoelasticity,黏弹性
+viscosity,黏度
+von Mises stress,冯·米塞斯应力
+vortex,涡旋
+wear resistance,耐磨性
+yield strength,屈服强度
+Young's modulus,杨氏模量
+CFD,计算流体力学
+FEA,有限元分析
+FEM,有限元法
+DOF,自由度
+FSI,流固耦合
+CAD,计算机辅助设计
+CAM,计算机辅助制造
+CNC,计算机数控
+anisotropic material,各向异性材料
+axial force,轴力
+axial load,轴向载荷
+biaxial stress,双轴应力
+Cauchy stress tensor,柯西应力张量
+composite laminate,复合材料层合板
+compressive strength,抗压强度
+compressive stress,压应力
+constitutive model,本构模型
+continuum mechanics,连续介质力学
+critical buckling load,临界屈曲载荷
+crystal plasticity,晶体塑性
+damage mechanics,损伤力学
+delamination,分层
+deviatoric stress,偏应力
+dislocation density,位错密度
+elastic-plastic transition,弹塑性转变
+engineering strain,工程应变
+equilibrium equation,平衡方程
+fiber-reinforced composite,纤维增强复合材料
+finite strain,有限应变
+flexural modulus,弯曲模量
+flexural strength,抗弯强度
+generalized Hooke's law,广义胡克定律
+geometric nonlinearity,几何非线性
+gradient elasticity,梯度弹性
+hardening modulus,硬化模量
+Hencky strain,对数应变
+hyperelasticity,超弹性
+indentation hardness,压痕硬度
+infinitesimal strain,微小应变
+interlaminar shear strength,层间剪切强度
+isotropic hardening,各向同性硬化
+isotropic material,各向同性材料
+kinematic hardening,随动硬化
+Kirchhoff-Love plate theory,基尔霍夫-乐甫板理论
+Lame constants,拉梅常数
+large deformation,大变形
+linear elasticity,线弹性
+material nonlinearity,材料非线性
+mechanical properties,力学性能
+micromechanics,细观力学
+Mindlin-Reissner plate theory,明德林-赖斯纳板理论
+Mohr's circle,莫尔圆
+multiscale modeling,多尺度建模
+necking,颈缩
+orthotropic material,正交各向异性材料
+Piola-Kirchhoff stress,皮奥拉-基尔霍夫应力
+plane strain,平面应变
+plane stress,平面应力
+plastic flow,塑性流动
+principal strain,主应变
+principal stress,主应力
+proportional limit,比例极限
+quasi-static loading,准静态加载
+representative volume element,代表性体积单元
+Saint-Venant's principle,圣维南原理
+shape memory alloy,形状记忆合金
+shear band,剪切带
+shear deformation,剪切变形
+shear force,剪力
+shell theory,壳体理论
+strain energy density,应变能密度
+strain hardening,应变硬化
+stress relaxation,应力松弛
+stress tensor,应力张量
+stress-strain curve,应力-应变曲线
+tensile modulus,拉伸模量
+thermal buckling,热屈曲
+thermoelasticity,热弹性
+Timoshenko beam theory,铁木辛柯梁理论
+torsion,扭转
+torsional rigidity,抗扭刚度
+Tresca yield criterion,特雷斯卡屈服准则
+true strain,真实应变
+true stress,真实应力
+uniaxial tension,单轴拉伸
+viscoplasticity,黏塑性
+work hardening,加工硬化
+yield criterion,屈服准则
+yield surface,屈服面
+cohesive zone model,内聚力模型
+crack closure,裂纹闭合
+crack growth rate,裂纹扩展速率
+crack initiation,裂纹萌生
+crack tip opening displacement,裂纹尖端张开位移
+critical energy release rate,临界能量释放率
+cyclic loading,循环载荷
+cyclic plasticity,循环塑性
+ductile fracture,韧性断裂
+endurance limit,持久极限
+energy release rate,能量释放率
+extended finite element method,扩展有限元法
+fatigue crack growth,疲劳裂纹扩展
+fatigue limit,疲劳极限
+fretting fatigue,微动疲劳
+Griffith criterion,格里菲斯准则
+high-cycle fatigue,高周疲劳
+impact toughness,冲击韧性
+J-integral,J积分
+linear elastic fracture mechanics,线弹性断裂力学
+low-cycle fatigue,低周疲劳
+Miner's rule,迈纳线性累积损伤准则
+mixed-mode fracture,复合型断裂
+notch sensitivity,缺口敏感性
+Paris' law,帕里斯公式
+S-N curve,S-N曲线
+stress corrosion cracking,应力腐蚀开裂
+thermal fatigue,热疲劳
+thermomechanical fatigue,热机械疲劳
+advection-diffusion equation,对流-扩散方程
+aerodynamic heating,气动加热
+angle of attack,攻角
+baroclinic vorticity,斜压涡量
+Bernoulli's principle,伯努利原理
+boundary layer separation,边界层分离
+buoyancy-driven flow,浮力驱动流
+capillary number,毛细数
+channel flow,槽道流
+choked flow,壅塞流
+circulation,环量
+Couette flow,库埃特流
+Darcy's law,达西定律
+direct numerical simulation,直接数值模拟
+drag force,阻力
+eddy viscosity,涡黏度
+Euler equations,欧拉方程
+flow separation,流动分离
+flow visualization,流动显示
+Froude number,弗劳德数
+fully developed flow,充分发展流
+hydraulic diameter,水力直径
+hypersonic flow,高超声速流
+inviscid flow,无黏流
+Karman vortex street,卡门涡街
+Kelvin-Helmholtz instability,开尔文-亥姆霍兹不稳定性
+Knudsen number,克努森数
+Kolmogorov scale,柯尔莫哥洛夫尺度
+large eddy simulation,大涡模拟
+lift force,升力
+lift-to-drag ratio,升阻比
+mass conservation,质量守恒
+multiphase flow,多相流
+Newtonian fluid,牛顿流体
+non-Newtonian fluid,非牛顿流体
+no-slip condition,无滑移边界条件
+oblique shock wave,斜激波
+particle image velocimetry,粒子图像测速
+Poiseuille flow,泊肃叶流
+porous media flow,多孔介质流动
+potential flow,势流
+Prandtl number,普朗特数
+pressure gradient,压力梯度
+Rayleigh-Taylor instability,瑞利-泰勒不稳定性
+Reynolds-averaged Navier-Stokes,雷诺平均纳维-斯托克斯方程
+shear-thinning fluid,剪切变稀流体
+shock-boundary layer interaction,激波-边界层干扰
+skin friction,表面摩擦
+stagnation pressure,滞止压力
+Stokes flow,斯托克斯流
+streamline,流线
+Strouhal number,斯特劳哈尔数
+subsonic flow,亚声速流
+supersonic flow,超声速流
+Taylor-Couette flow,泰勒-库埃特流
+transonic flow,跨声速流
+turbulent boundary layer,湍流边界层
+turbulent kinetic energy,湍流动能
+unsteady flow,非定常流
+velocity profile,速度剖面
+vortex shedding,涡脱落
+vorticity,涡量
+wake flow,尾流
+wall shear stress,壁面剪应力
+Weber number,韦伯数
+adiabatic process,绝热过程
+Biot number,毕奥数
+boiling heat transfer,沸腾传热
+Carnot efficiency,卡诺效率
+conjugate heat transfer,共轭传热
+convective heat transfer coefficient,对流换热系数
+critical heat flux,临界热流密度
+enthalpy,焓
+entropy generation,熵产
+exergy analysis,㶲分析
+film cooling,气膜冷却
+forced convection,强制对流
+Fourier's law,傅里叶定律
+Grashof number,格拉晓夫数
+heat dissipation,散热
+heat pipe,热管
+irreversible process,不可逆过程
+isothermal process,等温过程
+latent heat,潜热
+microchannel heat sink,微通道散热器
+nanofluid,纳米流体
+natural convection,自然对流
+nucleate boiling,核态沸腾
+Nusselt number,努塞尔数
+phase change material,相变材料
+radiative heat transfer,辐射传热
+Rayleigh number,瑞利数
+specific heat capacity,比热容
+Stefan-Boltzmann law,斯特藩-玻尔兹曼定律
+thermal boundary layer,热边界层
+thermal conductivity,导热系数
+thermal contact resistance,热接触阻力
+thermal diffusivity,热扩散率
+thermal resistance,热阻
+view factor,角系数
+acoustic emission,声发射
+aeroelasticity,气动弹性力学
+angular momentum,角动量
+angular velocity,角速度
+base excitation,基础激励
+bifurcation,分岔
+chaotic vibration,混沌振动
+Coriolis force,科里奥利力
+critical speed,临界转速
+D'Alembert's principle,达朗贝尔原理
+damped vibration,阻尼振动
+damping matrix,阻尼矩阵
+dynamic stiffness,动刚度
+eigenvalue problem,特征值问题
+energy harvesting,能量采集
+equations of motion,运动方程
+Euler-Lagrange equation,欧拉-拉格朗日方程
+flutter,颤振
+forced vibration,受迫振动
+free vibration,自由振动
+frequency response function,频响函数
+gyroscopic effect,陀螺效应
+Hamilton's principle,哈密顿原理
+harmonic excitation,简谐激励
+impact dynamics,冲击动力学
+impulse response,脉冲响应
+Lagrange's equations,拉格朗日方程
+mass matrix,质量矩阵
+mode shape,振型
+multibody dynamics,多体动力学
+nonlinear dynamics,非线性动力学
+nonlinear vibration,非线性振动
+parametric resonance,参数共振
+phase space,相空间
+piezoelectric energy harvester,压电能量采集器
+Poincare map,庞加莱截面
+random vibration,随机振动
+resonance frequency,共振频率
+shock response spectrum,冲击响应谱
+sound pressure level,声压级
+sound transmission loss,传声损失
+stability lobe diagram,稳定性叶瓣图
+stiffness matrix,刚度矩阵
+structural damping,结构阻尼
+structural health monitoring,结构健康监测
+torsional vibration,扭转振动
+transient dynamics,瞬态动力学
+vibration isolation,隔振
+vibration suppression,抑振
+viscous damping,黏性阻尼
+wave propagation,波传播
+whirl,涡动
+abrasive wear,磨粒磨损
+adhesive wear,黏着磨损
+ball screw,滚珠丝杠
+boundary lubrication,边界润滑
+chatter vibration,切削颤振
+chip formation,切屑形成
+cold spray,冷喷涂
+cutting speed,切削速度
+directed energy deposition,定向能量沉积
+elastohydrodynamic lubrication,弹性流体动力润滑
+feed rate,进给速度
+flank wear,后刀面磨损
+friction stir welding,摩擦搅拌焊
+fused deposition modeling,熔融沉积成型
+hydrodynamic lubrication,流体动力润滑
+hydrostatic bearing,静压轴承
+laser cladding,激光熔覆
+laser powder bed fusion,激光粉末床熔融
+linear guideway,直线导轨
+micro-milling,微铣削
+minimum quantity lubrication,微量润滑
+mixed lubrication,混合润滑
+planetary gear,行星齿轮
+powder bed fusion,粉末床熔融
+precision machining,精密加工
+rolling element bearing,滚动轴承
+selective laser melting,选择性激光熔化
+selective laser sintering,选择性激光烧结
+spindle speed,主轴转速
+Stribeck curve,斯特里贝克曲线
+surface integrity,表面完整性
+surface texturing,表面织构化
+tool life,刀具寿命
+tool wear,刀具磨损
+turning,车削
+ultrasonic machining,超声加工
+wire arc additive manufacturing,电弧增材制造
+worm gear,蜗轮蜗杆
+adaptive mesh refinement,自适应网格加密
+arbitrary Lagrangian-Eulerian,任意拉格朗日-欧拉法
+boundary element method,边界元法
+bone remodeling,骨重建
+computational biomechanics,计算生物力学
+convergence analysis,收敛性分析
+discrete element method,离散元法
+element stiffness matrix,单元刚度矩阵
+explicit integration,显式积分
+finite volume method,有限体积法
+Galerkin method,伽辽金法
+Gaussian quadrature,高斯求积
+hourglass mode,沙漏模式
+implicit integration,隐式积分
+isogeometric analysis,等几何分析
+mesh convergence,网格收敛性
+meshless method,无网格法
+peridynamics,近场动力学
+reduced-order model,降阶模型
+shape function,形函数
+smoothed particle hydrodynamics,光滑粒子流体动力学
+soft tissue mechanics,软组织力学
+viscoelastic damping,黏弹性阻尼
+ALE,任意拉格朗日-欧拉法
+BEM,边界元法
+CTOD,裂纹尖端张开位移
+CZM,内聚力模型
+DED,定向能量沉积
+DEM,离散元法
+DNS,直接数值模拟
+EHL,弹性流体动力润滑
+FDM,熔融沉积成型
+FRF,频响函数
+FVM,有限体积法
+HCF,高周疲劳
+IGA,等几何分析
+LCF,低周疲劳
+LEFM,线弹性断裂力学
+LES,大涡模拟
+LPBF,激光粉末床熔融
+MQL,微量润滑
+MRR,材料去除率
+NDT,无损检测
+NVH,噪声、振动与声振粗糙度
+PIV,粒子图像测速
+RANS,雷诺平均纳维-斯托克斯方程
+ROM,降阶模型
+RVE,代表性体积单元
+SHM,结构健康监测
+SIF,应力强度因子
+SLM,选择性激光熔化
+SPH,光滑粒子流体动力学
+WAAM,电弧增材制造
+XFEM,扩展有限元法
+anisotropic elasticity,各向异性弹性
+Bauschinger effect,包辛格效应
+beam bending,梁弯曲
+bifurcation buckling,分岔屈曲
+Biot's consolidation theory,比奥固结理论
+Cauchy-Green deformation tensor,柯西-格林变形张量
+cellular solid,多孔固体
+compatibility equation,协调方程
+composite shell,复合材料壳体
+compression-tension asymmetry,拉压不对称性
+configurational force,构型力
+constitutive relation,本构关系
+continuum damage mechanics,连续损伤力学
+Cosserat continuum,科瑟拉连续体
+creep compliance,蠕变柔量
+creep rupture,蠕变断裂
+crystal orientation,晶体取向
+deformation gradient,变形梯度
+dilatancy,剪胀性
+discrete dislocation dynamics,离散位错动力学
+Drucker-Prager criterion,德鲁克-普拉格准则
+effective stress,等效应力
+elastic anisotropy,弹性各向异性
+elastic buckling,弹性屈曲
+elastic recovery,弹性恢复
+elastic stability,弹性稳定性
+elastic wave,弹性波
+elastodynamics,弹性动力学
+elastoplasticity,弹塑性
+equivalent plastic strain,等效塑性应变
+Euler-Bernoulli beam theory,欧拉-伯努利梁理论
+finite elasticity,有限弹性
+flow rule,流动法则
+fracture strain,断裂应变
+functionally graded material,功能梯度材料
+generalized continuum,广义连续介质
+Green-Lagrange strain,格林-拉格朗日应变
+Gurson-Tvergaard-Needleman model,GTN损伤模型
+Hill's yield criterion,希尔屈服准则
+homogenization method,均匀化方法
+hydrostatic stress,静水应力
+hysteretic behavior,滞回特性
+incremental plasticity,增量塑性
+indentation modulus,压痕模量
+initial imperfection,初始缺陷
+internal variable,内变量
+Johnson-Cook model,约翰逊-库克本构模型
+J2 plasticity,J2塑性理论
+Kelvin-Voigt model,开尔文-沃伊特模型
+Kirchhoff stress,基尔霍夫应力
+lamellar composite,层状复合材料
+lattice structure,点阵结构
+logarithmic strain,对数应变
+loss modulus,损耗模量
+Maxwell model,麦克斯韦模型
+metamaterial,超材料
+micropolar elasticity,微极弹性
+Mises yield criterion,米塞斯屈服准则
+modulus of resilience,回弹模量
+modulus of toughness,韧度模量
+Mooney-Rivlin model,穆尼-里夫林模型
+Mullins effect,马林斯效应
+nanoindentation,纳米压痕
+neo-Hookean model,新胡克模型
+nonlocal elasticity,非局部弹性
+Ogden model,奥格登模型
+orthotropic elasticity,正交各向异性弹性
+plastic collapse,塑性坍塌
+plastic hinge,塑性铰
+plastic strain energy,塑性应变能
+poroelasticity,孔隙弹性
+post-buckling,后屈曲
+pre-stress,预应力
+Prony series,普罗尼级数
+pure bending,纯弯曲
+quasi-brittle material,准脆性材料
+rate-dependent plasticity,率相关塑性
+relaxation modulus,松弛模量
+residual deformation,残余变形
+shear locking,剪切锁死
+snap-through buckling,突跳屈曲
+storage modulus,储能模量
+strain localization,应变局部化
+strain-rate sensitivity,应变率敏感性
+stress triaxiality,应力三轴度
+tangent modulus,切线模量
+thermal residual stress,热残余应力
+viscoplastic constitutive model,黏塑性本构模型
+yield locus,屈服轨迹
+acoustic emission monitoring,声发射监测
+anisotropic damage,各向异性损伤
+brittle-to-ductile transition,脆韧转变
+Charpy impact test,夏比冲击试验
+cleavage fracture,解理断裂
+cohesive strength,内聚强度
+corrosion fatigue,腐蚀疲劳
+crack arrest,裂纹止裂
+crack bridging,裂纹桥联
+crack branching,裂纹分叉
+crack deflection,裂纹偏转
+crack driving force,裂纹驱动力
+crack opening displacement,裂纹张开位移
+crack shielding,裂纹屏蔽
+crack tip plasticity,裂纹尖端塑性
+craze formation,银纹形成
+damage evolution,损伤演化
+damage tensor,损伤张量
+damage variable,损伤变量
+delamination growth,分层扩展
+ductile tearing,韧性撕裂
+dynamic fracture toughness,动态断裂韧性
+effective stress intensity factor,有效应力强度因子
+fatigue crack initiation,疲劳裂纹萌生
+fatigue life prediction,疲劳寿命预测
+fatigue strength,疲劳强度
+fatigue striation,疲劳辉纹
+gigacycle fatigue,超高周疲劳
+hydrogen embrittlement,氢脆
+intergranular fracture,沿晶断裂
+interlaminar fracture toughness,层间断裂韧性
+K-dominance zone,K主导区
+mode I fracture,I型断裂
+mode II fracture,II型断裂
+mode III fracture,III型断裂
+multiaxial fatigue,多轴疲劳
+notch fatigue,缺口疲劳
+Paris regime,帕里斯区
+phase-field fracture model,相场断裂模型
+R-curve behavior,R曲线行为
+ratcheting effect,棘轮效应
+rolling contact fatigue,滚动接触疲劳
+short crack growth,短裂纹扩展
+spallation,层裂
+strain-life approach,应变-寿命法
+stress ratio,应力比
+threshold stress intensity factor,门槛应力强度因子
+transgranular fracture,穿晶断裂
+very high cycle fatigue,超高周疲劳
+virtual crack closure technique,虚拟裂纹闭合技术
+Weibull modulus,威布尔模量
+acoustic analogy,声类比
+aerodynamic drag,气动阻力
+aerodynamic noise,气动噪声
+airfoil stall,翼型失速
+anisotropy invariant map,各向异性不变量图
+barotropic flow,正压流动
+Boussinesq approximation,布辛涅斯克近似
+boundary layer thickness,边界层厚度
+boundary layer transition,边界层转捩
+capillary flow,毛细流动
+cavitation erosion,空蚀
+centrifugal compressor,离心压气机
+compressible turbulence,可压缩湍流
+continuity equation,连续性方程
+counter-rotating vortex,反向旋转涡
+Courant-Friedrichs-Lewy condition,CFL条件
+detached eddy simulation,分离涡模拟
+dimensional analysis,量纲分析
+displacement thickness,位移厚度
+drag reduction,减阻
+dynamic stall,动态失速
+Eckert number,埃克特数
+eddy dissipation,涡耗散
+energy cascade,能量级串
+enstrophy,拟涡能
+Eulerian-Lagrangian method,欧拉-拉格朗日方法
+favorable pressure gradient,顺压梯度
+finite-rate chemistry,有限速率化学反应
+flow control,流动控制
+fluid-borne noise,流体动力噪声
+free shear layer,自由剪切层
+friction velocity,摩擦速度
+Hagen-Poiseuille flow,哈根-泊肃叶流
+horseshoe vortex,马蹄涡
+immersed boundary method,浸没边界法
+incompressible Navier-Stokes equations,不可压缩纳维-斯托克斯方程
+integral length scale,积分长度尺度
+jet impingement,射流冲击
+k-epsilon turbulence model,k-ε湍流模型
+k-omega SST model,k-ω SST湍流模型
+kinematic viscosity,运动黏度
+laminar-turbulent transition,层流-湍流转捩
+lattice Boltzmann method,格子玻尔兹曼方法
+leading-edge vortex,前缘涡
+logarithmic law of the wall,壁面对数律
+Mach cone,马赫锥
+magnetohydrodynamics,磁流体力学
+momentum thickness,动量厚度
+multiphase turbulence,多相湍流
+nozzle flow,喷管流动
+overset mesh,重叠网格
+pipe flow,管流
+Pitot tube,皮托管
+potential vortex,势涡
+pressure-velocity coupling,压力-速度耦合
+Rayleigh flow,瑞利流
+recirculation zone,回流区
+Reynolds stress tensor,雷诺应力张量
+Rossby number,罗斯比数
+rotating stall,旋转失速
+Saffman lift force,萨夫曼升力
+Schlieren imaging,纹影成像
+secondary flow,二次流
+separation bubble,分离泡
+shear layer,剪切层
+shock capturing,激波捕捉
+slip boundary condition,滑移边界条件
+stagnation point,驻点
+stratified flow,分层流
+subgrid-scale model,亚格子尺度模型
+swirling flow,旋流
+synthetic jet,合成射流
+Taylor microscale,泰勒微尺度
+tip vortex,叶尖涡
+trailing-edge noise,后缘噪声
+turbulent mixing,湍流混合
+unsteady aerodynamics,非定常空气动力学
+velocity-vorticity formulation,速度-涡量方程
+viscous sublayer,黏性底层
+volume of fluid,流体体积法
+vortex breakdown,涡破裂
+vortex-induced vibration,涡激振动
+wall-modeled LES,壁面模化大涡模拟
+y-plus,无量纲壁面距离
+absorption refrigeration,吸收式制冷
+blackbody radiation,黑体辐射
+boiling crisis,沸腾危机
+boundary heat flux,边界热流
+buoyancy force,浮升力
+capillary limit,毛细极限
+conduction shape factor,导热形状因子
+convective mass transfer,对流传质
+critical Rayleigh number,临界瑞利数
+crossflow heat exchanger,交叉流换热器
+drying kinetics,干燥动力学
+effective thermal conductivity,有效导热系数
+emissivity,发射率
+exergy destruction,㶲损
+Fick's law of diffusion,菲克扩散定律
+fin efficiency,肋片效率
+heat recovery,余热回收
+heat transfer enhancement,强化传热
+interfacial thermal resistance,界面热阻
+Joule-Thomson effect,焦耳-汤姆逊效应
+Kapitza resistance,卡皮查热阻
+Lewis number,刘易斯数
+log-mean temperature difference,对数平均温差
+Marangoni convection,马兰戈尼对流
+mass diffusivity,质量扩散系数
+mixed convection,混合对流
+Peclet number,佩克莱数
+phonon transport,声子输运
+pool boiling,池沸腾
+porous media heat transfer,多孔介质传热
+radiative equilibrium,辐射平衡
+Schmidt number,施密特数
+sensible heat,显热
+Sherwood number,舍伍德数
+solar thermal collector,太阳能集热器
+thermal contact conductance,热接触导率
+thermal energy storage,储热
+thermal equilibrium,热平衡
+thermal management,热管理
+thermomechanical coupling,热力耦合
+thermoacoustic effect,热声效应
+thermoelectric generator,温差发电器
+vapor chamber,均热板
+acoustic metamaterial,声学超材料
+active vibration control,主动振动控制
+anti-resonance,反共振
+asperity contact,微凸体接触
+balancing of rotating machinery,旋转机械动平衡
+bandgap engineering,带隙调控
+boundary element acoustics,边界元声学
+Campbell diagram,坎贝尔图
+cavitation in bearings,轴承空化
+contact fatigue,接触疲劳
+contact stiffness,接触刚度
+Coulomb friction,库仑摩擦
+critical damping,临界阻尼
+dynamic absorber,动力吸振器
+elastic wave propagation,弹性波传播
+elastohydrodynamic contact,弹流接触
+Euler angles,欧拉角
+flexible multibody system,柔性多体系统
+Floquet theory,弗洛凯理论
+fretting wear,微动磨损
+frictional heating,摩擦生热
+generalized coordinates,广义坐标
+gear meshing stiffness,齿轮啮合刚度
+Helmholtz resonator,亥姆霍兹共鸣器
+Hertzian contact,赫兹接触
+hydrodynamic bearing,动压滑动轴承
+hydrodynamic pressure,动压压力
+hysteretic damping,滞后阻尼
+impact-sliding wear,冲击滑动磨损
+journal bearing,径向滑动轴承
+kinematic pair,运动副
+kinematic synthesis,机构综合
+Lamb wave,兰姆波
+logarithmic decrement,对数衰减率
+lubrication regime,润滑状态
+magnetorheological damper,磁流变阻尼器
+modal damping,模态阻尼
+modal superposition,模态叠加法
+modal testing,模态试验
+nonlinear normal mode,非线性模态
+oil film thickness,油膜厚度
+oil whirl,油膜涡动
+operational modal analysis,工作模态分析
+phononic crystal,声子晶体
+piezo-acoustic transducer,压电声换能器
+planetary gear train,行星轮系
+power spectral density,功率谱密度
+proportional damping,比例阻尼
+Rayleigh damping,瑞利阻尼
+Rayleigh wave,瑞利波
+rolling friction,滚动摩擦
+rotor unbalance,转子不平衡
+self-excited vibration,自激振动
+semi-active suspension,半主动悬架
+solid lubrication,固体润滑
+Sommerfeld number,索末菲数
+sound absorption coefficient,吸声系数
+squeal noise,制动尖叫噪声
+static friction,静摩擦
+stick-slip vibration,黏滑振动
+structural acoustics,结构声学
+subharmonic resonance,亚谐波共振
+surface roughness parameter,表面粗糙度参数
+thrust bearing,推力轴承
+transfer matrix method,传递矩阵法
+transmission error,传动误差
+tribocorrosion,摩擦腐蚀
+tribofilm,摩擦膜
+tuned mass damper,调谐质量阻尼器
+ultrasonic vibration,超声振动
+unbalance response,不平衡响应
+vibration energy harvesting,振动能量采集
+vibro-acoustics,振动声学
+wear debris,磨屑
+wear rate,磨损率
+abrasive jet machining,磨料射流加工
+additive-subtractive hybrid manufacturing,增减材复合制造
+anodizing,阳极氧化
+arc welding,电弧焊
+ball-end milling,球头铣削
+binder jetting,粘结剂喷射
+built-up edge,积屑瘤
+burr formation,毛刺形成
+casting solidification,铸造凝固
+ceramic matrix composite,陶瓷基复合材料
+chemical mechanical polishing,化学机械抛光
+chip morphology,切屑形态
+CNC interpolation,数控插补
+cold forming,冷成形
+compliant mechanism,柔顺机构
+coordinate measuring machine,三坐标测量机
+crater wear,月牙洼磨损
+cryogenic machining,低温加工
+deep drawing,拉深成形
+digital manufacturing,数字制造
+drilling thrust force,钻削轴向力
+electrochemical machining,电解加工
+electrical discharge machining,电火花加工
+electron beam melting,电子束熔融
+electron beam welding,电子束焊
+extrusion forming,挤压成形
+feed drive,进给驱动系统
+finish machining,精加工
+five-axis machining,五轴加工
+fixture design,夹具设计
+flexure hinge,柔性铰链
+forging process,锻造工艺
+form error,形状误差
+geometric dimensioning and tolerancing,几何尺寸与公差
+grinding wheel,砂轮
+heat-affected zone,热影响区
+high-speed machining,高速切削
+hot isostatic pressing,热等静压
+hot stamping,热冲压
+hydroforming,液压成形
+injection molding,注塑成型
+incremental sheet forming,板料渐进成形
+keyhole porosity,匙孔气孔
+lack of fusion,未熔合
+laser ablation,激光烧蚀
+laser beam welding,激光焊
+laser shock peening,激光冲击强化
+machine tool spindle,机床主轴
+melt pool dynamics,熔池动力学
+micro-extrusion,微挤出
+milling force,铣削力
+nanopositioning stage,纳米定位平台
+non-circular turning,非圆车削
+orthogonal cutting,正交切削
+physical vapor deposition,物理气相沉积
+piezoelectric nanopositioner,压电纳米定位器
+plasma arc welding,等离子弧焊
+powder rheology,粉末流变学
+resistance spot welding,电阻点焊
+roll forming,辊压成形
+rough machining,粗加工
+shot peening,喷丸强化
+sheet metal forming,钣金成形
+single-point diamond turning,单点金刚石车削
+springback prediction,回弹预测
+surface finish,表面光洁度
+thermal error compensation,热误差补偿
+thermo-mechanical affected zone,热机影响区
+tool path generation,刀具路径生成
+ultraprecision machining,超精密加工
+ultrasonic-assisted machining,超声辅助加工
+adaptive finite element method,自适应有限元法
+aeroelastic tailoring,气动弹性剪裁
+arterial wall mechanics,动脉壁力学
+artificial bone scaffold,人工骨支架
+biomechanics of soft tissue,软组织生物力学
+cellular mechanics,细胞力学
+composite wing box,复合材料机翼盒段
+conjugate gradient method,共轭梯度法
+contact element,接触单元
+coupled Eulerian-Lagrangian,耦合欧拉-拉格朗日法
+crack-tip singular element,裂尖奇异单元
+Darcy-Forchheimer model,达西-福希海默模型
+deployable structure,可展开结构
+element deletion,单元删除
+extended isogeometric analysis,扩展等几何分析
+finite difference method,有限差分法
+finite element mesh,有限元网格
+finite strip method,有限条法
+flutter instability,颤振失稳
+fuselage panel,机身壁板
+gait biomechanics,步态生物力学
+geometrically exact beam,几何精确梁
+hemodynamics,血液动力学
+honeycomb sandwich structure,蜂窝夹层结构
+hourglass control,沙漏控制
+hybrid finite element,杂交有限元
+joint biomechanics,关节生物力学
+Krylov subspace method,克雷洛夫子空间法
+Lagrange multiplier method,拉格朗日乘子法
+level set method,水平集方法
+locking-free element,无锁死单元
+lumped mass matrix,集中质量矩阵
+material point method,物质点法
+mechanobiology,力学生物学
+membrane structure,薄膜结构
+meshfree Galerkin method,无网格伽辽金法
+mixed finite element method,混合有限元法
+multiscale finite element method,多尺度有限元法
+Newmark-beta method,纽马克-贝塔法
+node-to-segment contact,点-面接触
+non-uniform rational B-splines,非均匀有理B样条
+orbital debris shielding,空间碎片防护
+origami-inspired structure,折纸启发结构
+penalty method,罚函数法
+piezoelectric smart structure,压电智能结构
+plate buckling,板屈曲
+pressure vessel,压力容器
+radial basis function,径向基函数
+reduced integration,减缩积分
+Runge-Kutta method,龙格-库塔法
+sandwich panel,夹层板
+spectral element method,谱元法
+stiffened panel,加筋壁板
+structural reliability,结构可靠性
+tissue engineering scaffold,组织工程支架
+total Lagrangian formulation,全拉格朗日列式
+updated Lagrangian formulation,更新拉格朗日列式
+tendon biomechanics,肌腱生物力学
+thermal protection system,热防护系统
+thin-walled structure,薄壁结构
+trabecular bone,骨小梁
+truss structure,桁架结构
+viscoelastic soft tissue,黏弹性软组织
+volumetric locking,体积锁死
+wing flutter,机翼颤振

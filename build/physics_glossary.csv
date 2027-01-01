@@ -1,0 +1,911 @@
+source,target
+adiabatic,绝热的
+amplitude,振幅
+anisotropy,各向异性
+attenuation,衰减
+bandgap,带隙
+birefringence,双折射
+blackbody radiation,黑体辐射
+Boltzmann distribution,玻尔兹曼分布
+coherence,相干性
+condensed matter,凝聚态
+conservation law,守恒定律
+critical temperature,临界温度
+crystal lattice,晶格
+decoherence,退相干
+density of states,态密度
+dielectric constant,介电常数
+diffraction,衍射
+dipole moment,偶极矩
+dispersion,色散
+dissipation,耗散
+eigenstate,本征态
+eigenvalue,本征值
+electromagnetic field,电磁场
+electrostatic,静电的
+enthalpy,焓
+entropy,熵
+equilibrium,平衡态
+exciton,激子
+Fermi level,费米能级
+ferromagnetism,铁磁性
+Fourier transform,傅里叶变换
+Hamiltonian,哈密顿量
+harmonic oscillator,谐振子
+heat capacity,热容
+hysteresis,磁滞（滞后）
+interference,干涉
+isotropic,各向同性的
+kinetic energy,动能
+laser,激光
+magnetic field,磁场
+magnetic susceptibility,磁化率
+magnetization,磁化强度
+momentum,动量
+nonlinear optics,非线性光学
+optical cavity,光学谐振腔
+optical fiber,光纤
+oscillation,振荡
+permeability,磁导率
+permittivity,介电常数
+perturbation,微扰
+phase shift,相移
+phase transition,相变
+phonon,声子
+photon,光子
+photonics,光子学
+piezoelectric,压电的
+plasma,等离子体
+polarization,极化（偏振）
+potential energy,势能
+quantum dot,量子点
+quantum entanglement,量子纠缠
+quantum mechanics,量子力学
+quantum tunneling,量子隧穿
+radiation,辐射
+refractive index,折射率
+relativity,相对论
+resonance,共振
+scattering,散射
+semiconductor,半导体
+spin,自旋
+spontaneous emission,自发辐射
+stimulated emission,受激辐射
+superconductivity,超导性
+thermal conductivity,热导率
+thermodynamics,热力学
+topological insulator,拓扑绝缘体
+vacuum,真空
+wavefunction,波函数
+waveguide,波导
+wavelength,波长
+work function,功函数
+DOS,态密度
+DFT,密度泛函理论
+PL,光致发光
+QED,量子电动力学
+ab initio,从头算
+absorbance,吸光度
+absorption coefficient,吸收系数
+acoustic impedance,声阻抗
+acoustic phonon,声学声子
+acoustic wave,声波
+adiabatic theorem,绝热定理
+Aharonov-Bohm effect,阿哈罗诺夫-玻姆效应
+Alfvén wave,阿尔芬波
+Ampère's law,安培定律
+Anderson localization,安德森局域化
+angle-resolved photoemission spectroscopy,角分辨光电子能谱
+angular momentum,角动量
+anharmonicity,非谐性
+annihilation operator,湮灭算符
+anomalous Hall effect,反常霍尔效应
+anti-Stokes shift,反斯托克斯位移
+anticommutator,反对易子
+antiferromagnetism,反铁磁性
+attractor,吸引子
+ballistic transport,弹道输运
+band structure,能带结构
+BCS theory,BCS 理论
+Bell inequality,贝尔不等式
+Bell state,贝尔态
+Berry curvature,贝里曲率
+Berry phase,贝里相位
+bifurcation,分岔
+binding energy,结合能
+black hole,黑洞
+Bloch theorem,布洛赫定理
+Bloch wall,布洛赫壁
+Boltzmann equation,玻尔兹曼方程
+Born approximation,玻恩近似
+Bose-Einstein condensation,玻色-爱因斯坦凝聚
+Bose-Einstein statistics,玻色-爱因斯坦统计
+boson,玻色子
+boundary layer,边界层
+bremsstrahlung,韧致辐射
+Brewster's angle,布儒斯特角
+Brillouin scattering,布里渊散射
+Brillouin zone,布里渊区
+Brownian motion,布朗运动
+canonical ensemble,正则系综
+Carnot cycle,卡诺循环
+Carnot efficiency,卡诺效率
+carrier concentration,载流子浓度
+Casimir effect,卡西米尔效应
+chaos,混沌
+charge density wave,电荷密度波
+chemical potential,化学势
+Cherenkov radiation,切伦科夫辐射
+Chern number,陈数
+chromatic dispersion,色度色散
+Clausius-Clapeyron equation,克劳修斯-克拉佩龙方程
+coercive field,矫顽场
+coherent state,相干态
+colossal magnetoresistance,庞磁阻
+commutator,对易子
+Compton scattering,康普顿散射
+conduction band,导带
+Cooper pair,库珀对
+correlation function,关联函数
+correlation length,关联长度
+cosmic microwave background,宇宙微波背景
+CP violation,CP 破缺
+creation operator,产生算符
+critical current,临界电流
+critical exponent,临界指数
+critical magnetic field,临界磁场
+cross section,截面
+cross-phase modulation,交叉相位调制
+crystal field splitting,晶体场劈裂
+Curie temperature,居里温度
+Curie-Weiss law,居里-外斯定律
+dark energy,暗能量
+dark matter,暗物质
+de Broglie wavelength,德布罗意波长
+de Haas-van Alphen effect,德哈斯-范阿尔芬效应
+Debye length,德拜长度
+Debye temperature,德拜温度
+decoherence time,退相干时间
+degeneracy,简并度
+density matrix,密度矩阵
+dephasing time,退相位时间
+diamagnetism,抗磁性
+dielectric breakdown,介电击穿
+difference-frequency generation,差频产生
+diffraction limit,衍射极限
+diffusion coefficient,扩散系数
+diffusive transport,扩散输运
+Dirac equation,狄拉克方程
+Dirac fermion,狄拉克费米子
+domain wall,磁畴壁
+Doppler effect,多普勒效应
+Drude model,德鲁德模型
+eddy current,涡流
+edge state,边缘态
+effective mass,有效质量
+elastic scattering,弹性散射
+electromagnetic wave,电磁波
+electromagnetically induced transparency,电磁诱导透明
+electron-hole pair,电子-空穴对
+electrostriction,电致伸缩
+electroweak interaction,电弱相互作用
+emissivity,发射率
+equipartition theorem,能量均分定理
+Euler-Lagrange equation,欧拉-拉格朗日方程
+evanescent wave,倏逝波
+exact diagonalization,精确对角化
+exchange interaction,交换相互作用
+expectation value,期望值
+extinction coefficient,消光系数
+Fabry-Pérot interferometer,法布里-珀罗干涉仪
+Fano resonance,法诺共振
+Faraday's law,法拉第电磁感应定律
+Fermi energy,费米能
+Fermi surface,费米面
+Fermi velocity,费米速度
+Fermi's golden rule,费米黄金定则
+Fermi-Dirac statistics,费米-狄拉克统计
+fermion,费米子
+ferrimagnetism,亚铁磁性
+ferroelectricity,铁电性
+Feynman diagram,费曼图
+fidelity,保真度
+figure of merit,优值因子
+finesse,精细度
+finite element method,有限元法
+finite-difference time-domain,时域有限差分法
+first law of thermodynamics,热力学第一定律
+fluctuation-dissipation theorem,涨落-耗散定理
+fluorescence,荧光
+flux pinning,磁通钉扎
+Fock state,福克态
+Fokker-Planck equation,福克-普朗克方程
+four-wave mixing,四波混频
+Fresnel equations,菲涅尔公式
+full width at half maximum,半高全宽
+gauge boson,规范玻色子
+gauge invariance,规范不变性
+Gauss's law,高斯定律
+general relativity,广义相对论
+giant magnetoresistance,巨磁阻
+Gibbs free energy,吉布斯自由能
+grand canonical ensemble,巨正则系综
+graphene,石墨烯
+gravitational wave,引力波
+Green's function,格林函数
+ground state,基态
+group velocity,群速度
+group velocity dispersion,群速度色散
+half-life,半衰期
+Hall effect,霍尔效应
+Heisenberg model,海森堡模型
+Heisenberg uncertainty principle,海森堡不确定性原理
+Helmholtz free energy,亥姆霍兹自由能
+Hermitian operator,厄米算符
+heterostructure,异质结构
+Higgs boson,希格斯玻色子
+hole,空穴
+holography,全息术
+Hubbard model,哈伯德模型
+identical particles,全同粒子
+impedance,阻抗
+inelastic scattering,非弹性散射
+irreversible process,不可逆过程
+isentropic process,等熵过程
+Ising model,伊辛模型
+isothermal process,等温过程
+Jahn-Teller effect,姜-泰勒效应
+Josephson junction,约瑟夫森结
+Kerr effect,克尔效应
+Klein-Gordon equation,克莱因-戈登方程
+Kondo effect,近藤效应
+ladder operator,升降算符
+Lagrangian,拉格朗日量
+Lamb shift,兰姆位移
+Landau level,朗道能级
+Landau-Zener transition,朗道-齐纳跃迁
+Langevin equation,朗之万方程
+Larmor formula,拉莫尔公式
+lepton,轻子
+linewidth,线宽
+localized surface plasmon resonance,局域表面等离子体共振
+Lorentz force,洛伦兹力
+Lorentz transformation,洛伦兹变换
+luminescence,发光
+Lyapunov exponent,李雅普诺夫指数
+Mach-Zehnder interferometer,马赫-曾德尔干涉仪
+macrostate,宏观态
+magnetic confinement,磁约束
+magnetohydrodynamics,磁流体力学
+magnetoresistance,磁阻
+magnetostriction,磁致伸缩
+magnon,磁振子
+Majorana fermion,马约拉纳费米子
+mass defect,质量亏损
+master equation,主方程
+Maxwell's equations,麦克斯韦方程组
+Maxwell-Boltzmann distribution,麦克斯韦-玻尔兹曼分布
+mean free path,平均自由程
+Meissner effect,迈斯纳效应
+metamaterial,超材料
+Michelson interferometer,迈克尔逊干涉仪
+microcanonical ensemble,微正则系综
+microstate,微观态
+Minkowski spacetime,闵可夫斯基时空
+mixed state,混合态
+mobility,迁移率
+mode-locking,锁模
+molecular dynamics,分子动力学
+Monte Carlo simulation,蒙特卡洛模拟
+Mott insulator,莫特绝缘体
+Navier-Stokes equations,纳维-斯托克斯方程
+Néel temperature,奈尔温度
+neutrino,中微子
+Noether's theorem,诺特定理
+nonlinear dynamics,非线性动力学
+normal mode,简正模
+nuclear fission,核裂变
+nuclear fusion,核聚变
+numerical aperture,数值孔径
+observable,可观测量
+optical parametric oscillation,光学参量振荡
+optical phonon,光学声子
+optical tweezers,光镊
+order parameter,序参量
+p-n junction,p-n 结
+paramagnetism,顺磁性
+parity,宇称
+partition function,配分函数
+path integral,路径积分
+Pauli exclusion principle,泡利不相容原理
+Pauli matrices,泡利矩阵
+Peierls transition,派尔斯相变
+Peltier effect,珀耳帖效应
+percolation,渗流
+phase space,相空间
+phase velocity,相速度
+phosphorescence,磷光
+photonic bandgap,光子带隙
+photonic crystal,光子晶体
+Planck's law,普朗克定律
+plasma frequency,等离子体频率
+plasmon,等离激元
+Pockels effect,泡克尔斯效应
+polaron,极化子
+Poynting vector,坡印廷矢量
+pseudopotential,赝势
+pulse duration,脉冲宽度
+Purcell effect,珀塞尔效应
+pyroelectricity,热释电性
+Q-switching,调 Q
+quality factor,品质因数
+quantum algorithm,量子算法
+quantum chromodynamics,量子色动力学
+quantum circuit,量子线路
+quantum error correction,量子纠错
+quantum field theory,量子场论
+quantum gate,量子门
+quantum Hall effect,量子霍尔效应
+quantum key distribution,量子密钥分发
+quantum Monte Carlo,量子蒙特卡洛
+quantum spin Hall effect,量子自旋霍尔效应
+quantum tomography,量子层析
+quantum Zeno effect,量子芝诺效应
+quark,夸克
+quasiparticle,准粒子
+qubit,量子比特
+Rabi oscillation,拉比振荡
+radial distribution function,径向分布函数
+radiation pressure,光压（辐射压）
+radiative heat transfer,辐射传热
+radioactive decay,放射性衰变
+Raman scattering,拉曼散射
+Rashba effect,拉什巴效应
+Rayleigh criterion,瑞利判据
+Rayleigh scattering,瑞利散射
+reciprocal lattice,倒易点阵
+redshift,红移
+reduced density matrix,约化密度矩阵
+reflectance,反射率
+relaxation time,弛豫时间
+remanence,剩磁
+renormalization group,重整化群
+Reynolds number,雷诺数
+saturation magnetization,饱和磁化强度
+scalar potential,标势
+scanning tunneling spectroscopy,扫描隧道谱
+Schottky barrier,肖特基势垒
+Schrödinger equation,薛定谔方程
+second law of thermodynamics,热力学第二定律
+second-harmonic generation,二次谐波产生
+Seebeck effect,塞贝克效应
+selection rule,选择定则
+self-phase modulation,自相位调制
+Shubnikov-de Haas effect,舒布尼科夫-德哈斯效应
+skin depth,趋肤深度
+skyrmion,斯格明子
+slow light,慢光
+soliton,孤子
+spatial light modulator,空间光调制器
+spin density wave,自旋密度波
+spin Hall effect,自旋霍尔效应
+spin-orbit coupling,自旋轨道耦合
+spinor,旋量
+spintronics,自旋电子学
+spontaneous parametric down-conversion,自发参量下转换
+squeezed state,压缩态
+Standard Model,标准模型
+standing wave,驻波
+Stark effect,斯塔克效应
+Stefan-Boltzmann law,斯特藩-玻尔兹曼定律
+Stern-Gerlach experiment,施特恩-格拉赫实验
+stimulated Raman scattering,受激拉曼散射
+Stokes shift,斯托克斯位移
+structure factor,结构因子
+sum-frequency generation,和频产生
+superconducting quantum interference device,超导量子干涉仪
+superlattice,超晶格
+superposition,叠加态
+surface plasmon polariton,表面等离激元极化激元
+surface state,表面态
+synchrotron radiation,同步辐射
+thermal diffusivity,热扩散率
+thermoelectricity,热电效应
+third-harmonic generation,三次谐波产生
+tight-binding model,紧束缚模型
+total internal reflection,全内反射
+transmittance,透射率
+transverse electric,横电模
+transverse magnetic,横磁模
+tunneling magnetoresistance,隧穿磁阻
+turbulence,湍流
+two-dimensional electron gas,二维电子气
+type-I superconductor,第一类超导体
+type-II superconductor,第二类超导体
+ultrasound,超声
+Umklapp scattering,倒格矢散射
+unitary operator,幺正算符
+universality class,普适类
+vacuum Rabi splitting,真空拉比劈裂
+valence band,价带
+valleytronics,谷电子学
+van der Waals heterostructure,范德华异质结
+variational principle,变分原理
+vector potential,矢势
+viscosity,黏度
+von Neumann entropy,冯·诺依曼熵
+Wannier function,瓦尼尔函数
+wavefront,波前
+Weyl semimetal,外尔半金属
+whispering gallery mode,回音壁模式
+Wiedemann-Franz law,维德曼-弗朗茨定律
+Wien's displacement law,维恩位移定律
+Wigner function,维格纳函数
+WKB approximation,WKB 近似
+Zeeman effect,塞曼效应
+ARPES,角分辨光电子能谱
+BCS,巴丁-库珀-施里弗理论
+BEC,玻色-爱因斯坦凝聚
+CDW,电荷密度波
+CMB,宇宙微波背景
+EIT,电磁诱导透明
+FDTD,时域有限差分法
+FEM,有限元法
+FWHM,半高全宽
+FWM,四波混频
+GMR,巨磁阻
+LSPR,局域表面等离子体共振
+MHD,磁流体力学
+OPO,光学参量振荡器
+QAHE,量子反常霍尔效应
+QCD,量子色动力学
+QFT,量子场论
+QHE,量子霍尔效应
+QKD,量子密钥分发
+QMC,量子蒙特卡洛
+SDW,自旋密度波
+SHG,二次谐波产生
+SOC,自旋轨道耦合
+SPDC,自发参量下转换
+SPP,表面等离激元极化激元
+SQUID,超导量子干涉仪
+STS,扫描隧道谱
+TDDFT,含时密度泛函理论
+TMR,隧穿磁阻
+WGM,回音壁模式
+topological semimetal,拓扑半金属
+Dirac semimetal,狄拉克半金属
+topological superconductor,拓扑超导体
+topological crystalline insulator,拓扑晶体绝缘体
+chiral anomaly,手性反常
+quantum anomalous Hall effect,量子反常霍尔效应
+fractional quantum Hall effect,分数量子霍尔效应
+integer quantum Hall effect,整数量子霍尔效应
+moiré superlattice,莫尔超晶格
+flat band,平带
+correlated insulator,关联绝缘体
+heavy fermion,重费米子
+spin liquid,自旋液体
+quantum spin liquid,量子自旋液体
+spin ice,自旋冰
+skyrmion lattice,斯格明子晶格
+multiferroic,多铁性材料
+magnetoelectric coupling,磁电耦合
+exchange bias,交换偏置
+spin-transfer torque,自旋转移矩
+STT,自旋转移矩
+spin-orbit torque,自旋轨道矩
+SOT,自旋轨道矩
+spin Seebeck effect,自旋塞贝克效应
+inverse spin Hall effect,逆自旋霍尔效应
+ISHE,逆自旋霍尔效应
+spin polarization,自旋极化
+Stoner criterion,斯通纳判据
+RKKY interaction,RKKY 相互作用
+Dzyaloshinskii-Moriya interaction,DM 相互作用
+Peierls distortion,派尔斯畸变
+Kohn anomaly,科恩反常
+Friedel oscillation,弗里德尔振荡
+Luttinger liquid,卢廷格液体
+Fermi liquid,费米液体
+non-Fermi liquid,非费米液体
+quasiparticle interference,准粒子干涉
+Andreev reflection,安德烈夫反射
+proximity effect,邻近效应
+London penetration depth,伦敦穿透深度
+coherence length,相干长度
+Ginzburg-Landau theory,金兹堡-朗道理论
+Abrikosov vortex,阿布里科索夫涡旋
+flux quantization,磁通量子化
+unconventional superconductivity,非常规超导
+cuprate superconductor,铜氧化物超导体
+iron-based superconductor,铁基超导体
+d-wave pairing,d 波配对
+s-wave pairing,s 波配对
+pseudogap,赝能隙
+Lifshitz transition,利夫希茨相变
+metal-insulator transition,金属-绝缘体相变
+Wigner crystal,维格纳晶体
+exciton-polariton,激子极化激元
+trion,三重子
+biexciton,双激子
+valley polarization,谷极化
+Zeeman splitting,塞曼劈裂
+Landé g-factor,朗德 g 因子
+cyclotron resonance,回旋共振
+quantum oscillation,量子振荡
+magnetocaloric effect,磁热效应
+electrocaloric effect,电热效应
+barocaloric effect,压热效应
+piezotronics,压电电子学
+flexoelectricity,挠曲电效应
+topological defect,拓扑缺陷
+BKT transition,BKT 相变
+wave-particle duality,波粒二象性
+complementarity principle,互补原理
+Stern-Gerlach apparatus,施特恩-格拉赫装置
+Bloch sphere,布洛赫球
+density operator,密度算符
+pure state,纯态
+GHZ state,GHZ 态
+W state,W 态
+quantum teleportation,量子隐形传态
+quantum superdense coding,量子超密编码
+no-cloning theorem,不可克隆定理
+quantum supremacy,量子优越性
+quantum advantage,量子计算优越性
+quantum annealing,量子退火
+variational quantum eigensolver,变分量子本征求解器
+VQE,变分量子本征求解器
+quantum approximate optimization algorithm,量子近似优化算法
+QAOA,量子近似优化算法
+Shor's algorithm,秀尔算法
+Grover's algorithm,格罗弗算法
+surface code,表面码
+fault-tolerant quantum computing,容错量子计算
+logical qubit,逻辑量子比特
+physical qubit,物理量子比特
+superconducting qubit,超导量子比特
+transmon qubit,transmon 量子比特
+trapped-ion qubit,离子阱量子比特
+neutral atom qubit,中性原子量子比特
+spin qubit,自旋量子比特
+quantum nondemolition measurement,量子非破坏测量
+QND,量子非破坏测量
+weak measurement,弱测量
+POVM,正定算符值测度
+Kraus operator,克劳修斯算符
+Lindblad master equation,林德布拉德主方程
+open quantum system,开放量子系统
+quantum Fisher information,量子费舍尔信息
+Heisenberg limit,海森堡极限
+standard quantum limit,标准量子极限
+SQL,标准量子极限
+quantum metrology,量子精密测量
+quantum sensing,量子传感
+entanglement entropy,纠缠熵
+negativity,负度
+CHSH inequality,CHSH 不等式
+quantum contextuality,量子互文性
+Aharonov-Casher effect,阿哈罗诺夫-卡谢尔效应
+Berry connection,贝里联络
+geometric phase,几何相位
+dynamical phase,动力学相位
+Floquet engineering,弗洛凯调控
+many-body localization,多体局域化
+MBL,多体局域化
+eigenstate thermalization hypothesis,本征态热化假说
+ETH,本征态热化假说
+quantum scar,量子疤痕
+Jaynes-Cummings model,杰恩斯-卡明斯模型
+cavity quantum electrodynamics,腔量子电动力学
+circuit quantum electrodynamics,电路量子电动力学
+circuit QED,电路量子电动力学
+ultrastrong coupling,超强耦合
+Hong-Ou-Mandel effect,洪-欧-曼德尔效应
+HOM effect,洪-欧-曼德尔效应
+antibunching,反聚束
+photon statistics,光子统计
+second-order correlation function,二阶关联函数
+shot noise,散粒噪声
+Casimir-Polder force,卡西米尔-波尔德力
+geometric optics,几何光学
+wave optics,波动光学
+Fourier optics,傅里叶光学
+paraxial approximation,近轴近似
+Gaussian beam,高斯光束
+Rayleigh range,瑞利长度
+Bessel beam,贝塞尔光束
+vortex beam,涡旋光束
+orbital angular momentum,轨道角动量
+OAM,轨道角动量
+polarization state,偏振态
+Stokes parameters,斯托克斯参量
+Mueller matrix,穆勒矩阵
+quarter-wave plate,四分之一波片
+half-wave plate,半波片
+polarizer,偏振片
+beam splitter,分束器
+dichroic mirror,二向色镜
+diffraction grating,衍射光栅
+blazed grating,闪耀光栅
+fiber Bragg grating,光纤布拉格光栅
+FBG,光纤布拉格光栅
+distributed Bragg reflector,分布式布拉格反射镜
+DBR,分布式布拉格反射镜
+metasurface,超表面
+metamaterial absorber,超材料吸收体
+negative refractive index,负折射率
+superlens,超透镜
+hyperbolic metamaterial,双曲超材料
+bound state in the continuum,连续域束缚态
+BIC,连续域束缚态
+topological photonics,拓扑光子学
+non-Hermitian photonics,非厄米光子学
+exceptional point,奇异点
+PT symmetry,宇称-时间对称性
+ring resonator,微环谐振腔
+photonic integrated circuit,光子集成电路
+PIC,光子集成电路
+silicon photonics,硅基光子学
+electro-optic modulator,电光调制器
+acousto-optic modulator,声光调制器
+optical isolator,光隔离器
+Kerr nonlinearity,克尔非线性
+optical Kerr effect,光克尔效应
+saturable absorber,可饱和吸收体
+mode-locked laser,锁模激光器
+femtosecond laser,飞秒激光器
+attosecond pulse,阿秒脉冲
+high-harmonic generation,高次谐波产生
+supercontinuum generation,超连续谱产生
+frequency comb,光学频率梳
+chirped pulse amplification,啁啾脉冲放大
+CPA,啁啾脉冲放大
+gain medium,增益介质
+population inversion,粒子数反转
+threshold pump power,阈值泵浦功率
+slope efficiency,斜率效率
+ASE,放大自发辐射
+speckle pattern,散斑图样
+adaptive optics,自适应光学
+phase conjugation,相位共轭
+optical coherence tomography,光学相干断层扫描
+OCT,光学相干断层扫描
+stimulated emission depletion,受激发射损耗
+near-field scanning optical microscopy,近场扫描光学显微镜
+NSOM,近场扫描光学显微镜
+Coulomb's law,库仑定律
+Biot-Savart law,毕奥-萨伐尔定律
+displacement current,位移电流
+Lenz's law,楞次定律
+multipole expansion,多极展开
+magnetic dipole,磁偶极子
+electric quadrupole,电四极子
+Fresnel reflection,菲涅尔反射
+Brewster window,布儒斯特窗
+Kramers-Kronig relations,克拉默斯-克勒尼希关系
+Drude-Lorentz model,德鲁德-洛伦兹模型
+waveguide mode,波导模式
+cutoff frequency,截止频率
+Smith chart,史密斯圆图
+radiation pattern,辐射方向图
+antenna gain,天线增益
+near field,近场
+far field,远场
+Mie scattering,米氏散射
+Thomson scattering,汤姆孙散射
+microwave,微波
+magnetostatics,静磁学
+electrostatics,静电学
+retarded potential,推迟势
+Liénard-Wiechert potential,李纳-维谢尔势
+gauge fixing,规范固定
+Coulomb gauge,库仑规范
+Lorenz gauge,洛伦兹规范
+Langmuir wave,朗缪尔波
+ion acoustic wave,离子声波
+electron cyclotron resonance,电子回旋共振
+ECR,电子回旋共振
+ion cyclotron resonance,离子回旋共振
+tokamak,托卡马克
+stellarator,仿星器
+ICF,惯性约束聚变
+plasma sheath,等离子体鞘层
+non-thermal plasma,非平衡等离子体
+dielectric barrier discharge,介质阻挡放电
+DBD,介质阻挡放电
+capacitively coupled plasma,电容耦合等离子体
+CCP,电容耦合等离子体
+magnetic reconnection,磁重联
+pinch effect,箍缩效应
+Z-pinch,Z 箍缩
+Saha equation,萨哈方程
+Vlasov equation,弗拉索夫方程
+Langmuir probe,朗缪尔探针
+acoustic metamaterial,声学超材料
+phononic crystal,声子晶体
+sound pressure level,声压级
+SPL,声压级
+acoustic attenuation,声衰减
+acoustic cavitation,声空化
+sonoluminescence,声致发光
+acoustic levitation,声悬浮
+surface acoustic wave,表面声波
+bulk acoustic wave,体声波
+BAW,体声波
+Doppler shift,多普勒频移
+shock wave,激波
+Mach number,马赫数
+aeroacoustics,气动声学
+Helmholtz resonator,亥姆霍兹共振器
+zeroth law of thermodynamics,热力学第零定律
+ergodic hypothesis,各态历经假说
+Liouville's theorem,刘维尔定理
+H-theorem,H 定理
+Boltzmann factor,玻尔兹曼因子
+chemical equilibrium,化学平衡
+phase coexistence,相共存
+critical point,临界点
+spinodal line,旋节线
+binodal line,双节线
+Landau theory,朗道理论
+mean-field theory,平均场理论
+Ginzburg criterion,金兹堡判据
+scaling hypothesis,标度假说
+finite-size scaling,有限尺寸标度
+MCMC,马尔可夫链蒙特卡洛
+Metropolis-Hastings algorithm,梅特罗波利斯-黑斯廷斯算法
+simulated annealing,模拟退火
+Onsager reciprocal relations,昂萨格倒易关系
+Jarzynski equality,雅津斯基等式
+Crooks fluctuation theorem,克鲁克斯涨落定理
+stochastic thermodynamics,随机热力学
+active matter,活性物质
+Vicsek model,维切克模型
+flocking,群集运动
+jamming transition,阻塞相变
+glass transition,玻璃化转变
+mode-coupling theory,模式耦合理论
+percolation threshold,渗流阈值
+random walk,随机游走
+anomalous diffusion,反常扩散
+subdiffusion,亚扩散
+superdiffusion,超扩散
+mean squared displacement,均方位移
+MSD,均方位移
+polymer physics,高分子物理
+reptation,蛇行理论
+Sherrington-Kirkpatrick model,谢林顿-柯克帕特里克模型
+replica symmetry breaking,副本对称性破缺
+strange attractor,奇异吸引子
+period-doubling bifurcation,倍周期分岔
+Feigenbaum constant,费根鲍姆常数
+Poincaré section,庞加莱截面
+limit cycle,极限环
+Lorenz system,洛伦兹系统
+Kuramoto model,仓本模型
+phase locking,锁相
+KdV equation,KdV 方程
+nonlinear Schrödinger equation,非线性薛定谔方程
+NLSE,非线性薛定谔方程
+rogue wave,畸形波
+pattern formation,斑图形成
+Rayleigh-Bénard convection,瑞利-贝纳德对流
+Taylor-Couette flow,泰勒-库埃特流
+Kelvin-Helmholtz instability,开尔文-亥姆霍兹不稳定性
+Rayleigh-Taylor instability,瑞利-泰勒不稳定性
+Kolmogorov spectrum,柯尔莫哥洛夫能谱
+laminar flow,层流
+viscoelastic fluid,黏弹性流体
+non-Newtonian fluid,非牛顿流体
+Froude number,弗劳德数
+Knudsen number,克努森数
+Weber number,韦伯数
+capillary number,毛细数
+strong interaction,强相互作用
+weak interaction,弱相互作用
+hadron,强子
+meson,介子
+gluon,胶子
+supersymmetry,超对称
+SUSY,超对称
+chiral symmetry breaking,手征对称性破缺
+asymptotic freedom,渐近自由
+quark confinement,夸克禁闭
+QGP,夸克-胶子等离子体
+Higgs mechanism,希格斯机制
+spontaneous symmetry breaking,自发对称性破缺
+Goldstone boson,戈德斯通玻色子
+neutrino oscillation,中微子振荡
+double beta decay,双贝塔衰变
+alpha decay,α 衰变
+beta decay,β 衰变
+nuclear shell model,核壳层模型
+magic number,幻数
+liquid drop model,液滴模型
+binding energy per nucleon,比结合能
+nuclear cross section,核反应截面
+spallation,散裂反应
+muon,缪子
+positron,正电子
+antimatter,反物质
+pair production,电子对产生
+annihilation,湮灭
+Bethe-Bloch formula,贝特-布洛赫公式
+scintillator,闪烁体
+Geiger-Müller counter,盖革-弥勒计数器
+time projection chamber,时间投影室
+particle accelerator,粒子加速器
+synchrotron,同步加速器
+cyclotron,回旋加速器
+linear accelerator,直线加速器
+linac,直线加速器
+luminosity,亮度
+special relativity,狭义相对论
+geodesic,测地线
+metric tensor,度规张量
+Ricci curvature,里奇曲率
+Einstein field equations,爱因斯坦场方程
+Schwarzschild radius,史瓦西半径
+event horizon,事件视界
+Hawking radiation,霍金辐射
+relativistic jet,相对论性喷流
+gravitational lensing,引力透镜
+Einstein ring,爱因斯坦环
+pulsar,脉冲星
+magnetar,磁星
+neutron star,中子星
+white dwarf,白矮星
+Chandrasekhar limit,钱德拉塞卡极限
+kilonova,千新星
+gamma-ray burst,伽马射线暴
+GRB,伽马射线暴
+fast radio burst,快速射电暴
+FRB,快速射电暴
+active galactic nucleus,活动星系核
+AGN,活动星系核
+Hubble constant,哈勃常数
+Hubble tension,哈勃张力
+cosmic inflation,宇宙暴胀
+baryon acoustic oscillations,重子声学振荡
+BAO,重子声学振荡
+big bang nucleosynthesis,大爆炸核合成
+BBN,大爆炸核合成
+exoplanet,系外行星
+transit photometry,凌星测光法
+solar wind,太阳风
+coronal mass ejection,日冕物质抛射
+CME,日冕物质抛射
+first-principles calculation,第一性原理计算
+plane-wave basis set,平面波基组
+projector augmented-wave method,投影缀加波方法
+exchange-correlation functional,交换关联泛函
+local density approximation,局域密度近似
+LDA,局域密度近似
+generalized gradient approximation,广义梯度近似
+GGA,广义梯度近似
+hybrid functional,杂化泛函
+GW approximation,GW 近似
+BSE,贝特-萨尔佩特方程
+dynamical mean-field theory,动力学平均场理论
+DMFT,动力学平均场理论
+density matrix renormalization group,密度矩阵重正化群
+DMRG,密度矩阵重正化群
+tensor network,张量网络
+matrix product state,矩阵乘积态
+MPS,矩阵乘积态
+configuration interaction,组态相互作用
+coupled cluster,耦合簇方法
+time-dependent density functional theory,含时密度泛函理论
+ab initio molecular dynamics,从头算分子动力学
+AIMD,从头算分子动力学
+machine learning interatomic potential,机器学习原子间势
+MLIP,机器学习原子间势
+Runge-Kutta method,龙格-库塔法
+Crank-Nicolson method,克兰克-尼科尔森方法
+lattice Boltzmann method,格子玻尔兹曼方法
+LBM,格子玻尔兹曼方法
+particle-in-cell,粒子网格法
+PIC simulation,粒子网格模拟
+fast Fourier transform,快速傅里叶变换
