@@ -42,7 +42,7 @@ import {
   PDFDocumentProxy,
   probePdfContentRole
 } from './utils/pdfService'
-import { ZoteroSidebar } from './components/ZoteroSidebar'
+import { RecentPaperEntry, ZoteroSidebar } from './components/ZoteroSidebar'
 import { PdfViewer, PdfViewerHandle } from './components/PdfViewer'
 import { MultiPaperWorkspace } from './components/MultiPaperWorkspace'
 import { RightAssistantHandle, RightAssistantPanel } from './components/RightAssistantPanel'
@@ -229,6 +229,15 @@ export const App: React.FC = () => {
   // 当前阅读文献组（主文 + SI + 附加文档）及多文献顶部标签页
   const [openTabs, setOpenTabs] = useState<OpenPaperTab[]>([])
   const [activeTabKey, setActiveTabKey] = useState<string | null>(null)
+  const [recentPapers, setRecentPapers] = useState<RecentPaperEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem('papercrane.recentPapers.v1')
+      const parsed = raw ? JSON.parse(raw) : []
+      return Array.isArray(parsed) ? parsed.slice(0, 50) : []
+    } catch {
+      return []
+    }
+  })
   const [draggingTabKey, setDraggingTabKey] = useState<string | null>(null)
   const [dragOffsetX, setDragOffsetX] = useState(0)
   const suppressTabClickRef = useRef(false)
@@ -639,6 +648,30 @@ export const App: React.FC = () => {
         return nextList.length > 12 ? nextList.slice(nextList.length - 12) : nextList
       })
       setActiveTabKey(tabKey)
+
+      // 记录到「最近打开」（同时覆盖本地拖入的 PDF 与 Zotero 文献，最多保留 50 篇）
+      const mainDocForRecent = nextDocs.find((d) => d.role === 'main') || targetDoc || nextDocs[0]
+      const recentKey =
+        zoteroItemId !== null
+          ? `zotero:${zoteroItemId}`
+          : `file:${(mainDocForRecent?.filePath || title).trim().toLowerCase()}`
+      setRecentPapers((prev) => {
+        const nextEntry: RecentPaperEntry = {
+          key: recentKey,
+          title,
+          zoteroItemId,
+          docs: nextDocs,
+          activeDocId: nextActiveDocId,
+          openedAt: Date.now()
+        }
+        const nextList = [nextEntry, ...prev.filter((r) => r.key !== recentKey)].slice(0, 50)
+        try {
+          localStorage.setItem('papercrane.recentPapers.v1', JSON.stringify(nextList))
+        } catch {
+          // ignore
+        }
+        return nextList
+      })
 
       setPendingQuotes([])
       setPendingImage(null)
@@ -2020,6 +2053,29 @@ export const App: React.FC = () => {
             loading={loadingZotero}
             selectedItemId={selectedItemId}
             activeDocId={activeDocId}
+            recentPapers={recentPapers}
+            onSelectRecentPaper={(entry) =>
+              openPaperGroup(entry.title, entry.docs, entry.zoteroItemId, entry.activeDocId || undefined)
+            }
+            onRemoveRecentPaper={(key) => {
+              setRecentPapers((prev) => {
+                const next = prev.filter((r) => r.key !== key)
+                try {
+                  localStorage.setItem('papercrane.recentPapers.v1', JSON.stringify(next))
+                } catch {
+                  // ignore
+                }
+                return next
+              })
+            }}
+            onClearRecentPapers={() => {
+              setRecentPapers([])
+              try {
+                localStorage.removeItem('papercrane.recentPapers.v1')
+              } catch {
+                // ignore
+              }
+            }}
             onRefresh={() => refreshZotero(undefined, true)}
             onSelectPaper={handleSelectZoteroPaper}
             onOpenLocalPdf={handleOpenLocalPdf}

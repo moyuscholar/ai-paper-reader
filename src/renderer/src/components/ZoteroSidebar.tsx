@@ -6,6 +6,7 @@ import {
   RefreshCw,
   FileUp,
   BookOpen,
+  Clock,
   AlertCircle,
   ChevronRight,
   ChevronDown,
@@ -34,12 +35,25 @@ function getIfTierClass(ifVal: number): string {
   return 'tier-mid'
 }
 
+export interface RecentPaperEntry {
+  key: string
+  title: string
+  zoteroItemId: number | null
+  docs: PaperDoc[]
+  activeDocId: string | null
+  openedAt: number
+}
+
 interface ZoteroSidebarProps {
   width?: number
   library: ZoteroLibrarySnapshot | null
   loading: boolean
   selectedItemId: number | null
   activeDocId: string | null
+  recentPapers?: RecentPaperEntry[]
+  onSelectRecentPaper?: (entry: RecentPaperEntry) => void
+  onRemoveRecentPaper?: (key: string) => void
+  onClearRecentPapers?: () => void
   onRefresh: () => void
   onSelectPaper: (item: ZoteroPaperItem, preferredDocId?: string) => void
   onOpenLocalPdf: () => void
@@ -76,6 +90,10 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
   loading,
   selectedItemId,
   activeDocId,
+  recentPapers = [],
+  onSelectRecentPaper,
+  onRemoveRecentPaper,
+  onClearRecentPapers,
   onRefresh,
   onSelectPaper,
   onOpenLocalPdf,
@@ -89,7 +107,7 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
   activeMultiPaperIds,
   onCollapse
 }) => {
-  const [selectedCollectionId, setSelectedCollectionId] = useState<number | 'all'>('all')
+  const [selectedCollectionId, setSelectedCollectionId] = useState<number | 'all' | 'recent'>('all')
   const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set())
   const [searchQuery, setSearchQuery] = useState('')
   const [searchGlobal, setSearchGlobal] = useState(false)
@@ -254,8 +272,14 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
   // 仅统计当前选中分类文件夹（含子文件夹）内的期刊与篇数
   const currentCollectionItems = useMemo(() => {
     if (!library) return []
-    const useAllCols = selectedCollectionId === 'all' || (searchQuery.trim().length > 0 && searchGlobal)
-    const allowedCols = useAllCols ? null : collectionDescendants.get(selectedCollectionId)
+    const useAllCols =
+      selectedCollectionId === 'all' ||
+      selectedCollectionId === 'recent' ||
+      (searchQuery.trim().length > 0 && searchGlobal)
+    const allowedCols =
+      useAllCols || typeof selectedCollectionId !== 'number'
+        ? null
+        : collectionDescendants.get(selectedCollectionId)
     if (!allowedCols) return library.items
     return library.items.filter((item) => item.collectionIds.some((cid) => allowedCols.has(cid)))
   }, [library, selectedCollectionId, searchQuery, searchGlobal, collectionDescendants])
@@ -340,8 +364,14 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
   // 当前分类范围（过滤标签前）的基础集合，用于计算各标签计数
   const scopedBaseItems = useMemo(() => {
     if (!library) return []
-    const useAllCols = selectedCollectionId === 'all' || (queryTokens.length > 0 && searchGlobal)
-    const allowedCols = useAllCols ? null : collectionDescendants.get(selectedCollectionId)
+    const useAllCols =
+      selectedCollectionId === 'all' ||
+      selectedCollectionId === 'recent' ||
+      (queryTokens.length > 0 && searchGlobal)
+    const allowedCols =
+      useAllCols || typeof selectedCollectionId !== 'number'
+        ? null
+        : collectionDescendants.get(selectedCollectionId)
 
     return library.items.filter((item) => {
       if (allowedCols && !item.collectionIds.some((cid) => allowedCols.has(cid))) {
@@ -509,10 +539,69 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
       </div>
 
       {!library?.available ? (
-        <div className="zotero-fallback-box">
-          <AlertCircle size={18} />
-          <p>{library?.reason || '正在检测本机 Zotero...'}</p>
-          <span>你仍可直接点击上方「打开 PDF」或将原文/SI 拖入窗口阅读。</span>
+        <div className="zotero-fallback-wrap">
+          <div className="zotero-fallback-box">
+            <AlertCircle size={18} />
+            <p>{library?.reason || '正在检测本机 Zotero...'}</p>
+            <span>你仍可直接点击上方「打开 PDF」或将原文/SI 拖入窗口阅读。</span>
+          </div>
+          {recentPapers.length > 0 && (
+            <div className="recent-papers-section">
+              <div className="recent-papers-header">
+                <span>
+                  <Clock size={12} /> 最近打开 ({recentPapers.length})
+                </span>
+                {onClearRecentPapers && (
+                  <button
+                    type="button"
+                    className="recent-clear-btn"
+                    onClick={onClearRecentPapers}
+                  >
+                    清空
+                  </button>
+                )}
+              </div>
+              <div className="paper-list">
+                {recentPapers.map((entry) => (
+                  <div
+                    key={entry.key}
+                    className="paper-card recent-paper-card"
+                    onClick={() => onSelectRecentPaper?.(entry)}
+                  >
+                    <div className="paper-card-top">
+                      <div className="paper-title">{entry.title}</div>
+                      {onRemoveRecentPaper && (
+                        <button
+                          type="button"
+                          className="recent-remove-btn"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onRemoveRecentPaper(entry.key)
+                          }}
+                          title="从最近打开中移除"
+                        >
+                          <X size={11} />
+                        </button>
+                      )}
+                    </div>
+                    <div className="paper-meta-row">
+                      <span className={`recent-source-badge ${entry.zoteroItemId ? 'zotero' : 'local'}`}>
+                        {entry.zoteroItemId ? 'Zotero' : '本地 PDF'}
+                      </span>
+                      <span className="recent-time-text">
+                        {new Date(entry.openedAt).toLocaleString('zh-CN', {
+                          month: '2-digit',
+                          day: '2-digit',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        })}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <>
@@ -541,6 +630,17 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
               <BookOpen size={14} />
               <span className="col-name">全部文献</span>
               <span className="col-count">{library.items.length}</span>
+            </div>
+
+            <div
+              className={`collection-row ${selectedCollectionId === 'recent' ? 'active' : ''}`}
+              onClick={() => setSelectedCollectionId('recent')}
+              title="查看最近打开过的本地 PDF 与 Zotero 文献"
+            >
+              <span className="tree-caret-spacer" />
+              <Clock size={14} />
+              <span className="col-name">最近打开</span>
+              {recentPapers.length > 0 && <span className="col-count">{recentPapers.length}</span>}
             </div>
 
             {visibleCollections.map(({ col, depth, hasChildren }) => {
@@ -789,7 +889,72 @@ export const ZoteroSidebar: React.FC<ZoteroSidebarProps> = ({
 
           {/* 文献卡片列表（每张卡片带可点击直达的 [原文] [双语] [SI] [附件] 标签） */}
           <div className="papers-list">
-            {filteredItems.length === 0 ? (
+            {selectedCollectionId === 'recent' ? (
+              <div className="recent-papers-inline">
+                <div className="recent-papers-header">
+                  <span>最近打开（含直接拖入的本地 PDF）</span>
+                  {recentPapers.length > 0 && onClearRecentPapers && (
+                    <button
+                      type="button"
+                      className="recent-clear-btn"
+                      onClick={onClearRecentPapers}
+                    >
+                      清空
+                    </button>
+                  )}
+                </div>
+                {recentPapers.length === 0 ? (
+                  <div className="empty-list-hint">暂无最近打开记录，拖入或点击任意 PDF 即可自动记录</div>
+                ) : (
+                  recentPapers
+                    .filter((entry) => {
+                      const q = searchQuery.trim().toLowerCase()
+                      return !q || entry.title.toLowerCase().includes(q)
+                    })
+                    .map((entry) => (
+                      <div
+                        key={entry.key}
+                        className="paper-card recent-paper-card"
+                        onClick={() => onSelectRecentPaper?.(entry)}
+                      >
+                        <div className="paper-card-top">
+                          <div className="paper-title">
+                            {highlightText(entry.title, firstHighlightKeyword)}
+                          </div>
+                          {onRemoveRecentPaper && (
+                            <button
+                              type="button"
+                              className="recent-remove-btn"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                onRemoveRecentPaper(entry.key)
+                              }}
+                              title="从最近打开中移除"
+                            >
+                              <X size={11} />
+                            </button>
+                          )}
+                        </div>
+                        <div className="paper-meta-row">
+                          <span
+                            className={`recent-source-badge ${entry.zoteroItemId ? 'zotero' : 'local'}`}
+                          >
+                            {entry.zoteroItemId ? 'Zotero' : '本地 PDF'}
+                          </span>
+                          <span className="recent-time-text">
+                            {new Date(entry.openedAt).toLocaleString('zh-CN', {
+                              month: '2-digit',
+                              day: '2-digit',
+                              hour: '2-digit',
+                              minute: '2-digit'
+                            })}
+                          </span>
+                        </div>
+                      </div>
+                    ))
+                )}
+              </div>
+            ) : filteredItems.length === 0 ? (
               <div className="papers-empty-tip">
                 未找到匹配文献
                 {queryTokens.length > 0 &&

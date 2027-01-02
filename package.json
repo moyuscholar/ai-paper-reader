@@ -1,6 +1,6 @@
 {
   "name": "ai-paper-reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "纸鹤研读（PaperCrane）— 免费离线、直连 Zotero 的 AI 科研文献伴读器",
   "main": "./out/main/index.js",
   "author": "Moyu Scholar",
@@ -20,7 +20,11 @@
     "files": [
       "out/**/*",
       "node_modules/sql.js/dist/sql-wasm.wasm",
-      "package.json"
+      "package.json",
+      "!node_modules/onnxruntime-web/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*"
     ],
     "asarUnpack": [
       "**/sql-wasm.wasm"

@@ -215,6 +215,19 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
     const [showQuickPrompts, setShowQuickPrompts] = useState(true)
     const [savedPromptTick, setSavedPromptTick] = useState(false)
     const [confirmClearChat, setConfirmClearChat] = useState(false)
+    const [engineMenuOpen, setEngineMenuOpen] = useState(false)
+    const engineMenuRef = useRef<HTMLDivElement | null>(null)
+
+    useEffect(() => {
+      if (!engineMenuOpen) return
+      const onDown = (ev: MouseEvent) => {
+        if (engineMenuRef.current && !engineMenuRef.current.contains(ev.target as Node)) {
+          setEngineMenuOpen(false)
+        }
+      }
+      window.addEventListener('mousedown', onDown)
+      return () => window.removeEventListener('mousedown', onDown)
+    }, [engineMenuOpen])
 
     const panelRef = useRef<HTMLDivElement | null>(null)
     const chatBottomRef = useRef<HTMLDivElement | null>(null)
@@ -488,39 +501,109 @@ export const RightAssistantPanel = forwardRef<RightAssistantHandle, RightAssista
             </div>
 
             <div className="pane-actions">
-              <select
-                className="mini-select"
-                value={settings.translateProvider}
-                onChange={(e) =>
-                  onUpdateSettings({ translateProvider: e.target.value as TranslateProvider })
+              <div className="engine-picker-wrap" ref={engineMenuRef}>
+                <button
+                  type="button"
+                  className={`engine-picker-trigger ${engineMenuOpen ? 'open' : ''}`}
+                  onClick={() => setEngineMenuOpen((v) => !v)}
+                  title="切换划词翻译引擎"
+                >
+                  <span className={`engine-dot provider-${settings.translateProvider}`} />
+                  <span>
+                    {settings.translateProvider === 'builtin'
+                      ? '内置离线'
+                      : settings.translateProvider === 'ollama'
+                        ? 'Ollama'
+                        : settings.translateProvider === 'free'
+                          ? '在线体验'
+                          : 'AI 精翻'}
+                  </span>
+                  <ChevronDown size={12} />
+                </button>
+
+                {engineMenuOpen && (
+                  <div className="engine-picker-menu">
+                    {(
+                      [
+                        {
+                          id: 'builtin' as TranslateProvider,
+                          label: '内置离线翻译',
+                          desc: '免装 Ollama · 断网无限用'
+                        },
+                        {
+                          id: 'ollama' as TranslateProvider,
+                          label: '本机 Ollama',
+                          desc: settings.ollamaTranslateModel.split(':')[0] || '连接本机模型'
+                        },
+                        {
+                          id: 'free' as TranslateProvider,
+                          label: '免 Key 在线体验',
+                          desc: 'MyMemory · 仅建议公开文献'
+                        },
+                        {
+                          id: 'openai' as TranslateProvider,
+                          label: 'AI 语境精翻',
+                          desc: '复用当前问答大模型'
+                        }
+                      ] as const
+                    ).map((opt) => {
+                      const active = settings.translateProvider === opt.id
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className={`engine-picker-item ${active ? 'active' : ''}`}
+                          onClick={() => {
+                            onUpdateSettings({ translateProvider: opt.id })
+                            setEngineMenuOpen(false)
+                          }}
+                        >
+                          <span className={`engine-dot provider-${opt.id}`} />
+                          <span className="epi-body">
+                            <span className="epi-label">{opt.label}</span>
+                            <span className="epi-desc">{opt.desc}</span>
+                          </span>
+                          {active && <Check size={13} className="epi-check" />}
+                        </button>
+                      )
+                    })}
+                    <div className="engine-picker-divider" />
+                    <button
+                      type="button"
+                      className="engine-picker-footer-btn"
+                      onClick={() => {
+                        setEngineMenuOpen(false)
+                        ;(onOpenTranslateSettings || onOpenSettingsModal)()
+                      }}
+                    >
+                      <SlidersHorizontal size={12} />
+                      <span>翻译模型与 8 大学科词库设置…</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className={`mini-chip-toggle ${settings.autoTranslateOnSelect ? 'active' : ''}`}
+                onClick={() =>
+                  onUpdateSettings({ autoTranslateOnSelect: !settings.autoTranslateOnSelect })
                 }
-                title="切换划词翻译引擎"
+                title="鼠标在左侧 PDF 划选松开后自动翻译"
               >
-                <option value="free">免 Key 在线体验</option>
-                <option value="builtin">内置离线翻译</option>
-                <option value="ollama">
-                  本地 Ollama ({settings.ollamaTranslateModel.split(':')[0]})
-                </option>
-                <option value="openai">大模型语境精翻</option>
-              </select>
+                自动
+              </button>
 
-              <label className="mini-toggle" title="鼠标在左侧 PDF 划选松开后自动翻译">
-                <input
-                  type="checkbox"
-                  checked={settings.autoTranslateOnSelect}
-                  onChange={(e) => onUpdateSettings({ autoTranslateOnSelect: e.target.checked })}
-                />
-                <span>自动</span>
-              </label>
-
-              <label className="mini-toggle" title="自动去换行并修复双栏英文连字符断词">
-                <input
-                  type="checkbox"
-                  checked={settings.cleanPdfLineBreaks}
-                  onChange={(e) => onUpdateSettings({ cleanPdfLineBreaks: e.target.checked })}
-                />
-                <span>拼断行</span>
-              </label>
+              <button
+                type="button"
+                className={`mini-chip-toggle ${settings.cleanPdfLineBreaks ? 'active' : ''}`}
+                onClick={() =>
+                  onUpdateSettings({ cleanPdfLineBreaks: !settings.cleanPdfLineBreaks })
+                }
+                title="自动去换行并修复双栏英文连字符断词"
+              >
+                拼断行
+              </button>
             </div>
           </div>
 
